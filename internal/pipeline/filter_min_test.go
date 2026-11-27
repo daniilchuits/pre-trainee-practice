@@ -37,7 +37,7 @@ func TestFilterMin(t *testing.T) {
 	minVal := 3
 	orig := slices.Clone(base)
 	got := FilterMin(orig[2:], minVal)
-	_ = got // got = {7, 3, 4}
+	got[0] = 100 // got = {100, 3, 4}
 	if !slices.Equal(base, orig) {
 		t.Fatalf("Double aliased backing array: base=%v", base)
 	}
