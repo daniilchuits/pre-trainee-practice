@@ -107,4 +107,31 @@ func TestSummarize(t *testing.T) {
 			sum,
 		)
 	})
+
+	testPathAscSortOnTies := "203.0.113.10 GET /zebra 200 10\n" +
+		"203.0.113.10 GET /apple 200 10\n" +
+		"203.0.113.10 GET /mouse 200 10"
+
+	t.Run("test asc sort on ties", func(t *testing.T) {
+		sum := Summarize(testPathAscSortOnTies, 3)
+		expPath := []PathCount{
+			{Path: "/apple", Count: 1},
+			{Path: "/mouse", Count: 1},
+			{Path: "/zebra", Count: 1},
+		}
+		expSum := Summary{
+			Parsed:    3,
+			Skipped:   0,
+			UniqueIPs: 1,
+			ByStatus: map[int]int{
+				200: 3,
+			},
+			TopPaths: expPath,
+		}
+		require.Equal(
+			t,
+			expSum,
+			sum,
+		)
+	})
 }
