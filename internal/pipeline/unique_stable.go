@@ -9,7 +9,7 @@ func UniqueStable(in []int) []int {
 	}
 
 	seen := make(map[int]struct{})
-	res := []int{}
+	res := make([]int, 0, len(in))
 	for i := range in {
 		if _, ok := seen[in[i]]; ok {
 			continue
