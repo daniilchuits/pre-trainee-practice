@@ -7,6 +7,10 @@ import (
 
 func Summarize(text string, topN int) Summary {
 
+	if topN <= 0 {
+		return Summary{}
+	}
+
 	var (
 		sum Summary
 	)
@@ -23,10 +27,6 @@ func Summarize(text string, topN int) Summary {
 			sum.Skipped++
 			continue
 		}
-		var emptyLine Line
-		if line == emptyLine {
-			continue
-		}
 
 		sum.Parsed++
 
@@ -39,9 +39,6 @@ func Summarize(text string, topN int) Summary {
 	}
 
 	sum.ByStatus = statuses
-	if topN <= 0 {
-		return sum
-	}
 
 	var paths []PathCount
 	for k, v := range pathsFreq {

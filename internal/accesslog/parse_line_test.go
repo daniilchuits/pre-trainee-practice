@@ -6,16 +6,18 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-func TestParseLine(t *testing.T) {
-
-	okString := "203.0.113.10 GET /api/books 200 142"
-	okLine := Line{
+var (
+	okString = "203.0.113.10 GET /api/books 200 142"
+	okLine   = Line{
 		IP:     "203.0.113.10",
 		Method: "GET",
 		Path:   "/api/books",
 		Status: 200,
 		Bytes:  142,
 	}
+)
+
+func TestParseLine(t *testing.T) {
 
 	testCases := []struct {
 		name    string
