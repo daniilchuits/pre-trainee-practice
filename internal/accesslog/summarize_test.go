@@ -20,10 +20,11 @@ func TestSummarize(t *testing.T) {
 			},
 		}
 		badSummary = Summary{
-			Skipped:  1,
-			ByStatus: make(map[int]int),
+			Skipped: 1,
 		}
 	)
+	commentBeforeOkLine := fmt.Sprintf("#\n%s", okString)
+	uncorrectLine := "203.0.113.10 GET /api/books 200 142a"
 
 	testCases := []struct {
 		name       string
@@ -39,6 +40,39 @@ func TestSummarize(t *testing.T) {
 		},
 		{
 			"zero topN", okString, 0, Summary{},
+		},
+		{
+			"empty text", "", 1, Summary{
+				Skipped: 1,
+			},
+		},
+		{
+			"comment before ok line",
+			commentBeforeOkLine,
+			1,
+			Summary{
+				Parsed:    1,
+				Skipped:   1,
+				UniqueIPs: 1,
+				ByStatus:  map[int]int{200: 1},
+				TopPaths: []PathCount{
+					{Path: "/api/books", Count: 1},
+				},
+			},
+		},
+		{
+			"uncorrect line",
+			uncorrectLine,
+			1,
+			Summary{
+				Skipped: 1,
+			},
+		},
+		{
+			"negative topN",
+			okString,
+			-1,
+			Summary{},
 		},
 	}
 

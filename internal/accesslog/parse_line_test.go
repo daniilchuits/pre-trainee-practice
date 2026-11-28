@@ -44,7 +44,7 @@ func TestParseLine(t *testing.T) {
 			"more than 5 parts", "203.0.113.10 GET /api/books 200 142 zxc", Line{}, false,
 		},
 		{
-			"non ATOI'ble status", "203.0.113.10 GET /api/books 200a", Line{}, false,
+			"missing bytes field", "203.0.113.10 GET /api/books 200", Line{}, false,
 		},
 		{
 			"non ATOI'ble bytes", "203.0.113.10 GET /api/books 200 142bytes", Line{}, false,
