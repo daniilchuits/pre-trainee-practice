@@ -6,7 +6,7 @@ func DropStop(words []string) []string {
 
 	for i := range words {
 
-		if _, ok := stopWords[words[i]]; !ok {
+		if ok := isStopWord(words[i]); !ok {
 			res = append(res, words[i])
 		}
 	}

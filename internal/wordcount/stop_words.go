@@ -14,7 +14,7 @@ var stopWords = map[string]struct{}{
 	"for": {},
 }
 
-func isStopWord(word string, stopWords map[string]struct{}) bool {
+func isStopWord(word string) bool {
 	_, ok := stopWords[word]
 	return ok
 }
