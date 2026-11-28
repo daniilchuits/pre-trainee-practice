@@ -40,6 +40,11 @@ func TestTokens(t *testing.T) {
 				"programming", "in", "go", "is", "fun",
 			},
 		},
+		{
+			"reset buffer at the end of the test",
+			"sadf qwerex zxc",
+			[]string{"sadf", "qwerex", "zxc"},
+		},
 	}
 
 	for _, tt := range tastCases {
