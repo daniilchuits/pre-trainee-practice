@@ -8,9 +8,9 @@ import (
 func Tokens(s string) []string {
 
 	var (
-		sb  strings.Builder
-		res []string
+		sb strings.Builder
 	)
+	res := make([]string, 0, len(s)/2)
 
 	for _, r := range s {
 		if unicode.IsLetter(r) || unicode.IsDigit(r) {
