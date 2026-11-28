@@ -40,7 +40,7 @@ func TestUniqueStable(t *testing.T) {
 	got[1] = 99 // got = {3, 99, 6}
 
 	if !slices.Equal(base, orig) {
-		t.Fatalf("Double aliased backing array: base=%v", base)
+		t.Fatalf("Unique stable aliased backing array: base=%v", base)
 	}
 
 }

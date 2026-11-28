@@ -24,6 +24,9 @@ func TestFilterMin(t *testing.T) {
 		{
 			"negatives and zero", []int{-2, -5, -242, 0}, -3, []int{-2, 0},
 		},
+		{
+			"nothing accepted", []int{1, 3, 5, -5, 0}, 6, []int{},
+		},
 	}
 
 	for _, tt := range testCases {
@@ -39,7 +42,6 @@ func TestFilterMin(t *testing.T) {
 	got := FilterMin(orig[2:], minVal)
 	got[0] = 100 // got = {100, 3, 4}
 	if !slices.Equal(base, orig) {
-		t.Fatalf("Double aliased backing array: base=%v", base)
+		t.Fatalf("FilterMin aliased backing array: base=%v", base)
 	}
-
 }
