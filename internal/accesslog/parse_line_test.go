@@ -8,7 +8,14 @@ import (
 
 func TestParseLine(t *testing.T) {
 
-	okLine := "203.0.113.10 GET /api/books 200 142"
+	okString := "203.0.113.10 GET /api/books 200 142"
+	okLine := Line{
+		IP:     "203.0.113.10",
+		Method: "GET",
+		Path:   "/api/books",
+		Status: 200,
+		Bytes:  142,
+	}
 
 	testCases := []struct {
 		name    string
@@ -44,19 +51,19 @@ func TestParseLine(t *testing.T) {
 			"wrong path", "203.0.113.10 GET api/books 200 142", Line{}, false,
 		},
 		{
-			"tabulations", "203.0.113.10\tGET\t/api/books\t200\t142", Line{}, false,
+			"tabulations", "203.0.113.10\tGET\t/api/books\t200\t142", okLine, true,
 		},
 		{
 			"negative status", "203.0.113.10 GET /api/books -200 142", Line{}, false,
 		},
 		{
-			"ok line", okLine, Line{
-				IP:     "203.0.113.10",
-				Method: "GET",
-				Path:   "/api/books",
-				Status: 200,
-				Bytes:  142,
-			}, true,
+			"negative bytes", "203.0.113.10 GET /api/books 200 -142", Line{}, false,
+		},
+		{
+			"non ATOI'ble status", "203.0.113.10 GET /api/books 200ok 142", Line{}, false,
+		},
+		{
+			"ok line", okString, okLine, true,
 		},
 	}
 

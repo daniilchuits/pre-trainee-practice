@@ -32,6 +32,9 @@ func ParseLine(s string) (Line, bool) {
 	if err != nil {
 		return Line{}, false
 	}
+	if bytes < 0 {
+		return Line{}, false
+	}
 
 	path := strings.TrimSpace(parts[2])
 	if len(path) == 0 {
