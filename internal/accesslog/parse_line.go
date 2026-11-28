@@ -37,9 +37,6 @@ func ParseLine(s string) (Line, bool) {
 	}
 
 	path := strings.TrimSpace(parts[2])
-	if len(path) == 0 {
-		return Line{}, false
-	}
 	if path[0] != '/' {
 		return Line{}, false
 	}
