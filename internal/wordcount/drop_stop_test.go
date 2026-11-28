@@ -41,6 +41,11 @@ func TestDropStop(t *testing.T) {
 			[]string{"a", "an", "the", "is", "in"},
 			[]string{},
 		},
+		{
+			"nil slice",
+			nil,
+			nil,
+		},
 	}
 
 	for _, tt := range testCases {
