@@ -12,7 +12,13 @@ type Pair struct {
 func TopN(freq map[string]int, n int) []Pair {
 
 	// nil map can be read 0_0
-	if n <= 0 {
+	if n < 0 {
+		return nil
+	}
+	if freq == nil {
+		return nil
+	}
+	if n == 0 {
 		return []Pair{}
 	}
 
