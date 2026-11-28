@@ -10,7 +10,7 @@ func ParseLine(s string) (Line, bool) {
 	s = strings.TrimSpace(s)
 	switch {
 	case s == "":
-		return Line{}, true
+		return Line{}, false
 	case s[0] == '#':
 		return Line{}, false
 	}
@@ -31,6 +31,9 @@ func ParseLine(s string) (Line, bool) {
 	}
 
 	path := strings.TrimSpace(parts[2])
+	if len(path) == 0 {
+		return Line{}, false
+	}
 	if path[0] != '/' {
 		return Line{}, false
 	}
