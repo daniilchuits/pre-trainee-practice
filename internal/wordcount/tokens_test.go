@@ -1,12 +1,20 @@
 package wordcount
 
 import (
+	"os"
 	"testing"
 
 	"github.com/stretchr/testify/require"
 )
 
+const pathForGoldenData = "C:/Users/danil/pre-trainee-practice/testdata/wordcount/words.txt"
+
 func TestTokens(t *testing.T) {
+
+	goldenInputBytes, err := os.ReadFile(pathForGoldenData)
+	if err != nil {
+		t.Fatalf("Error openning testdata file: %v", err)
+	}
 
 	tastCases := []struct {
 		name   string
@@ -21,6 +29,16 @@ func TestTokens(t *testing.T) {
 		},
 		{
 			"dots + commas", "..,..", []string{},
+		},
+		{
+			"testdata from stage-2", string(goldenInputBytes),
+			[]string{
+				"go", "is", "a", "programming", "language",
+				"go", "is", "expressive", "concise", "clean",
+				"and", "efficient", "concurrency", "is", "a",
+				"core", "idea", "in", "go", "programming",
+				"programming", "in", "go", "is", "fun",
+			},
 		},
 	}
 
