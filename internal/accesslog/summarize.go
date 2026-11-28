@@ -38,6 +38,10 @@ func Summarize(text string, topN int) Summary {
 		pathsFreq[line.Path]++
 	}
 
+	if sum.Parsed == 0 {
+		return sum
+	}
+
 	sum.ByStatus = statuses
 
 	var paths []PathCount
