@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-const pathForGoldenData = "C:/Users/danil/pre-trainee-practice/testdata/wordcount/words.txt"
+const pathForGoldenData = "testdata/words.txt"
 
 func TestTokens(t *testing.T) {
 
