@@ -24,6 +24,9 @@ func ParseLine(s string) (Line, bool) {
 	if err != nil {
 		return Line{}, false
 	}
+	if status < 0 {
+		return Line{}, false
+	}
 
 	bytes, err := strconv.Atoi(strings.TrimSpace(parts[4]))
 	if err != nil {

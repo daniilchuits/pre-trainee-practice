@@ -47,6 +47,9 @@ func TestParseLine(t *testing.T) {
 			"tabulations", "203.0.113.10\tGET\t/api/books\t200\t142", Line{}, false,
 		},
 		{
+			"negative status", "203.0.113.10 GET /api/books -200 142", Line{}, false,
+		},
+		{
 			"ok line", okLine, Line{
 				IP:     "203.0.113.10",
 				Method: "GET",
