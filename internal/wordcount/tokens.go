@@ -23,7 +23,7 @@ func Tokens(s string) []string {
 		}
 	}
 	if sb.Len() != 0 {
-		res = append(res, sb.String())
+		res = append(res, strings.ToLower(sb.String()))
 	}
 	return res
 }
