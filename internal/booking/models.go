@@ -8,12 +8,8 @@ type Room struct {
 }
 
 type Service struct {
-	rooms        map[string]Room        // <room-id>:<Room>
-	reservations map[string]Reservation //	<reservation-id>:<Reservation>
-}
-
-func NewService() *Service {
-	return &Service{}
+	rooms        RoomStore
+	reservations ReservationStore
 }
 
 type Reservation struct {
@@ -30,3 +26,6 @@ var (
 	ErrInvalid   = errors.New("booking: invalid argument")
 	ErrCancelled = errors.New("booking: already cancelled")
 )
+
+type rooms map[string]Room
+type reservation map[string]Reservation
