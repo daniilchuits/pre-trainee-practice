@@ -25,7 +25,7 @@ func (s *stubReservations) Save(r Reservation) error {
 	if s.fail != nil {
 		return s.fail
 	}
-	if _, ok := s.rs[r.ID]; ok {
+	if res, ok := s.rs[r.ID]; ok && !res.Cancelled {
 		return fmt.Errorf("Error %w", ErrConflict)
 	}
 	s.rs[r.ID] = r
@@ -54,17 +54,18 @@ func (s *stubReservations) ListByRoom(roomID string) ([]Reservation, error) {
 	return res, nil
 }
 
-func (s *stubReservations) Cancel(id string) error {
+func (s *stubReservations) Cancel(reservationID string) error {
 
 	if s.fail != nil {
 		return s.fail
 	}
 
-	res, ok := s.rs[id]
+	res, ok := s.rs[reservationID]
 	if !ok {
-		return fmt.Errorf("Cancel error: %w", ErrConflict)
+		return fmt.Errorf("Cancel error: %w", ErrNotFound)
 	}
 
 	res.Cancelled = true
+	s.rs[reservationID] = res
 	return nil
 }
