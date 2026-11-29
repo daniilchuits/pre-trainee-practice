@@ -1,14 +1,14 @@
 package booking
 
 type Service struct {
-	rooms        RoomStore
-	reservations ReservationStore
+	RoomStore
+	ReservationStore
 }
 
 func NewService() *Service {
 	return &Service{
-		rooms:        newRooms(),
-		reservations: newReservations(),
+		RoomStore:        newRooms(),
+		ReservationStore: newReservations(),
 	}
 }
 
@@ -17,8 +17,8 @@ func NewMemoryService(
 	ReservationStore ReservationStore,
 ) *Service {
 	return &Service{
-		rooms:        RoomStore,
-		reservations: ReservationStore,
+		RoomStore:        RoomStore,
+		ReservationStore: ReservationStore,
 	}
 }
 

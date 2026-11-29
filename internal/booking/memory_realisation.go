@@ -1,5 +1,7 @@
 package booking
 
+import "fmt"
+
 func (s *stubRooms) SaveRoom(r Room) error {
 
 	if s.fail != nil {
@@ -22,6 +24,9 @@ func (s *stubReservations) Save(r Reservation) error {
 
 	if s.fail != nil {
 		return s.fail
+	}
+	if _, ok := s.rs[r.ID]; ok {
+		return fmt.Errorf("Error %w", ErrConflict)
 	}
 	s.rs[r.ID] = r
 	return nil
@@ -47,4 +52,19 @@ func (s *stubReservations) ListByRoom(roomID string) ([]Reservation, error) {
 		}
 	}
 	return res, nil
+}
+
+func (s *stubReservations) Cancel(id string) error {
+
+	if s.fail != nil {
+		return s.fail
+	}
+
+	res, ok := s.rs[id]
+	if !ok {
+		return fmt.Errorf("Cancel error: %w", ErrConflict)
+	}
+
+	res.Cancelled = true
+	return nil
 }
