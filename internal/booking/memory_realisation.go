@@ -23,6 +23,9 @@ func (s *stubReservations) Save(r Reservation) error {
 	if s.fail != nil {
 		return s.fail
 	}
+	if _, ok := s.rs[r.ID]; ok {
+		return ErrConflict
+	}
 	s.rs[r.ID] = r
 	return nil
 }
