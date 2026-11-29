@@ -2,14 +2,14 @@ package booking
 
 import "fmt"
 
-func (s *Service) Get(reservationID string) (Reservation, error) {
+func (r *reservations) Get(id string) (Reservation, error) {
 
-	reservation, ok := s.reservations[reservationID]
+	reservation, ok := (*r)[id]
 	if ok {
 		return reservation, nil
 	}
 	return Reservation{}, fmt.Errorf(
 		"Error %w: reservation-id=%s",
-		ErrNotFound, reservationID,
+		ErrNotFound, id,
 	)
 }
