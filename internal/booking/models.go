@@ -7,11 +7,6 @@ type Room struct {
 	Name string
 }
 
-type Service struct {
-	rooms        RoomStore
-	reservations ReservationStore
-}
-
 type Reservation struct {
 	ID        string
 	RoomID    string
@@ -27,8 +22,12 @@ var (
 	ErrCancelled = errors.New("booking: already cancelled")
 )
 
-func NewRooms() rooms {
-	return rooms{}
+func newRooms() RoomStore {
+	return &rooms{}
+}
+
+func newReservations() ReservationStore {
+	return &reservations{}
 }
 
 type rooms map[string]Room
