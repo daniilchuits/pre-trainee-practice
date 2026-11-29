@@ -26,3 +26,6 @@ var (
 	ErrInvalid   = errors.New("booking: invalid argument")
 	ErrCancelled = errors.New("booking: already cancelled")
 )
+
+type rooms map[string]Room
+type reservation map[string]Reservation
