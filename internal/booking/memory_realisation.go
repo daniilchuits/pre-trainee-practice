@@ -5,6 +5,7 @@ func (s *stubRooms) SaveRoom(r Room) error {
 	if s.fail != nil {
 		return s.fail
 	}
+	s.rs[r.ID] = r
 	return nil
 }
 
@@ -13,14 +14,16 @@ func (s *stubRooms) GetRoom(id string) (Room, error) {
 	if s.fail != nil {
 		return Room{}, s.fail
 	}
-	return Room{ID: id, Name: "real room"}, nil
+
+	return s.rs[id], nil
 }
 
-func (s *stubReservations) Save(Reservation) error {
+func (s *stubReservations) Save(r Reservation) error {
 
 	if s.fail != nil {
 		return s.fail
 	}
+	s.rs[r.ID] = r
 	return nil
 }
 
@@ -29,7 +32,7 @@ func (s *stubReservations) Get(id string) (Reservation, error) {
 	if s.fail != nil {
 		return Reservation{}, s.fail
 	}
-	return Reservation{ID: id}, nil
+	return s.rs[id], nil
 }
 
 func (s *stubReservations) ListByRoom(roomID string) ([]Reservation, error) {
@@ -37,7 +40,11 @@ func (s *stubReservations) ListByRoom(roomID string) ([]Reservation, error) {
 	if s.fail != nil {
 		return nil, s.fail
 	}
-	return []Reservation{
-		{RoomID: roomID},
-	}, nil
+	var res []Reservation
+	for _, reserv := range s.rs {
+		if reserv.RoomID == roomID {
+			res = append(res, reserv)
+		}
+	}
+	return res, nil
 }
