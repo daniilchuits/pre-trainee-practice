@@ -27,5 +27,13 @@ var (
 	ErrCancelled = errors.New("booking: already cancelled")
 )
 
+func NewRooms() rooms {
+	return rooms{}
+}
+
+func NewReservations() reservations {
+	return reservations{}
+}
+
 type rooms map[string]Room
-type reservation map[string]Reservation
+type reservations map[string]Reservation
