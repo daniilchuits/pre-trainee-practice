@@ -11,9 +11,14 @@ type ReservationStore interface {
 	ListByRoom(roomID string) ([]Reservation, error)
 }
 
-func NewService(rooms RoomStore, res ReservationStore) *Service {
+type Service struct {
+	rooms        RoomStore
+	reservations ReservationStore
+}
+
+func NewService() *Service {
 	return &Service{
-		rooms:        rooms,
-		reservations: res,
+		rooms:        newRooms(),
+		reservations: newReservations(),
 	}
 }
