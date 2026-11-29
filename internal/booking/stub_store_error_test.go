@@ -17,7 +17,6 @@ func TestStoreStoresErrpr(t *testing.T) {
 	)
 
 	_, err := s.Get("orion")
-	t.Logf("Error: %v", err)
 	if !errors.Is(err, io.ErrClosedPipe) {
 		t.Fatalf("Expected error %v, got: %v", io.ErrClosedPipe, err)
 	}

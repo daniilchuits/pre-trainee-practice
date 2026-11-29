@@ -9,4 +9,5 @@ type ReservationStore interface {
 	Save(Reservation) error
 	Get(id string) (Reservation, error)
 	ListByRoom(roomID string) ([]Reservation, error)
+	Cancel(id string) error
 }

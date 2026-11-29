@@ -53,3 +53,18 @@ func (s *stubReservations) ListByRoom(roomID string) ([]Reservation, error) {
 	}
 	return res, nil
 }
+
+func (s *stubReservations) Cancel(id string) error {
+
+	if s.fail != nil {
+		return s.fail
+	}
+
+	res, ok := s.rs[id]
+	if !ok {
+		return fmt.Errorf("Cancel error: %w", ErrConflict)
+	}
+
+	res.Cancelled = true
+	return nil
+}
