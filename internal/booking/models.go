@@ -31,9 +31,5 @@ func NewRooms() rooms {
 	return rooms{}
 }
 
-func NewReservations() reservations {
-	return reservations{}
-}
-
 type rooms map[string]Room
 type reservations map[string]Reservation
