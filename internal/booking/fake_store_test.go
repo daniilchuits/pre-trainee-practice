@@ -26,6 +26,6 @@ func TestBookConflict(t *testing.T) {
 		End:   12,
 	})
 	if !errors.Is(err, ErrConflict) {
-		t.Fatalf("Booking 2 non-expected error: got %v", err)
+		t.Fatalf("Booking 2 expected: %v, got: %v", ErrConflict, err)
 	}
 }
