@@ -22,7 +22,7 @@ func BenchmarkTokens(b *testing.B) {
 	input := strings.Repeat(
 		string(goldenInputBytes),
 		(size+len(goldenInputBytes)-1)/len(goldenInputBytes),
-		// the devide round tht asnwer to the downwards
+		// the devision rounds the asnwer to the downwards
 	)
 
 	b.ResetTimer() // starts timer only after reading file
