@@ -1,7 +1,6 @@
 package wordcount
 
 import (
-	"fmt"
 	"strings"
 )
 
@@ -18,7 +17,8 @@ func joinBuilder(parts []string) string {
 
 	var sb strings.Builder
 	for i := range parts {
-		fmt.Fprint(&sb, (parts[i] + " "))
+		sb.WriteString(parts[i])
+		sb.WriteRune(' ')
 	}
 	return sb.String()
 }
