@@ -10,7 +10,7 @@ func ParseLine(s string) (Line, bool) {
 	s = strings.TrimSpace(s)
 	switch {
 	case s == "":
-		return Line{}, true
+		return Line{}, false
 	case s[0] == '#':
 		return Line{}, false
 	}
@@ -24,9 +24,15 @@ func ParseLine(s string) (Line, bool) {
 	if err != nil {
 		return Line{}, false
 	}
+	if status < 0 {
+		return Line{}, false
+	}
 
 	bytes, err := strconv.Atoi(strings.TrimSpace(parts[4]))
 	if err != nil {
+		return Line{}, false
+	}
+	if bytes < 0 {
 		return Line{}, false
 	}
 

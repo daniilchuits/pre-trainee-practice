@@ -2,14 +2,14 @@ package booking
 
 import "fmt"
 
-func (s *Service) Cancel(reservationID string) error {
+func (reservations *reservations) Cancel(reservationID string) error {
 
-	reservation, ok := s.reservations[reservationID]
+	res, ok := (*reservations)[reservationID]
 	if !ok {
-		return fmt.Errorf("Error %w: reservation-id=%s", ErrCancelled, reservationID)
+		return fmt.Errorf("Cancel error: %w", ErrConflict)
 	}
-	if reservation.Cancelled {
-		return fmt.Errorf("Error %w: reservation-id=%s", ErrNotFound, reservationID)
-	}
+
+	res.Cancelled = true
+	(*reservations)[reservationID] = res
 	return nil
 }

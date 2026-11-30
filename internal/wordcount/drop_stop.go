@@ -2,11 +2,15 @@ package wordcount
 
 func DropStop(words []string) []string {
 
+	if words == nil {
+		return nil
+	}
+
 	res := make([]string, 0, len(words))
 
 	for i := range words {
 
-		if _, ok := stopWords[words[i]]; !ok {
+		if ok := isStopWord(words[i]); !ok {
 			res = append(res, words[i])
 		}
 	}
