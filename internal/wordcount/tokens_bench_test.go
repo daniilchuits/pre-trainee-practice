@@ -13,16 +13,21 @@ func BenchmarkTokens(b *testing.B) {
 		b.Fatalf("Error opening: %v	", err)
 	}
 
+	if len(goldenInputBytes) == 0 {
+		b.Fatal("Empty golden input")
+	}
+
 	size := 50 * 1024
 
 	input := strings.Repeat(
 		string(goldenInputBytes),
-		size/len(goldenInputBytes),
+		(size+len(goldenInputBytes)-1)/len(goldenInputBytes),
+		// the devide round tht asnwer to the downwards
 	)
 
 	b.ResetTimer() // starts timer only after reading file
 
-	for i := 0; i < b.N; i++ {
+	for b.Loop() {
 		Tokens(input)
 	}
 }
