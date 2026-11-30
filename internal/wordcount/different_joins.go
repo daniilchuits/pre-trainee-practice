@@ -1,0 +1,24 @@
+package wordcount
+
+import (
+	"fmt"
+	"strings"
+)
+
+func joinPlus(parts []string) string {
+
+	var str string
+	for i := range parts {
+		str += (parts[i] + " ")
+	}
+	return str
+}
+
+func joinBuilder(parts []string) string {
+
+	var sb strings.Builder
+	for i := range parts {
+		fmt.Fprint(&sb, (parts[i] + " "))
+	}
+	return sb.String()
+}
