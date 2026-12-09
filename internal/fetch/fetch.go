@@ -13,7 +13,7 @@ func Fetch(ctx context.Context, client *http.Client, urls []string, limit int) [
 	}
 
 	sem := make(chan struct{}, limit)
-	res := make([]Result, 0, len(urls))
+	results := make([]Result, 0, len(urls))
 
 	if client == nil {
 		client = http.DefaultClient
@@ -25,8 +25,20 @@ func Fetch(ctx context.Context, client *http.Client, urls []string, limit int) [
 
 		wg.Add(1)
 		sem <- struct{}{}
-		// in goroutine defer wg.Done() and defer <-sem
+		go func(i int) {
+
+			res := processUrl(
+				ctx,
+				client,
+				urls[i],
+				sem,
+				&wg,
+			)
+
+			results[i] = res
+		}(i)
 	}
 
 	wg.Wait()
+	return results
 }
