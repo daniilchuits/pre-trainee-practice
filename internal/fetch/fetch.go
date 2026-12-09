@@ -3,6 +3,7 @@ package fetch
 import (
 	"context"
 	"net/http"
+	"sync"
 )
 
 func Fetch(ctx context.Context, client *http.Client, urls []string, limit int) []Result {
@@ -13,4 +14,19 @@ func Fetch(ctx context.Context, client *http.Client, urls []string, limit int) [
 
 	sem := make(chan struct{}, limit)
 	res := make([]Result, 0, len(urls))
+
+	if client == nil {
+		client = http.DefaultClient
+	}
+
+	var wg sync.WaitGroup
+
+	for i := range urls {
+
+		wg.Add(1)
+		sem <- struct{}{}
+		// in goroutine defer wg.Done() and defer <-sem
+	}
+
+	wg.Wait()
 }
