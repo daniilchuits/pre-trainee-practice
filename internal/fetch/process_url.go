@@ -2,9 +2,8 @@ package fetch
 
 import (
 	"context"
-	"errors"
+	"io"
 	"net/http"
-	"strings"
 	"sync"
 	"time"
 )
@@ -24,18 +23,8 @@ func processUrl(
 
 	now := time.Now()
 
-	title, err := urlTitle(url)
-	if err != nil {
-		return Result{
-			URL:      url,
-			Duration: time.Since(now),
-			Err:      err,
-		}
-	}
-
 	res := Result{
-		URL:   url,
-		Title: title,
+		URL: url,
 	}
 
 	req, err := http.NewRequestWithContext(
@@ -58,14 +47,15 @@ func processUrl(
 	}
 	defer resp.Body.Close()
 
+	b, err := io.ReadAll(resp.Body)
+	if err != nil {
+		res.Duration = time.Since(now)
+		res.Err = err
+		return res
+	}
+
+	res.Title = extractTitle(b)
 	res.Status = resp.StatusCode
 	res.Duration = time.Since(now)
 	return res
-}
-
-func urlTitle(url string) (string, error) {
-	if ok := strings.HasPrefix(url, "/"); ok {
-		return strings.TrimPrefix(url, "/"), nil
-	}
-	return "", errors.New("The url is bad, no '/' at the first element")
 }
