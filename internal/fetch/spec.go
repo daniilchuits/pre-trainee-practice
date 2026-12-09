@@ -1,8 +1,6 @@
 package fetch
 
 import (
-	"context"
-	"net/http"
 	"time"
 )
 
@@ -23,5 +21,4 @@ type Stats struct {
 	SlowestURL string
 }
 
-func Fetch(ctx context.Context, client *http.Client, urls []string, limit int) []Result
 func Summarize(results []Result) Stats
