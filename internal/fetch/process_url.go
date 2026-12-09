@@ -54,11 +54,8 @@ func processUrl(
 		return res
 	}
 
+	res.Title = extractTitle(b)
 	res.Status = resp.StatusCode
 	res.Duration = time.Since(now)
 	return res
-}
-
-func extractTitle(b []byte) string {
-
 }
