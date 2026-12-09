@@ -20,5 +20,3 @@ type Stats struct {
 	FastestURL string
 	SlowestURL string
 }
-
-func Summarize(results []Result) Stats
