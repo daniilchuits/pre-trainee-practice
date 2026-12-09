@@ -13,7 +13,7 @@ func Fetch(ctx context.Context, client *http.Client, urls []string, limit int) [
 	}
 
 	sem := make(chan struct{}, limit)
-	results := make([]Result, 0, len(urls))
+	results := make([]Result, len(urls))
 
 	if client == nil {
 		client = http.DefaultClient
