@@ -2,6 +2,7 @@ package fetch
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"strings"
 	"sync"
@@ -21,12 +22,21 @@ func processUrl(
 		<-sem
 	}()
 
-	res := Result{
-		URL:   url,
-		Title: urlTitle(url),
+	now := time.Now()
+
+	title, err := urlTitle(url)
+	if err != nil {
+		return Result{
+			URL:      url,
+			Duration: time.Since(now),
+			Err:      err,
+		}
 	}
 
-	now := time.Now()
+	res := Result{
+		URL:   url,
+		Title: title,
+	}
 
 	req, err := http.NewRequestWithContext(
 		ctx,
@@ -53,9 +63,9 @@ func processUrl(
 	return res
 }
 
-func urlTitle(url string) string {
+func urlTitle(url string) (string, error) {
 	if ok := strings.HasPrefix(url, "/"); ok {
-		return strings.TrimPrefix(url, "/")
+		return strings.TrimPrefix(url, "/"), nil
 	}
-	return ""
+	return "", errors.New("The url is bad, no '/' at the first element")
 }
