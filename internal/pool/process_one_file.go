@@ -2,19 +2,16 @@ package pool
 
 import (
 	"context"
-	"sync"
 	"time"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/accesslog"
 )
 
-func ProcessOneFile(
+func Do(
 	ctx context.Context,
 	jobsCh <-chan Job,
-	wg *sync.WaitGroup,
 ) ([]FileResult, error) {
 
-	defer wg.Done()
 	var (
 		results []FileResult
 		count   int
