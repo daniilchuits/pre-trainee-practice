@@ -4,7 +4,6 @@ import (
 	"context"
 	"io"
 	"net/http"
-	"sync"
 	"time"
 )
 
@@ -13,15 +12,17 @@ func processUrl(
 	client *http.Client,
 	url string,
 	sem <-chan struct{},
-	wg *sync.WaitGroup,
 ) Result {
 
 	defer func() {
-		wg.Done()
 		<-sem
 	}()
 
 	now := time.Now()
+
+	if url == "" {
+		return Result{}
+	}
 
 	res := Result{
 		URL: url,
@@ -34,14 +35,12 @@ func processUrl(
 		nil,
 	)
 	if err != nil {
-		res.Duration = time.Since(now)
 		res.Err = err
 		return res
 	}
 
 	resp, err := client.Do(req)
 	if err != nil {
-		res.Duration = time.Since(now)
 		res.Err = err
 		return res
 	}
@@ -49,7 +48,6 @@ func processUrl(
 
 	b, err := io.ReadAll(resp.Body)
 	if err != nil {
-		res.Duration = time.Since(now)
 		res.Err = err
 		return res
 	}

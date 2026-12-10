@@ -8,12 +8,16 @@ import (
 
 func Fetch(ctx context.Context, client *http.Client, urls []string, limit int) []Result {
 
+	if urls == nil {
+		return nil
+	}
+
 	if limit < 1 {
 		limit = 1
 	}
 
 	sem := make(chan struct{}, limit)
-	results := make([]Result, 0, len(urls))
+	results := make([]Result, len(urls))
 
 	if client == nil {
 		client = http.DefaultClient
@@ -26,13 +30,12 @@ func Fetch(ctx context.Context, client *http.Client, urls []string, limit int) [
 		wg.Add(1)
 		sem <- struct{}{}
 		go func(i int) {
-
+			defer wg.Done()
 			res := processUrl(
 				ctx,
 				client,
 				urls[i],
 				sem,
-				&wg,
 			)
 
 			results[i] = res

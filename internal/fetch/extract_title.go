@@ -1,7 +1,6 @@
 package fetch
 
 import (
-	"log"
 	"regexp"
 	"strings"
 )
@@ -14,7 +13,6 @@ func extractTitle(body []byte) string {
 	if len(matches) < 2 {
 		return ""
 	}
-	log.Println("Length matches:", len(matches))
 
 	return strings.TrimSpace(string(matches[1]))
 }
