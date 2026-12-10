@@ -35,14 +35,12 @@ func processUrl(
 		nil,
 	)
 	if err != nil {
-		res.Duration = time.Since(now) + time.Millisecond
 		res.Err = err
 		return res
 	}
 
 	resp, err := client.Do(req)
 	if err != nil {
-		res.Duration = time.Since(now) + time.Millisecond
 		res.Err = err
 		return res
 	}
@@ -50,7 +48,6 @@ func processUrl(
 
 	b, err := io.ReadAll(resp.Body)
 	if err != nil {
-		res.Duration = time.Since(now) + time.Millisecond
 		res.Err = err
 		return res
 	}

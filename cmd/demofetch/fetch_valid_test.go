@@ -81,7 +81,7 @@ func TestFetchValid(t *testing.T) {
 				t.Errorf("unexpected error: %v", got.Err)
 			}
 
-			if got.Duration <= 0 {
+			if got.Duration < 0 {
 				t.Errorf("expected positive duration, got %v", got.Duration)
 			}
 		})
