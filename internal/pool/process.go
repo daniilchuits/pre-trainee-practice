@@ -10,4 +10,13 @@ func Run(
 	jobs []Job,
 ) (Aggregate, []FileResult) {
 
+	if workers < 1 {
+		workers = 1
+	}
+
+	jobsChan := make(chan Job)
+
+	for i := range jobs {
+		jobsChan <- jobs[i]
+	}
 }

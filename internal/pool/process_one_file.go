@@ -10,7 +10,7 @@ import (
 func ProcessOneFile(
 	ctx context.Context,
 	job Job,
-) FileResult {
+) (*FileResult, error) {
 
 	const topN = 5
 
@@ -20,16 +20,30 @@ func ProcessOneFile(
 	}
 	now := time.Now()
 
-	text, err := readFile(job)
-	if err != nil {
-		result.Err = err
-		result.Elapsed = time.Since(now)
-		return result
-	}
-	sum := accesslog.Summarize(text, topN)
+	resCh := make(chan FileResult, 1)
 
-	result.Parsed = sum.Parsed
-	result.Skipped = sum.Skipped
-	result.Elapsed = time.Since(now)
-	return result
+	go func() {
+		text, err := readFile(job)
+		if err != nil {
+
+			result.Err = err
+			result.Elapsed = time.Since(now)
+
+			resCh <- result
+			return
+		}
+		sum := accesslog.Summarize(text, topN)
+
+		result.Parsed = sum.Parsed
+		result.Skipped = sum.Skipped
+		result.Elapsed = time.Since(now)
+		resCh <- result
+	}()
+
+	select {
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	case res := <-resCh:
+		return &res, nil
+	}
 }
