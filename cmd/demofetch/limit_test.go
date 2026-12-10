@@ -16,7 +16,7 @@ func TestLimit(t *testing.T) {
 	mux := http.NewServeMux()
 
 	timeToSleep := 100 * time.Millisecond
-	countReqs := 8
+	const totalReqs = 8
 
 	mux.HandleFunc("/slow", func(w http.ResponseWriter, r *http.Request) {
 		time.Sleep(timeToSleep)
@@ -27,7 +27,7 @@ func TestLimit(t *testing.T) {
 	defer srv.Close()
 	client := srv.Client()
 
-	urls := make([]string, countReqs)
+	urls := make([]string, totalReqs)
 	for i := range urls {
 		urls[i] = srv.URL + "/slow"
 	}
@@ -45,12 +45,12 @@ func TestLimit(t *testing.T) {
 		totalDuration += results[i].Duration
 	}
 
-	minDuration := timeToSleep * time.Duration(countReqs)
+	minDuration := timeToSleep * time.Duration(totalReqs)
 
 	if minDuration > totalDuration {
 		t.Fatalf(
 			"For %d slow requests, min time to get a response is %v, got %v",
-			countReqs, minDuration, totalDuration,
+			totalReqs, minDuration, totalDuration,
 		)
 	}
 }
