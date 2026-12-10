@@ -41,5 +41,5 @@ func Run(
 	}
 	close(jobsChan)
 	wg.Wait()
-	return fileResults, nil
+
 }

@@ -40,6 +40,8 @@ func Do(
 
 			result.Parsed = sum.Parsed
 			result.Skipped = sum.Skipped
+			result.ByStatus = sum.ByStatus
+			result.TopPath = sum.TopPaths
 			result.Elapsed = time.Since(now)
 			resCh <- result
 		}()
