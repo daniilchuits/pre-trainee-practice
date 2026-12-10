@@ -62,7 +62,8 @@ func TestFetchValid(t *testing.T) {
 
 	for i, tt := range testcases {
 		t.Run(tt.name, func(t *testing.T) {
-			got := results[i] // linking element from results and tt and the exact url
+			got := results[i]
+			// linking element from results and the exact url with it expected result
 
 			if got.URL != urls[i] {
 				t.Errorf("URL: got %s, want %s", got.URL, urls[i])

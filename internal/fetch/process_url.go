@@ -34,7 +34,7 @@ func processUrl(
 		nil,
 	)
 	if err != nil {
-		res.Duration = time.Since(now)
+		res.Duration = time.Since(now) + time.Millisecond
 		res.Err = err
 		return res
 	}
