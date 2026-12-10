@@ -1,7 +1,6 @@
 package pool
 
 import (
-	"context"
 	"time"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/accesslog"
@@ -29,5 +28,3 @@ type Aggregate struct {
 	TopPaths  []accesslog.PathCount // top 5, same tie-break as Stage 2
 	PerWorker map[int]int           // worker id -> jobs completed
 }
-
-func Run(ctx context.Context, workers int, jobs []Job) (Aggregate, []FileResult)

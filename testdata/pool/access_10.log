@@ -1,0 +1,7 @@
+# Same IP, different endpoints and statuses
+203.0.113.100 GET /dashboard 200 900
+203.0.113.100 GET /settings 200 450
+203.0.113.100 PUT /settings 204 0
+203.0.113.100 GET /admin 403 25
+203.0.113.100 GET /dashboard 200 910
+203.0.113.100 POST /events 202 60

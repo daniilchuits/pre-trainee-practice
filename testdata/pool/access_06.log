@@ -1,0 +1,7 @@
+# Several status codes
+192.0.2.40 GET / 200 10
+192.0.2.41 GET / 301 0
+192.0.2.42 GET /missing 404 24
+192.0.2.43 GET /private 403 18
+192.0.2.44 POST /items 500 70
+192.0.2.45 GET /items 502 55

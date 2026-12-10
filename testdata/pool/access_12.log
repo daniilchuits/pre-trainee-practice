@@ -1,0 +1,8 @@
+# Edge cases: IP is not validated, but fields still are
+not-an-ip GET /odd 200 1
+- GET /dash 200 2
+203.0.113.120 GET /x 200 10
+203.0.113.121  /missing-method 200 10
+203.0.113.122 GET /extra field 200 10
+203.0.113.123 GET /x -1 10
+203.0.113.124 GET /x 200 -5
