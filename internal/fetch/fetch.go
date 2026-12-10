@@ -26,13 +26,12 @@ func Fetch(ctx context.Context, client *http.Client, urls []string, limit int) [
 		wg.Add(1)
 		sem <- struct{}{}
 		go func(i int) {
-
+			defer wg.Done()
 			res := processUrl(
 				ctx,
 				client,
 				urls[i],
 				sem,
-				&wg,
 			)
 
 			results[i] = res

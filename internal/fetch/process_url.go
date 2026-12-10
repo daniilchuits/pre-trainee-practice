@@ -4,7 +4,6 @@ import (
 	"context"
 	"io"
 	"net/http"
-	"sync"
 	"time"
 )
 
@@ -13,11 +12,9 @@ func processUrl(
 	client *http.Client,
 	url string,
 	sem <-chan struct{},
-	wg *sync.WaitGroup,
 ) Result {
 
 	defer func() {
-		wg.Done()
 		<-sem
 	}()
 
