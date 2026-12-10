@@ -2,6 +2,7 @@ package pool
 
 import (
 	"context"
+	"sync"
 	"time"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/accesslog"
@@ -9,41 +10,50 @@ import (
 
 func ProcessOneFile(
 	ctx context.Context,
-	job Job,
-) (*FileResult, error) {
+	jobsCh <-chan Job,
+	wg *sync.WaitGroup,
+) ([]FileResult, error) {
 
-	const topN = 5
+	defer wg.Done()
+	var (
+		results []FileResult
+		count   int
+	)
+	for job := range jobsCh {
 
-	var result = FileResult{
-		JobID: job.ID,
-		Path:  job.Path,
-	}
-	now := time.Now()
-
-	resCh := make(chan FileResult, 1)
-
-	go func() {
-		text, err := readFile(job)
-		if err != nil {
-
-			result.Err = err
-			result.Elapsed = time.Since(now)
-
-			resCh <- result
-			return
+		count++
+		const topN = 5
+		var result = FileResult{
+			JobID: job.ID,
+			Path:  job.Path,
 		}
-		sum := accesslog.Summarize(text, topN)
+		now := time.Now()
 
-		result.Parsed = sum.Parsed
-		result.Skipped = sum.Skipped
-		result.Elapsed = time.Since(now)
-		resCh <- result
-	}()
+		resCh := make(chan FileResult, 1)
 
-	select {
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	case res := <-resCh:
-		return &res, nil
+		go func() {
+			text, err := readFile(job)
+			if err != nil {
+				result.Err = err
+				result.Elapsed = time.Since(now)
+				resCh <- result
+				return
+			}
+			sum := accesslog.Summarize(text, topN)
+
+			result.Parsed = sum.Parsed
+			result.Skipped = sum.Skipped
+			result.Elapsed = time.Since(now)
+			resCh <- result
+		}()
+		for range count {
+			select {
+			case <-ctx.Done():
+				return nil, ctx.Err()
+			case r := <-resCh:
+				results = append(results, r)
+			}
+		}
 	}
+	return results, nil
 }
