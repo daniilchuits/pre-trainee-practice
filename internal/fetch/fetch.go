@@ -8,6 +8,10 @@ import (
 
 func Fetch(ctx context.Context, client *http.Client, urls []string, limit int) []Result {
 
+	if urls == nil {
+		return nil
+	}
+
 	if limit < 1 {
 		limit = 1
 	}

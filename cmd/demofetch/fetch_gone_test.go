@@ -114,5 +114,4 @@ func TestFetchGone(t *testing.T) {
 			}
 		}
 	}
-
 }

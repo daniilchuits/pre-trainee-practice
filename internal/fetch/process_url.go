@@ -20,6 +20,10 @@ func processUrl(
 
 	now := time.Now()
 
+	if url == "" {
+		return Result{}
+	}
+
 	res := Result{
 		URL: url,
 	}
