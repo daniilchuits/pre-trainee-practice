@@ -14,6 +14,10 @@ func singleRequest(
 	retries int,
 ) Response {
 
+	if client == nil {
+		client = http.DefaultClient
+	}
+
 	now := time.Now()
 	var res Response
 	res.ID = retries + 1
