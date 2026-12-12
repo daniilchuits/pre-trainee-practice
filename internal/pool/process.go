@@ -22,7 +22,7 @@ func Run(
 		fileResults []FileResult
 	)
 
-	for i := 1; i <= workers; i++ {
+	for workerID := 1; workerID <= workers; workerID++ {
 		wg.Add(1)
 		go func(i int) {
 			defer wg.Done()
@@ -33,7 +33,7 @@ func Run(
 			mu.Lock()
 			defer mu.Unlock()
 			fileResults = append(fileResults, results...)
-		}(i)
+		}(workerID)
 	}
 
 	for i := range jobs {

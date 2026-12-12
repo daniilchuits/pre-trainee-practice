@@ -49,6 +49,7 @@ func TestProcess(t *testing.T) {
 			len(expAggregate.PerWorker), len(aggregate.PerWorker),
 		)
 	}
+	t.Log(aggregate.PerWorker)
 	for k, v := range aggregate.PerWorker {
 		if val, ok := expAggregate.PerWorker[k]; ok {
 			if val != v {
