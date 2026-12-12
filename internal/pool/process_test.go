@@ -13,7 +13,7 @@ func TestProcess(t *testing.T) {
 	defer cancel()
 	const numWorkers = 1
 
-	aggregate, _ := Run(ctx, numWorkers, jobs)
+	aggregate, _ := Run(ctx, numWorkers, jobs) // don't process jobs at all
 	if reflect.DeepEqual(aggregate, Aggregate{}) {
 		t.Fatal("Aggregate is empty")
 	}
