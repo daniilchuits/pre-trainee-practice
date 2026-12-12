@@ -1,8 +1,6 @@
 package throttle
 
 import (
-	"context"
-	"net/http"
 	"time"
 )
 
@@ -15,13 +13,13 @@ type Response struct {
 	Err       error
 }
 
-func Do(
-	ctx context.Context,
-	client *http.Client,
-	url string,
-	n int,
-	perSec int,
-	retries int,
-) []Response {
+// `func Do(
+// 	ctx context.Context,
+// 	client *http.Client,
+// 	url string,
+// 	n int,
+// 	perSec int,
+// 	retries int,
+// ) []Response {
 
-}
+// }

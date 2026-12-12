@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestSingleRequest(t *testing.T) {
+func TestSingleRequest(t *testing.T) { // added happy path, add edge cases
 
 	mux := http.NewServeMux()
 
