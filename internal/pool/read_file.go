@@ -1,8 +1,15 @@
 package pool
 
-import "os"
+import (
+	"context"
+	"os"
+)
 
-func readFile(job Job) (string, error) {
+func readFile(ctx context.Context, job Job) (string, error) {
+
+	if err := ctx.Err(); err != nil {
+		return "", err
+	}
 
 	b, err := os.ReadFile(job.Path)
 	if err != nil {
