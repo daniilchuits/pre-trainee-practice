@@ -9,6 +9,7 @@ import (
 
 func Do(
 	ctx context.Context,
+	workerID int,
 	jobsCh <-chan Job,
 ) ([]FileResult, error) {
 
@@ -38,6 +39,7 @@ func Do(
 			}
 			sum := accesslog.Summarize(text, topN)
 
+			result.WorkerID = workerID
 			result.Parsed = sum.Parsed
 			result.Skipped = sum.Skipped
 			result.ByStatus = sum.ByStatus

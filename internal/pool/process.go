@@ -25,15 +25,15 @@ func Run(
 	for i := 1; i <= workers; i++ {
 		wg.Add(1)
 		defer wg.Done()
-		go func() {
-			results, err := Do(ctx, jobsChan)
+		go func(i int) {
+			results, err := Do(ctx, i, jobsChan)
 			if err != nil {
 				panic(err)
 			}
 			mu.Lock()
 			defer mu.Unlock()
 			fileResults = append(fileResults, results...)
-		}()
+		}(i)
 	}
 
 	for i := range jobs {

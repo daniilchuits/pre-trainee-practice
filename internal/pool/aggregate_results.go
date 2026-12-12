@@ -19,6 +19,7 @@ func aggregateResults(
 		allPaths []accesslog.PathCount
 	)
 	byStatus := make(map[int]int)
+	perWorker := make(map[int]int)
 
 	for _, result := range results {
 
@@ -39,6 +40,9 @@ func aggregateResults(
 				if !found {
 					allPaths = append(allPaths, currPath)
 				}
+			}
+			for worker, files := range result.ByStatus {
+				perWorker[worker] += files
 			}
 		} else {
 			skipped++
@@ -64,6 +68,6 @@ func aggregateResults(
 		Skipped:   skipped,
 		ByStatus:  byStatus,
 		TopPaths:  topPath,
-		PerWorker: _,
+		PerWorker: perWorker,
 	}
 }

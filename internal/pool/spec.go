@@ -13,6 +13,7 @@ type Job struct {
 
 type FileResult struct {
 	JobID    int
+	WorkerID int
 	Path     string
 	Parsed   int
 	Skipped  int
