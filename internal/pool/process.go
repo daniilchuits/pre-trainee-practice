@@ -42,4 +42,6 @@ func Run(
 	close(jobsChan)
 	wg.Wait()
 
+	aggregate := aggregateResults(ctx, fileResults)
+	return aggregate, fileResults
 }
