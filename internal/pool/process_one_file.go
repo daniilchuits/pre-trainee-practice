@@ -2,8 +2,6 @@ package pool
 
 import (
 	"context"
-	"log"
-	"os"
 	"time"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/accesslog"
@@ -33,9 +31,6 @@ func Do(
 			if err := ctx.Err(); err != nil {
 				return results, err
 			}
-			wd, _ := os.Getwd()
-			log.Println("Path:", job.Path)
-			log.Println("WD:", wd)
 
 			var result = FileResult{
 				JobID: job.ID,

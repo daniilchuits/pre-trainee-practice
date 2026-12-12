@@ -44,9 +44,7 @@ func aggregateResults(
 						allPaths = append(allPaths, currPath)
 					}
 				}
-				for worker, files := range result.ByStatus {
-					perWorker[worker] += files
-				}
+				perWorker[result.WorkerID]++
 			} else {
 				skipped++
 			}
