@@ -2,48 +2,64 @@ package pool
 
 import (
 	"context"
+	"log"
+	"os"
 	"time"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/accesslog"
 )
 
-func ProcessOneFile(
+func Do(
 	ctx context.Context,
-	job Job,
-) (*FileResult, error) {
+	workerID int,
+	jobsCh <-chan Job,
+) ([]FileResult, error) {
 
+	var (
+		results []FileResult
+	)
 	const topN = 5
 
-	var result = FileResult{
-		JobID: job.ID,
-		Path:  job.Path,
-	}
-	now := time.Now()
+	for {
 
-	resCh := make(chan FileResult, 1)
+		select {
+		case <-ctx.Done():
+			return results, ctx.Err()
+		case job, ok := <-jobsCh:
+			if !ok {
+				return results, nil
+			}
 
-	go func() {
-		text, err := readFile(job)
-		if err != nil {
+			if err := ctx.Err(); err != nil {
+				return results, err
+			}
+			wd, _ := os.Getwd()
+			log.Println("Path:", job.Path)
+			log.Println("WD:", wd)
 
-			result.Err = err
+			var result = FileResult{
+				JobID: job.ID,
+				Path:  job.Path,
+			}
+			now := time.Now()
+
+			text, err := readFile(ctx, job)
+			if err != nil {
+				result.Err = err
+				result.Elapsed = time.Since(now)
+				results = append(results, result)
+				continue
+			}
+			sum := accesslog.Summarize(text, topN)
+
+			result.WorkerID = workerID
+			result.Parsed = sum.Parsed
+			result.Skipped = sum.Skipped
+			result.ByStatus = sum.ByStatus
+			result.TopPath = sum.TopPaths
 			result.Elapsed = time.Since(now)
 
-			resCh <- result
-			return
+			results = append(results, result)
 		}
-		sum := accesslog.Summarize(text, topN)
-
-		result.Parsed = sum.Parsed
-		result.Skipped = sum.Skipped
-		result.Elapsed = time.Since(now)
-		resCh <- result
-	}()
-
-	select {
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	case res := <-resCh:
-		return &res, nil
 	}
 }
