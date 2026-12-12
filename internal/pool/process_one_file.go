@@ -15,46 +15,38 @@ func Do(
 
 	var (
 		results []FileResult
-		count   int
 	)
+	const topN = 5
+
 	for job := range jobsCh {
 
-		count++
-		const topN = 5
+		if err := ctx.Err(); err != nil {
+			return results, err
+		}
+
 		var result = FileResult{
 			JobID: job.ID,
 			Path:  job.Path,
 		}
 		now := time.Now()
 
-		resCh := make(chan FileResult, 1)
-
-		go func() {
-			text, err := readFile(job)
-			if err != nil {
-				result.Err = err
-				result.Elapsed = time.Since(now)
-				resCh <- result
-				return
-			}
-			sum := accesslog.Summarize(text, topN)
-
-			result.WorkerID = workerID
-			result.Parsed = sum.Parsed
-			result.Skipped = sum.Skipped
-			result.ByStatus = sum.ByStatus
-			result.TopPath = sum.TopPaths
+		text, err := readFile(job)
+		if err != nil {
+			result.Err = err
 			result.Elapsed = time.Since(now)
-			resCh <- result
-		}()
-		for range count {
-			select {
-			case <-ctx.Done():
-				return nil, ctx.Err()
-			case r := <-resCh:
-				results = append(results, r)
-			}
+			results = append(results, result)
+			continue
 		}
+		sum := accesslog.Summarize(text, topN)
+
+		result.WorkerID = workerID
+		result.Parsed = sum.Parsed
+		result.Skipped = sum.Skipped
+		result.ByStatus = sum.ByStatus
+		result.TopPath = sum.TopPaths
+		result.Elapsed = time.Since(now)
+
+		results = append(results, result)
 	}
 	return results, nil
 }

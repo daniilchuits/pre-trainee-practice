@@ -12,62 +12,74 @@ func aggregateResults(
 	results []FileResult,
 ) Aggregate {
 
-	var (
-		topN     int = 5
-		parsed   int
-		skipped  int
-		allPaths []accesslog.PathCount
-	)
-	byStatus := make(map[int]int)
-	perWorker := make(map[int]int)
+	aggCh := make(chan Aggregate, 1)
 
-	for _, result := range results {
+	go func() {
+		var (
+			topN     int = 5
+			parsed   int
+			skipped  int
+			allPaths []accesslog.PathCount
+		)
+		byStatus := make(map[int]int)
+		perWorker := make(map[int]int)
 
-		if result.Err == nil {
-			parsed++
-			for k, v := range result.ByStatus {
-				byStatus[k] += v
-			}
-			for _, currPath := range result.TopPath {
-				found := false
-				for _, alreadyInAllPath := range allPaths {
-					if alreadyInAllPath.Path == currPath.Path {
-						alreadyInAllPath.Count += currPath.Count
-						found = true
-						break
+		for _, result := range results {
+
+			if result.Err == nil {
+				parsed++
+				for k, v := range result.ByStatus {
+					byStatus[k] += v
+				}
+				for _, currPath := range result.TopPath {
+					found := false
+					for i := range allPaths {
+						if allPaths[i].Path == currPath.Path {
+							allPaths[i].Count += currPath.Count
+							found = true
+							break
+						}
+					}
+					if !found {
+						allPaths = append(allPaths, currPath)
 					}
 				}
-				if !found {
-					allPaths = append(allPaths, currPath)
+				for worker, files := range result.ByStatus {
+					perWorker[worker] += files
 				}
+			} else {
+				skipped++
 			}
-			for worker, files := range result.ByStatus {
-				perWorker[worker] += files
-			}
-		} else {
-			skipped++
 		}
-	}
 
-	sort.Slice(allPaths, func(i, j int) bool {
-		if allPaths[i].Count > allPaths[j].Count {
-			return true
-		}
-		if allPaths[i].Count == allPaths[j].Count {
-			if allPaths[i].Path > allPaths[j].Path {
+		sort.Slice(allPaths, func(i, j int) bool {
+			if allPaths[i].Count > allPaths[j].Count {
 				return true
 			}
-		}
-		return false
-	})
-	topPath := allPaths[:topN]
+			if allPaths[i].Count == allPaths[j].Count {
+				if allPaths[i].Path > allPaths[j].Path {
+					return true
+				}
+			}
+			return false
+		})
+		topN = min(topN, len(allPaths))
+		topPath := allPaths[:topN]
 
-	return Aggregate{
-		Files:     len(results),
-		Parsed:    parsed,
-		Skipped:   skipped,
-		ByStatus:  byStatus,
-		TopPaths:  topPath,
-		PerWorker: perWorker,
+		aggCh <- Aggregate{
+			Files:     len(results),
+			Parsed:    parsed,
+			Skipped:   skipped,
+			ByStatus:  byStatus,
+			TopPaths:  topPath,
+			PerWorker: perWorker,
+		}
+	}()
+
+	select {
+	case <-ctx.Done():
+		return Aggregate{}
+	case a := <-aggCh:
+		return a
 	}
 }

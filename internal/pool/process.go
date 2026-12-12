@@ -24,8 +24,8 @@ func Run(
 
 	for i := 1; i <= workers; i++ {
 		wg.Add(1)
-		defer wg.Done()
 		go func(i int) {
+			defer wg.Done()
 			results, err := Do(ctx, i, jobsChan)
 			if err != nil {
 				panic(err)
