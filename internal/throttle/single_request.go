@@ -27,17 +27,19 @@ func singleRequest(
 
 	type signal struct {
 		Response
-		SigErr error
+		SigErr    error
+		retriable bool
 	}
 
+	if client == nil {
+		client = http.DefaultClient
+	}
+
+	result := res
+
 	responseChan := make(chan signal, 1)
-	var retriable bool
 
 	go func() {
-
-		if client == nil {
-			client = http.DefaultClient
-		}
 
 		req, err := http.NewRequestWithContext(
 			ctx,
@@ -46,40 +48,41 @@ func singleRequest(
 			nil,
 		)
 		if err != nil {
-			res.Err = err
-			res.Duration = time.Since(now)
+			result.Err = err
+			result.Duration = time.Since(now)
 			responseChan <- signal{
-				Response: res,
+				Response: result,
 				SigErr:   err,
 			}
 			return
 		}
 		resp, err := client.Do(req)
 		if err != nil {
-			res.Err = err
-			res.Duration = time.Since(now)
+			result.Err = err
+			result.Duration = time.Since(now)
 			responseChan <- signal{
-				Response: res,
+				Response: result,
 				SigErr:   err,
 			}
 			return
 		}
 		defer resp.Body.Close()
 
-		res.Status = resp.StatusCode
+		result.Status = resp.StatusCode
+		sig := signal{
+			Response: result,
+		}
 		if resp.StatusCode != 200 {
-			res.Err = fmt.Errorf(
+			sig.Response.Err = fmt.Errorf(
 				"Wrong status code, want 200, got %d",
 				resp.StatusCode,
 			)
 			if resp.StatusCode >= 500 {
-				retriable = true
+				sig.retriable = true
 			}
 		}
-		res.Duration = time.Since(now)
-		responseChan <- signal{
-			Response: res,
-		}
+		sig.Response.Duration = time.Since(now)
+		responseChan <- sig
 	}()
 
 	select {
@@ -88,8 +91,8 @@ func singleRequest(
 		return res, false
 	case resp := <-responseChan:
 		if resp.SigErr != nil {
-			return Response{}, true
-		} else if retriable {
+			return resp.Response, true
+		} else if resp.retriable {
 			return Response{}, true
 		}
 		return resp.Response, false
