@@ -12,12 +12,12 @@ func Do(
 	url string,
 	n int,
 	perSec int,
-	retries int,
+	maxRetries int,
 ) []Response {
 
 	var responses []Response
 	respsChan := make(chan Response, 1)
-	done := make(chan struct{})
+	done := make(chan struct{}, 1)
 	unlimitted := false
 
 	switch {
@@ -37,7 +37,7 @@ func Do(
 				client,
 				url,
 				n,
-				retries,
+				maxRetries,
 			)
 			for ok {
 				n++
@@ -46,15 +46,17 @@ func Do(
 					client,
 					url,
 					n,
-					retries,
+					maxRetries,
 				)
 				if !ok {
 					respsChan <- resp
+					close(respsChan)
 					done <- struct{}{}
 				}
 			}
 			if !ok {
 				respsChan <- resp
+				close(respsChan)
 				done <- struct{}{}
 			}
 		} else {
@@ -68,7 +70,7 @@ func Do(
 					client,
 					url,
 					n,
-					retries,
+					maxRetries,
 				)
 				for ok {
 					n++
@@ -77,15 +79,17 @@ func Do(
 						client,
 						url,
 						n,
-						retries,
+						maxRetries,
 					)
 					if !ok {
 						respsChan <- resp
+						close(respsChan)
 						done <- struct{}{}
 					}
 				}
 				if !ok {
 					respsChan <- resp
+					close(respsChan)
 					done <- struct{}{}
 				}
 			}
@@ -96,6 +100,9 @@ func Do(
 	case <-ctx.Done():
 		return responses
 	case <-done:
+		for r := range respsChan {
+			responses = append(responses, r)
+		}
 		return responses
 	}
 	// code won't understand if the context was
