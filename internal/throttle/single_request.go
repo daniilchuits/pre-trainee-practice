@@ -12,16 +12,16 @@ func singleRequest(
 	client *http.Client,
 	url string,
 	n int,
-	retries int,
+	maxRetries int,
 ) (Response, bool) {
 
 	now := time.Now()
 	res := Response{
 		ID:        n + 1,
 		StartedAt: now,
-		Attempts:  retries,
+		Attempts:  maxRetries,
 	}
-	if n >= retries {
+	if n >= maxRetries {
 		return Response{}, false
 	}
 

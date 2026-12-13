@@ -16,10 +16,6 @@ func TestDoEdgeCases(t *testing.T) {
 	mux.HandleFunc("/ok", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprint(w, "/ok")
 	})
-	mux.HandleFunc("/slow", func(w http.ResponseWriter, r *http.Request) {
-		time.Sleep(5 * time.Second)
-		fmt.Fprint(w, "slow")
-	})
 
 	srv := httptest.NewServer(mux)
 	defer srv.Close()

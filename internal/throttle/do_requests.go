@@ -50,10 +50,12 @@ func Do(
 				)
 				if !ok {
 					respsChan <- resp
+					return
 				}
 			}
 			if !ok {
 				respsChan <- resp
+				return
 			}
 		} else {
 
@@ -76,7 +78,7 @@ func Do(
 				for ok {
 					n++
 					if n >= maxRetries {
-						break
+						return
 					}
 					resp, ok := singleRequest(
 						ctx,
@@ -87,10 +89,12 @@ func Do(
 					)
 					if !ok {
 						respsChan <- resp
+						return
 					}
 				}
 				if !ok {
 					respsChan <- resp
+					return
 				}
 			}
 		}
