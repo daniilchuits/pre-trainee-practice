@@ -24,7 +24,13 @@ func singleRequest(
 	if n >= retries {
 		return Response{}, false
 	}
-	responseChan := make(chan Response, 1)
+
+	type signal struct {
+		Response
+		SigErr error
+	}
+
+	responseChan := make(chan signal, 1)
 
 	go func() {
 
@@ -41,14 +47,20 @@ func singleRequest(
 		if err != nil {
 			res.Err = err
 			res.Duration = time.Since(now)
-			responseChan <- res
+			responseChan <- signal{
+				Response: res,
+				SigErr:   err,
+			}
 			return
 		}
 		resp, err := client.Do(req)
 		if err != nil {
 			res.Err = err
 			res.Duration = time.Since(now)
-			responseChan <- res
+			responseChan <- signal{
+				Response: res,
+				SigErr:   err,
+			}
 			return
 		}
 		defer resp.Body.Close()
@@ -61,7 +73,10 @@ func singleRequest(
 			)
 		}
 		res.Duration = time.Since(now)
-		responseChan <- res
+		responseChan <- signal{
+			Response: res,
+			SigErr:   err,
+		}
 	}()
 
 	select {
@@ -69,6 +84,9 @@ func singleRequest(
 		res.Err = ctx.Err()
 		return res, false
 	case resp := <-responseChan:
-		return resp, false
+		if resp.SigErr != nil {
+			return Response{}, true
+		}
+		return resp.Response, false
 	}
 }
