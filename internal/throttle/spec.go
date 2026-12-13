@@ -12,14 +12,3 @@ type Response struct {
 	StartedAt time.Time
 	Err       error
 }
-
-// `func Do(
-// 	ctx context.Context,
-// 	client *http.Client,
-// 	url string,
-// 	n int,
-// 	perSec int,
-// 	retries int,
-// ) []Response {
-
-// }

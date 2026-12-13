@@ -26,6 +26,9 @@ func TestSingleRequestHappyPath(t *testing.T) { // added happy path, add edge ca
 	defer srv.Close()
 	client := srv.Client()
 
+	n := 0
+	retries := 1
+
 	testcases := []struct {
 		name string
 		url  string
@@ -39,17 +42,18 @@ func TestSingleRequestHappyPath(t *testing.T) { // added happy path, add edge ca
 
 		t.Run(tt.name, func(t *testing.T) {
 
-			resp := singleRequest(
+			resp, _ := singleRequest(
 				context.Background(),
 				client,
 				tt.url,
-				0,
+				n,
+				retries,
 			)
 
 			expResp := Response{
 				ID:       1,
 				Status:   200,
-				Attempts: 0,
+				Attempts: 1,
 			}
 
 			if resp.ID != expResp.ID {

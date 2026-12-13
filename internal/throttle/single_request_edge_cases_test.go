@@ -38,12 +38,21 @@ func TestSingleRequestEdgeCases(t *testing.T) {
 	expRes := Response{
 		ID:       1,
 		Status:   200,
-		Attempts: 0,
+		Attempts: 1,
 	}
-	const retries = 0
+	const (
+		n       = 0
+		retries = 1
+	)
 
 	t.Run("nil client", func(t *testing.T) {
-		resp := singleRequest(context.Background(), nil, okUrl, retries)
+		resp, _ := singleRequest(
+			context.Background(),
+			nil,
+			okUrl,
+			n,
+			retries,
+		)
 		if resp.ID != expRes.ID {
 			t.Fatalf(
 				"Unexpected ID, want %d, got %d",
@@ -75,7 +84,13 @@ func TestSingleRequestEdgeCases(t *testing.T) {
 		)
 		defer cancel()
 
-		resp := singleRequest(ctx, client, slowUrl, retries)
+		resp, _ := singleRequest(
+			ctx,
+			client,
+			slowUrl,
+			n,
+			retries,
+		)
 		if resp.ID != expRes.ID {
 			t.Fatalf(
 				"Unexpected ID, want %d, got %d",
@@ -106,7 +121,13 @@ func TestSingleRequestEdgeCases(t *testing.T) {
 		ctx, cancel := context.WithCancel(context.Background())
 		cancel()
 
-		resp := singleRequest(ctx, client, okUrl, retries)
+		resp, _ := singleRequest(
+			ctx,
+			client,
+			okUrl,
+			n,
+			retries,
+		)
 		if resp.ID != expRes.ID {
 			t.Fatalf(
 				"Unexpected ID, want %d, got %d",
@@ -134,7 +155,13 @@ func TestSingleRequestEdgeCases(t *testing.T) {
 	})
 
 	t.Run("no endpoint", func(t *testing.T) {
-		resp := singleRequest(context.Background(), client, nonExistedUrl, retries)
+		resp, _ := singleRequest(
+			context.Background(),
+			client,
+			nonExistedUrl,
+			n,
+			retries,
+		)
 		if resp.ID != expRes.ID {
 			t.Fatalf(
 				"Unexpected ID, want %d, got %d",
