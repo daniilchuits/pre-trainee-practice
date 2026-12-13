@@ -31,6 +31,7 @@ func singleRequest(
 	}
 
 	responseChan := make(chan signal, 1)
+	var retriable bool
 
 	go func() {
 
@@ -71,11 +72,13 @@ func singleRequest(
 				"Wrong status code, want 200, got %d",
 				resp.StatusCode,
 			)
+			if resp.StatusCode >= 500 {
+				retriable = true
+			}
 		}
 		res.Duration = time.Since(now)
 		responseChan <- signal{
 			Response: res,
-			SigErr:   err,
 		}
 	}()
 
@@ -85,6 +88,8 @@ func singleRequest(
 		return res, false
 	case resp := <-responseChan:
 		if resp.SigErr != nil {
+			return Response{}, true
+		} else if retriable {
 			return Response{}, true
 		}
 		return resp.Response, false
