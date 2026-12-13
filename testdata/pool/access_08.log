@@ -1,0 +1,8 @@
+# Whitespace and malformed numeric fields
+198.51.100.80 GET /reports 200 2048
+
+
+198.51.100.81 GET /reports 200 2048
+198.51.100.82 GET /reports 200x 2048
+198.51.100.83 GET /reports 200 2MB
+198.51.100.84 GET /reports 200 0

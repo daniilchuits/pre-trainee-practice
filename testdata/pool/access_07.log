@@ -1,0 +1,8 @@
+# Repeated paths for top-path aggregation
+203.0.113.50 GET /search 200 300
+203.0.113.51 GET /search 200 310
+203.0.113.52 GET /search 200 290
+203.0.113.50 GET /catalog 200 500
+203.0.113.51 GET /catalog 200 510
+203.0.113.52 GET /item/7 200 150
+203.0.113.53 GET /item/7 200 155

@@ -1,0 +1,6 @@
+# Methods are not restricted to a fixed list
+192.0.2.90 PATCH /users/9 200 45
+192.0.2.91 OPTIONS /users 204 0
+192.0.2.92 HEAD /status 200 0
+192.0.2.93 TRACE /debug 405 12
+192.0.2.94 CONNECT /tunnel 400 20

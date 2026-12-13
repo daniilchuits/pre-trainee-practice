@@ -1,0 +1,6 @@
+# Authentication
+192.0.2.10 POST /login 200 256
+192.0.2.11 POST /login 401 64
+192.0.2.10 GET /profile 200 512
+192.0.2.12 POST /logout 204 0
+192.0.2.11 GET /profile 403 32
