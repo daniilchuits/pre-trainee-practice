@@ -17,7 +17,6 @@ func Do(
 
 	var responses []Response
 	respsChan := make(chan Response, 1)
-	done := make(chan struct{}, 1)
 	unlimitted := false
 
 	switch {
@@ -29,6 +28,7 @@ func Do(
 	}
 
 	go func() {
+		defer close(respsChan)
 
 		if unlimitted {
 
@@ -50,21 +50,22 @@ func Do(
 				)
 				if !ok {
 					respsChan <- resp
-					close(respsChan)
-					done <- struct{}{}
 				}
 			}
 			if !ok {
 				respsChan <- resp
-				close(respsChan)
-				done <- struct{}{}
 			}
 		} else {
 
-			ticker := time.NewTicker(time.Duration(perSec) * time.Second)
+			ticker := time.NewTicker(time.Second)
 			defer ticker.Stop()
 
-			for range ticker.C {
+			for {
+				select {
+				case <-ticker.C:
+				case <-ctx.Done():
+					return
+				}
 				resp, ok := singleRequest(
 					ctx,
 					client,
@@ -74,6 +75,9 @@ func Do(
 				)
 				for ok {
 					n++
+					if n >= maxRetries {
+						break
+					}
 					resp, ok := singleRequest(
 						ctx,
 						client,
@@ -83,32 +87,20 @@ func Do(
 					)
 					if !ok {
 						respsChan <- resp
-						close(respsChan)
-						done <- struct{}{}
 					}
 				}
 				if !ok {
 					respsChan <- resp
-					close(respsChan)
-					done <- struct{}{}
 				}
 			}
 		}
 	}()
 
-	select {
-	case <-ctx.Done():
-		close(respsChan)
-		for r := range respsChan {
-			responses = append(responses, r)
-		}
-		return responses
-	case <-done:
-		for r := range respsChan {
-			responses = append(responses, r)
-		}
-		return responses
+	for r := range respsChan {
+		responses = append(responses, r)
 	}
+
+	return responses
 	// code won't understand if the context was
 	// canceled or the func ended ok
 }

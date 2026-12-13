@@ -51,4 +51,27 @@ func TestDoEdgeCases(t *testing.T) {
 			)
 		}
 	})
+
+	t.Run("ctx deadline, but should be request", func(t *testing.T) {
+		ctx, cancel := context.WithTimeout(
+			context.Background(),
+			time.Second,
+		)
+		defer cancel()
+
+		resps := Do(
+			ctx,
+			client,
+			okUrl,
+			n,
+			perSec,
+			maxRetries,
+		)
+		if len(resps) != maxRetries {
+			t.Fatalf(
+				"Unexpected len of resps, want %d, got %d",
+				maxRetries, len(resps),
+			)
+		}
+	})
 }
