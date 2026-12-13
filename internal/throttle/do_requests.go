@@ -66,7 +66,18 @@ func Do(
 				case <-ctx.Done():
 					return
 				}
-				for range perSec {
+				resp, ok := singleRequest(
+					ctx,
+					client,
+					url,
+					n,
+					maxRetries,
+				)
+				for ok {
+					n++
+					if n >= maxRetries {
+						break
+					}
 					resp, ok := singleRequest(
 						ctx,
 						client,
@@ -74,22 +85,12 @@ func Do(
 						n,
 						maxRetries,
 					)
-					for ok {
-						n++
-						resp, ok := singleRequest(
-							ctx,
-							client,
-							url,
-							n,
-							maxRetries,
-						)
-						if !ok {
-							respsChan <- resp
-						}
-					}
 					if !ok {
 						respsChan <- resp
 					}
+				}
+				if !ok {
+					respsChan <- resp
 				}
 			}
 		}
