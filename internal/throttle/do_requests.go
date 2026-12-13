@@ -98,6 +98,10 @@ func Do(
 
 	select {
 	case <-ctx.Done():
+		close(respsChan)
+		for r := range respsChan {
+			responses = append(responses, r)
+		}
 		return responses
 	case <-done:
 		for r := range respsChan {
