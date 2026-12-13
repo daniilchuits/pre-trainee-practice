@@ -11,14 +11,18 @@ func singleRequest(
 	ctx context.Context,
 	client *http.Client,
 	url string,
+	n int,
 	retries int,
-) Response {
+) (Response, bool) {
 
 	now := time.Now()
 	res := Response{
-		ID:        retries + 1,
+		ID:        n,
 		StartedAt: now,
 		Attempts:  retries,
+	}
+	if n >= retries {
+		return Response{}, false
 	}
 	responseChan := make(chan Response, 1)
 
@@ -63,8 +67,8 @@ func singleRequest(
 	select {
 	case <-ctx.Done():
 		res.Err = ctx.Err()
-		return res
+		return res, false
 	case resp := <-responseChan:
-		return resp
+		return resp, false
 	}
 }
