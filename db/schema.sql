@@ -36,3 +36,14 @@ CREATE TABLE IF NOT EXISTS customers(
     CONSTRAINT nn_email_customers CHECK (email IS NOT NULL),
     CONSTRAINT uq_email_customers UNIQUE (email)
 );
+
+CREATE TABLE IF NOT EXISTS orders(
+    id SERIAL PRIMARY KEY,
+    customer_id INT,
+    created_at TIMESTAMPZ,
+
+    CONSTRAINT nn_customer_id_orders CHECK (customer_id IS NOT NULL),
+    CONSTRAINT fk_customer_id_orders FOREIGN KEY (customer_id)
+        REFERENCES customers(id) ON DELETE CASCADE,
+    CONSTRAINT nn_created_at_orders CHECK (created_at IS NOT NULL)
+);
