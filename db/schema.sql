@@ -68,4 +68,7 @@ CREATE TABLE IF NOT EXISTS order_items(
 );
 
 CREATE INDEX IF NOT EXISTS idx_genre_books
-ON books(genre);
+    ON books(genre);
+
+CREATE INDEX IF NOT EXISTS idx_author_id_books
+    ON books(author_id);
