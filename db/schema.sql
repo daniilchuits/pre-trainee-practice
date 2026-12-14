@@ -47,3 +47,12 @@ CREATE TABLE IF NOT EXISTS orders(
         REFERENCES customers(id) ON DELETE CASCADE,
     CONSTRAINT nn_created_at_orders CHECK (created_at IS NOT NULL)
 );
+
+CREATE TABLE IF NOT EXISTS order_items(
+    order_id INT,
+    book_id INT,
+    qty INT,
+    unit_price_cents INT,
+
+    CONSTRAINT pk_order_items PRIMARY KEY (order_id, book_id),
+)
