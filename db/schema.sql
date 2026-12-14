@@ -55,4 +55,14 @@ CREATE TABLE IF NOT EXISTS order_items(
     unit_price_cents INT,
 
     CONSTRAINT pk_order_items PRIMARY KEY (order_id, book_id),
-)
+    CONSTRAINT nn_order_id_order_items CHECK (order_id IS NOT NULL),
+    CONSTRAINT fk_order_id_order_items FOREIGN KEY (order_id)
+        REFERENCES orders(id) ON DELETE CASCADE,
+    CONSTRAINT nn_book_id_order_items CHECK (book_id IS NOT NULL),
+    CONSTRAINT fk_book_id_order_items FOREIGN KEY (book_id)
+        REFERENCES books(id) ON DELETE CASCADE,
+    CONSTRAINT nn_qty_order_items CHECK (qty IS NOT NULL),
+    CONSTRAINT valid_qty_order_items CHECK (qty > 0),
+    CONSTRAINT nn_unit_price_cents_order_items CHECK (unit_price_cents IS NOT NULL),
+    CONSTRAINT valid_unit_price_cents_order_items CHECK (unit_price_cents >= 0)
+);
