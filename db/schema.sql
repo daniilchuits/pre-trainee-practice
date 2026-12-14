@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS books(
 
     CONSTRAINT nn_author_id_books CHECK (author_id IS NOT NULL),
     CONSTRAINT fk_author_id_books FOREIGN KEY (author_id)
-        REFERENCES authors(id) ON DELETE CASCADE,
+        REFERENCES authors(id),
     CONSTRAINT nn_title_books CHECK (title IS NOT NULL),
     CONSTRAINT nn_year_books CHECK (year IS NOT NULL),
     CONSTRAINT valid_year_books CHECK (year >= 1000 AND year <= 2100),
@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS orders(
 
     CONSTRAINT nn_customer_id_orders CHECK (customer_id IS NOT NULL),
     CONSTRAINT fk_customer_id_orders FOREIGN KEY (customer_id)
-        REFERENCES customers(id) ON DELETE CASCADE,
+        REFERENCES customers(id),
     CONSTRAINT nn_created_at_orders CHECK (created_at IS NOT NULL)
 );
 
@@ -57,10 +57,10 @@ CREATE TABLE IF NOT EXISTS order_items(
     CONSTRAINT pk_order_items PRIMARY KEY (order_id, book_id),
     CONSTRAINT nn_order_id_order_items CHECK (order_id IS NOT NULL),
     CONSTRAINT fk_order_id_order_items FOREIGN KEY (order_id)
-        REFERENCES orders(id) ON DELETE CASCADE,
+        REFERENCES orders(id),
     CONSTRAINT nn_book_id_order_items CHECK (book_id IS NOT NULL),
     CONSTRAINT fk_book_id_order_items FOREIGN KEY (book_id)
-        REFERENCES books(id) ON DELETE CASCADE,
+        REFERENCES books(id),
     CONSTRAINT nn_qty_order_items CHECK (qty IS NOT NULL),
     CONSTRAINT valid_qty_order_items CHECK (qty > 0),
     CONSTRAINT nn_unit_price_cents_order_items CHECK (unit_price_cents IS NOT NULL),
