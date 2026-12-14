@@ -23,3 +23,11 @@ VALUES
     (6, 3, 'The Lord of the Rings', 1954, 'fantasy', 2500, 7),
     (7, 4, 'Murder on the Orient Express', 1934, 'mystery', 850, 12),
     (8, 4, 'And Then There Were None', 1939, 'mystery', 800, 6);
+
+INSERT INTO customers (id, name, email)
+VALUES
+    (1, 'Alice', alice@example.com),
+    (2, 'Bob', bob@example.com),
+    (3, 'Carol', carol@example.com),
+    (4, 'Dave', dave@example.com),
+    (5, 'Eve', eve@example.com);
