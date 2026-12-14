@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS customers(
 CREATE TABLE IF NOT EXISTS orders(
     id SERIAL PRIMARY KEY,
     customer_id INT,
-    created_at TIMESTAMPZ,
+    created_at TIMESTAMPTZ,
 
     CONSTRAINT nn_customer_id_orders CHECK (customer_id IS NOT NULL),
     CONSTRAINT fk_customer_id_orders FOREIGN KEY (customer_id)
