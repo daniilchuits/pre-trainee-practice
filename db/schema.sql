@@ -66,3 +66,18 @@ CREATE TABLE IF NOT EXISTS order_items(
     CONSTRAINT nn_unit_price_cents_order_items CHECK (unit_price_cents IS NOT NULL),
     CONSTRAINT valid_unit_price_cents_order_items CHECK (unit_price_cents >= 0)
 );
+
+CREATE INDEX IF NOT EXISTS idx_genre_books
+    ON books(genre);
+
+CREATE INDEX IF NOT EXISTS idx_author_id_books
+    ON books(author_id);
+
+CREATE INDEX IF NOT EXISTS idx_created_at_orders
+    ON orders(created_at);
+
+CREATE INDEX IF NOT EXISTS idx_customer_id_orders
+    ON orders(customer_id);
+
+CREATE INDEX IF NOT EXISTS idx_book_id_order_items
+    ON order_items(book_id);
