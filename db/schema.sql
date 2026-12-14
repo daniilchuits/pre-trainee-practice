@@ -26,3 +26,13 @@ CREATE TABLE IF NOT EXISTS books(
     CONSTRAINT valid_stock_books CHECK (stock >= 0),
     CONSTRAINT uq_author_id_title_books UNIQUE (author_id, title)
 );
+
+CREATE TABLE IF NOT EXISTS customers(
+    id SERIAL PRIMARY KEY,
+    name TEXT,
+    email TEXT,
+
+    CONSTRAINT nn_name_customers CHECK (name IS NOT NULL),
+    CONSTRAINT nn_email_customers CHECK (email IS NOT NULL),
+    CONSTRAINT uq_email_customers UNIQUE (email)
+);
