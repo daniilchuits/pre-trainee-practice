@@ -27,11 +27,11 @@ VALUES
 
 INSERT INTO customers (id, name, email)
 VALUES
-    (1, 'Alice', alice@example.com),
-    (2, 'Bob', bob@example.com),
-    (3, 'Carol', carol@example.com),
-    (4, 'Dave', dave@example.com),
-    (5, 'Eve', eve@example.com);
+    (1, 'Alice', 'alice@example.com'),
+    (2, 'Bob', 'bob@example.com'),
+    (3, 'Carol', 'carol@example.com'),
+    (4, 'Dave', 'dave@example.com'),
+    (5, 'Eve', 'eve@example.com');
 
 INSERT INTO orders (
     id,
