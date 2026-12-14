@@ -78,3 +78,6 @@ CREATE INDEX IF NOT EXISTS idx_created_at_orders
 
 CREATE INDEX IF NOT EXISTS idx_customer_id_orders
     ON orders(customer_id);
+
+CREATE INDEX IF NOT EXISTS idx_book_id_order_items
+    ON order_items(book_id);
