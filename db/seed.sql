@@ -69,3 +69,23 @@ VALUES
     (8, 1, 3, 1250),
     (9, 6, 1, 2500),
     (10, 7, 1, 850);
+
+SELECT setval(
+    pg_get_serial_sequence('authors', 'id'),
+    (SELECT MAX(id) FROM authors)
+);
+
+SELECT setval(
+    pg_get_serial_sequence('books', 'id'),
+    (SELECT MAX(id) FROM books)
+);
+
+SELECT setval(
+    pg_get_serial_sequence('customers', 'id'),
+    (SELECT MAX(id) FROM customers)
+);
+
+SELECT setval(
+    pg_get_serial_sequence('orders', 'id'),
+    (SELECT MAX(id) FROM orders)
+);
