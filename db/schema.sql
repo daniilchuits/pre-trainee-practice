@@ -24,4 +24,5 @@ CREATE TABLE IF NOT EXISTS books(
     CONSTRAINT valid_price_cetns_books CHECK (price_cents >= 0),
     CONSTRAINT nn_stock_books CHECK (stock IS NOT NULL),
     CONSTRAINT valid_stock_books CHECK (stock >= 0),
+    CONSTRAINT uq_author_id_title_books UNIQUE (author_id, title)
 );
