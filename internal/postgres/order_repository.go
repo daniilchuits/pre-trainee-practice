@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
@@ -31,8 +32,18 @@ func (manager *orderRepositoryManager) Place(
 
 	//
 
+	orderID, err = manager.insertIntoOrders(
+		ctx,
+		customerID,
+	)
+	if err != nil {
+		return 0, err
+	}
+
+	//
+
 	for _, item := range items {
-		err = manager.checkUpdateItemExistenceQty(
+		price, err := manager.checkUpdateItemExistenceQty(
 			ctx,
 			item,
 		)
@@ -84,10 +95,33 @@ func (manager *orderRepositoryManager) checkCustomerExistence(
 	return nil
 }
 
+func (manager *orderRepositoryManager) insertIntoOrders(
+	ctx context.Context,
+	customerID int,
+) (int, error) {
+
+	query := `
+		INSERT INTO orders (customer_id, created_at) VALUES
+		($1,$2)
+		RETURNING id
+	`
+
+	var orderID int
+	if _, err := manager.tx.ExecContext(
+		ctx, query, customerID, time.Now(),
+	); err != nil {
+		return 0, fmt.Errorf(
+			"Error inserting into orders: %w",
+			err,
+		)
+	}
+	return orderID, nil
+}
+
 func (manager *orderRepositoryManager) checkUpdateItemExistenceQty(
 	ctx context.Context,
 	item store.ItemInput,
-) error {
+) (int, error) {
 
 	query := `
 		SELECT stock FROM books WHERE id=$1 FOR UPDATE
@@ -104,12 +138,12 @@ func (manager *orderRepositoryManager) checkUpdateItemExistenceQty(
 	if err != nil {
 
 		if errors.Is(err, sql.ErrNoRows) {
-			return fmt.Errorf("Error %w", store.ErrInvalid)
+			return 0, fmt.Errorf("Error %w", store.ErrInvalid)
 		}
-		return err
+		return 0, err
 	}
 	if currStock < item.Qty {
-		return fmt.Errorf(
+		return 0, fmt.Errorf(
 			"Error: curr stock of %d is %d, would like to buy %d %w",
 			item.BookID, currStock, item.Qty, store.ErrUnavailable,
 		)
@@ -119,19 +153,23 @@ func (manager *orderRepositoryManager) checkUpdateItemExistenceQty(
 		UPDATE books
 		SET stock=stock-$1
 		WHERE id=$2
+		RETURNING price_cents
 	`
 
-	if _, err = manager.tx.ExecContext(
+	var priceCents int
+	if err = manager.tx.QueryRowContext(
 		ctx,
 		query,
 		item.Qty,
 		item.BookID,
+	).Scan(
+		&priceCents,
 	); err != nil {
-		return fmt.Errorf(
+		return 0, fmt.Errorf(
 			"Error updating item %d: %w",
 			item.BookID, err,
 		)
 	}
 
-	return nil
+	return priceCents, nil
 }
