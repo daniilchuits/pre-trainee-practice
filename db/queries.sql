@@ -34,3 +34,12 @@ FROM books b
 LEFT JOIN order_items oi ON b.id=oi.book_id
 GROUP BY id, title
 ORDER BY copies desc, id asc;
+
+SELECT 
+    a.name AS author,
+    SUM(oi.qty*oi.unit_price_cents) AS revenue_cents
+FROM authors a
+LEFT JOIN books b ON a.id=b.author_id
+LEFT JOIN order_items oi ON oi.book_id=b.id
+GROUP BY author
+ORDER BY revenue_cents desc, author asc;
