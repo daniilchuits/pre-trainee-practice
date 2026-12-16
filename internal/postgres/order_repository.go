@@ -15,36 +15,18 @@ func (manager *orderRepositoryManager) Place(
 	items []store.ItemInput,
 ) (orderID int, err error) {
 
-	tx, err := manager.repo.BeginTx(ctx, nil)
-	if err != nil {
-		return 0, fmt.Errorf(
-			"Error starting transaction: %w",
-			err,
-		)
+	if err = manager.newTx(ctx); err != nil {
+		return 0, err
 	}
-	defer tx.Rollback()
+	defer manager.tx.Rollback()
 
-	var exists bool
-	query := `
-		SELECT EXIST (SELECT 1 FROM customers WHERE id=$1) FOR UPDATE
-	`
-	if err = tx.QueryRowContext(
+	//
+
+	if err = manager.checkCustomerExistence(
 		ctx,
-		query,
 		customerID,
-	).Scan(
-		&exists,
 	); err != nil {
-		return 0, fmt.Errorf(
-			"Error checking existence of customer %w",
-			err,
-		)
-	}
-	if !exists {
-		return 0, fmt.Errorf(
-			"Customer %d doesn't exist",
-			customerID,
-		)
+		return 0, err
 	}
 
 	//
@@ -61,13 +43,45 @@ func (manager *orderRepositoryManager) Place(
 
 	//
 
-	if err = tx.Commit(); err != nil {
+	if err = manager.tx.Commit(); err != nil {
 		return 0, fmt.Errorf(
 			"Error commiting transaction %w",
 			err,
 		)
 	}
 	return
+}
+
+//
+
+func (manager *orderRepositoryManager) checkCustomerExistence(
+	ctx context.Context,
+	customerID int,
+) error {
+
+	var exists bool
+	query := `
+		SELECT EXIST (SELECT 1 FROM customers WHERE id=$1) FOR UPDATE
+	`
+	if err := manager.tx.QueryRowContext(
+		ctx,
+		query,
+		customerID,
+	).Scan(
+		&exists,
+	); err != nil {
+		return fmt.Errorf(
+			"Error checking existence of customer %w",
+			err,
+		)
+	}
+	if !exists {
+		return fmt.Errorf(
+			"Customer %d doesn't exist",
+			customerID,
+		)
+	}
+	return nil
 }
 
 func (manager *orderRepositoryManager) checkItemExistenceQty(
