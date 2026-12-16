@@ -8,3 +8,13 @@ FROM order_items oi
 JOIN orders o ON o.id=oi.order_id
 GROUP BY year_month
 ORDER BY year_month;
+
+SELECT
+    c.id AS customer_id,
+    c.name AS name,
+    SUM(oi.qty*oi.unit_price_cents) AS spend_cents
+FROM customers c
+JOIN orders o ON c.id= o.customer_id
+JOIN order_items oi ON oi.order_id=o.id
+GROUP BY c.id
+ORDER BY spend_cents DESC, customer_id ASC;
