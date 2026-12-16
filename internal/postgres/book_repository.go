@@ -68,9 +68,18 @@ func (manager *bookRepositoryManager) List(
 			FROM books
 		`
 
-	if genre != "" {
-		query += " WHERE genre=$1"
-	}
+	queryWithGenre := `
+			SELECT 
+				id,
+				author_id,
+				title,
+				year,
+				genre,
+				price_cents,
+				stock
+			FROM books
+			WHERE genre=$1
+	`
 
 	var (
 		rows *sql.Rows
@@ -83,7 +92,7 @@ func (manager *bookRepositoryManager) List(
 		)
 	} else {
 		rows, err = manager.repo.QueryContext(
-			ctx, query, genre,
+			ctx, queryWithGenre, genre,
 		)
 	}
 	if err != nil {

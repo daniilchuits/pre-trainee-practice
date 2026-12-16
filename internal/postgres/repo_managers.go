@@ -32,6 +32,7 @@ func NewBookRepositoryManager(
 	if err = pingWithRetries(repo); err != nil {
 		return nil, err
 	}
+	settingsForDB(repo)
 	return &bookRepositoryManager{repo: repo}, nil
 }
 
@@ -52,6 +53,7 @@ func NewOrderRepositoryManager(
 	if err = pingWithRetries(repo); err != nil {
 		return nil, err
 	}
+	settingsForDB(repo)
 	return &orderRepositoryManager{repo: repo}, nil
 }
 
@@ -80,7 +82,15 @@ func pingWithRetries(repo *sql.DB) error {
 		if err = repo.Ping(); err == nil {
 			return nil
 		}
-		time.Sleep(time.Second)
+		time.Sleep(3 * time.Second)
 	}
 	return err
+}
+
+//
+
+func settingsForDB(repo *sql.DB) {
+	repo.SetMaxOpenConns(10)
+	repo.SetMaxIdleConns(5)
+	repo.SetConnMaxLifetime(30 * time.Minute)
 }
