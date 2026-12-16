@@ -13,6 +13,10 @@ type bookRepositoryManager struct {
 	repo *sql.DB
 }
 
+type orderRepositoryManager struct {
+	repo *sql.DB
+}
+
 //
 
 func NewBookRepositoryManager(
@@ -30,6 +34,26 @@ func NewBookRepositoryManager(
 }
 
 func (manager *bookRepositoryManager) Close() error {
+	return manager.repo.Close()
+}
+
+//
+
+func NewOrderRepositoryManager(
+	url string,
+) (store.OrderRepository, error) {
+
+	repo, err := sql.Open("pgx", os.Getenv("DATABASE_URL"))
+	if err != nil {
+		return nil, err
+	}
+	if err = pingWithRetries(repo); err != nil {
+		return nil, err
+	}
+	return &orderRepositoryManager{repo: repo}, nil
+}
+
+func (manager *orderRepositoryManager) Close() error {
 	return manager.repo.Close()
 }
 

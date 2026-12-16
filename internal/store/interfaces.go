@@ -11,4 +11,5 @@ type BookRepository interface {
 
 type OrderRepository interface {
 	Place(ctx context.Context, customerID int, items []ItemInput) (orderID int, err error)
+	Close() error // same logic
 }
