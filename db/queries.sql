@@ -18,3 +18,10 @@ JOIN orders o ON c.id= o.customer_id
 JOIN order_items oi ON oi.order_id=o.id
 GROUP BY c.id
 ORDER BY spend_cents DESC, customer_id ASC;
+
+SELECT 
+    b.id,
+    b.title
+FROM books b
+LEFT JOIN order_items oi ON b.id=oi.book_id
+WHERE oi.order_id IS NULL;
