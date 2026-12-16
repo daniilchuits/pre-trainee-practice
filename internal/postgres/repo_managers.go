@@ -13,9 +13,11 @@ type bookRepositoryManager struct {
 	repo *sql.DB
 }
 
+//
+
 func NewBookRepositoryManager(
 	url string,
-) (*store.BookRepository, error) {
+) (store.BookRepository, error) {
 
 	repo, err := sql.Open("pgx", os.Getenv("DATABASE_URL"))
 	if err != nil {
@@ -30,6 +32,8 @@ func NewBookRepositoryManager(
 func (manager *bookRepositoryManager) Close() error {
 	return manager.repo.Close()
 }
+
+//
 
 func pingWithRetries(repo *sql.DB) error {
 
