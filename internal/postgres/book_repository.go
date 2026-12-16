@@ -44,7 +44,7 @@ func (manager *bookRepositoryManager) Get(
 	); err != nil {
 
 		if errors.Is(err, sql.ErrNoRows) {
-			return store.Book{}, store.ErrNotFound
+			return store.Book{}, fmt.Errorf("Error %w", store.ErrNotFound)
 		}
 		return store.Book{}, err
 	}
@@ -115,5 +115,49 @@ func (manager *bookRepositoryManager) List(
 		return nil, fmt.Errorf("Error scanning books: %w", err)
 	}
 	return books, nil
+}
 
+func (manager *bookRepositoryManager) UpdateStock(
+	ctx context.Context,
+	id int,
+	stock int,
+) error {
+
+	if stock <= 0 {
+		return fmt.Errorf("Error %w", store.ErrInvalid)
+	}
+
+	query := `
+		SELECT stock FROM books WHERE id=$1
+	`
+
+	var currStock int
+	if err := manager.repo.QueryRowContext(
+		ctx, query, id,
+	).Scan(
+		&currStock,
+	); err != nil {
+		return fmt.Errorf("Error %w", store.ErrNotFound)
+	}
+
+	if stock > currStock {
+		return fmt.Errorf("Error %w", store.ErrUnavailable)
+	}
+
+	query = `
+		UPDATE books
+		SET stock=stock-$1
+		WHERE id=$2
+	`
+
+	_, err := manager.repo.ExecContext(
+		ctx,
+		query,
+		stock,
+		id,
+	)
+	if err != nil {
+		return fmt.Errorf("Error %w", err)
+	}
+	return nil
 }
