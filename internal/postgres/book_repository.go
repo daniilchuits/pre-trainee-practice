@@ -56,97 +56,64 @@ func (manager *bookRepositoryManager) List(
 	genre string,
 ) ([]store.Book, error) {
 
+	query := `
+			SELECT 
+				id,
+				author_id,
+				title,
+				year,
+				genre,
+				price_cents,
+				stock
+			FROM books
+		`
+
 	if genre != "" {
-		query := `
-			SELECT 
-				id,
-				author_id,
-				title,
-				year,
-				genre,
-				price_cents,
-				stock
-			FROM books
-			WHERE genre=$1
-		`
+		query += " WHERE genre=$1"
+	}
 
-		rows, err := manager.repo.QueryContext(
-			ctx, query, genre,
-		)
-		if err != nil {
-			return nil, fmt.Errorf("Error selecting books by genre: %w", err)
-		}
-		defer rows.Close()
+	var (
+		rows *sql.Rows
+		err  error
+	)
 
-		var books []store.Book
-		for rows.Next() {
-
-			var book store.Book
-
-			if err = rows.Scan(
-				&book.ID,
-				&book.AuthorID,
-				&book.Title,
-				&book.Year,
-				&book.Genre,
-				&book.PriceCents,
-				&book.Stock,
-			); err != nil {
-				return nil, fmt.Errorf("Error scanning book: %w", err)
-			}
-
-			books = append(books, book)
-		}
-
-		if err = rows.Err(); err != nil {
-			return nil, fmt.Errorf("Error scanning books: %w", err)
-		}
-		return books, nil
-
-	} else {
-		query := `
-			SELECT 
-				id,
-				author_id,
-				title,
-				year,
-				genre,
-				price_cents,
-				stock
-			FROM books
-		`
-
-		rows, err := manager.repo.QueryContext(
+	if genre == "" {
+		rows, err = manager.repo.QueryContext(
 			ctx, query,
 		)
-		if err != nil {
-			return nil, fmt.Errorf("Error quering books: %w", err)
-		}
-		defer rows.Close()
-
-		var books []store.Book
-		for rows.Next() {
-
-			var book store.Book
-
-			if err = rows.Scan(
-				&book.ID,
-				&book.AuthorID,
-				&book.Title,
-				&book.Year,
-				&book.Genre,
-				&book.PriceCents,
-				&book.Stock,
-			); err != nil {
-				return nil, fmt.Errorf("Error scanning book: %w", err)
-			}
-
-			books = append(books, book)
-		}
-
-		if err = rows.Err(); err != nil {
-			return nil, fmt.Errorf("Error scanning books: %w", err)
-		}
-		return books, nil
+	} else {
+		rows, err = manager.repo.QueryContext(
+			ctx, query, genre,
+		)
 	}
+	if err != nil {
+		return nil, fmt.Errorf("Error quering books: %w", err)
+	}
+	defer rows.Close()
+
+	var books []store.Book
+	for rows.Next() {
+
+		var book store.Book
+
+		if err = rows.Scan(
+			&book.ID,
+			&book.AuthorID,
+			&book.Title,
+			&book.Year,
+			&book.Genre,
+			&book.PriceCents,
+			&book.Stock,
+		); err != nil {
+			return nil, fmt.Errorf("Error scanning book: %w", err)
+		}
+
+		books = append(books, book)
+	}
+
+	if err = rows.Err(); err != nil {
+		return nil, fmt.Errorf("Error scanning books: %w", err)
+	}
+	return books, nil
+
 }
