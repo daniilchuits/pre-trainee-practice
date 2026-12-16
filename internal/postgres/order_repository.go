@@ -47,6 +47,11 @@ func (manager *orderRepositoryManager) Place(
 	//
 
 	for _, item := range items {
+
+		if err = validateItemQty(item.Qty); err != nil {
+			return 0, err
+		}
+
 		price, err := manager.checkUpdateItemExistenceQty(
 			ctx,
 			item,
@@ -87,6 +92,13 @@ func validateItems(items []store.ItemInput) error {
 	return nil
 }
 
+func validateItemQty(qty int) error {
+	if qty < 1 {
+		return store.ErrInvalid
+	}
+	return nil
+}
+
 //
 
 func (manager *orderRepositoryManager) checkCustomerExistence(
@@ -96,7 +108,9 @@ func (manager *orderRepositoryManager) checkCustomerExistence(
 
 	var exists bool
 	query := `
-		SELECT EXIST (SELECT 1 FROM customers WHERE id=$1) FOR UPDATE
+		SELECT EXIST (
+			SELECT 1 FROM customers WHERE id=$1
+		);
 	`
 	if err := manager.tx.QueryRowContext(
 		ctx,
@@ -162,7 +176,7 @@ func (manager *orderRepositoryManager) checkUpdateItemExistenceQty(
 	if err != nil {
 
 		if errors.Is(err, sql.ErrNoRows) {
-			return 0, fmt.Errorf("Error %w", store.ErrInvalid)
+			return 0, fmt.Errorf("Error %w", store.ErrNotFound)
 		}
 		return 0, err
 	}
@@ -197,6 +211,8 @@ func (manager *orderRepositoryManager) checkUpdateItemExistenceQty(
 
 	return priceCents, nil
 }
+
+//
 
 func (manager *orderRepositoryManager) insertIntoOrderItems(
 	ctx context.Context,
