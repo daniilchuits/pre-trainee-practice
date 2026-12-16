@@ -52,3 +52,5 @@ ORDER BY copies desc, id asc;
                      ->  Seq Scan on order_items oi  (cost=0.00..1.13 rows=13 width=8)
 (9 rows)
 ```
+
+Creating index doesn't garantee its usage. On small tables or queries that will scan lots of data, postgresql's query planner can use Seq Scan even if there is a suitable index for the query. We can check it on example of my code. Even with the existed index, explain shows that on postgres' planner opinion it will be cheaper to scan all rows in the table than to access the index.
