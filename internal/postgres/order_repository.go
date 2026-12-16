@@ -32,7 +32,7 @@ func (manager *orderRepositoryManager) Place(
 	//
 
 	for _, item := range items {
-		err = manager.checkItemExistenceQty(
+		err = manager.checkUpdateItemExistenceQty(
 			ctx,
 			item,
 		)
@@ -84,7 +84,7 @@ func (manager *orderRepositoryManager) checkCustomerExistence(
 	return nil
 }
 
-func (manager *orderRepositoryManager) checkItemExistenceQty(
+func (manager *orderRepositoryManager) checkUpdateItemExistenceQty(
 	ctx context.Context,
 	item store.ItemInput,
 ) error {
@@ -114,5 +114,24 @@ func (manager *orderRepositoryManager) checkItemExistenceQty(
 			item.BookID, currStock, item.Qty, store.ErrUnavailable,
 		)
 	}
+
+	query = `
+		UPDATE books
+		SET stock=stock-$1
+		WHERE id=$2
+	`
+
+	if _, err = manager.tx.ExecContext(
+		ctx,
+		query,
+		item.Qty,
+		item.BookID,
+	); err != nil {
+		return fmt.Errorf(
+			"Error updating item %d: %w",
+			item.BookID, err,
+		)
+	}
+
 	return nil
 }
