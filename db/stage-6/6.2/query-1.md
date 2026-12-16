@@ -9,3 +9,13 @@ Of course we need to select the revenue (qty*unit-price) and get the sum cause >
 For created_at we need to use date_trunc('', ...) so it will truncate created_at to the required precision.
 Also as I need the date format to be 'YYYY-MM', I need to use TO_CHAR('') and make it to the right format.
 At the end of the query we must add aliases for revenue and created_at
+
+Result:
+```
+ year_month | revenue_cents
+------------+---------------
+ 2025-01    |          5150
+ 2025-02    |          5450
+ 2025-03    |          5200
+ 2025-04    |          7100
+```
