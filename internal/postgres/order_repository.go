@@ -16,6 +16,10 @@ func (manager *orderRepositoryManager) Place(
 	items []store.ItemInput,
 ) (orderID int, err error) {
 
+	if err = validateItems(items); err != nil {
+		return 0, err
+	}
+
 	if err = manager.newTx(ctx); err != nil {
 		return 0, err
 	}
@@ -71,6 +75,16 @@ func (manager *orderRepositoryManager) Place(
 		)
 	}
 	return
+}
+
+//
+
+func validateItems(items []store.ItemInput) error {
+
+	if len(items) == 0 {
+		return store.ErrInvalid
+	}
+	return nil
 }
 
 //
