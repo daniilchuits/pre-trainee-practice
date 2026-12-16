@@ -1,6 +1,7 @@
 package postgres
 
 import (
+	"context"
 	"database/sql"
 	"os"
 	"time"
@@ -15,6 +16,7 @@ type bookRepositoryManager struct {
 
 type orderRepositoryManager struct {
 	repo *sql.DB
+	tx   *sql.Tx
 }
 
 //
@@ -51,6 +53,17 @@ func NewOrderRepositoryManager(
 		return nil, err
 	}
 	return &orderRepositoryManager{repo: repo}, nil
+}
+
+func (manager *orderRepositoryManager) newTx(
+	ctx context.Context,
+) error {
+	tx, err := manager.repo.BeginTx(ctx, nil)
+	if err != nil {
+		return nil
+	}
+	manager.tx = tx
+	return nil
 }
 
 func (manager *orderRepositoryManager) Close() error {
