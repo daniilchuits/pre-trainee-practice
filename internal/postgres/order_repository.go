@@ -2,6 +2,8 @@ package postgres
 
 import (
 	"context"
+	"database/sql"
+	"errors"
 	"fmt"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
@@ -24,7 +26,7 @@ func (manager *orderRepositoryManager) Place(
 
 	var exists bool
 	query := `
-		SELECT EXIST (SELECT 1 FROM customers WHERE id=$1)
+		SELECT EXIST (SELECT 1 FROM customers WHERE id=$1) FOR UPDATE
 	`
 	if err = tx.QueryRowContext(
 		ctx,
@@ -47,6 +49,18 @@ func (manager *orderRepositoryManager) Place(
 
 	//
 
+	for _, item := range items {
+		err = manager.checkItemExistenceQty(
+			ctx,
+			item,
+		)
+		if err != nil {
+			return 0, err
+		}
+	}
+
+	//
+
 	if err = tx.Commit(); err != nil {
 		return 0, fmt.Errorf(
 			"Error commiting transaction %w",
@@ -54,4 +68,37 @@ func (manager *orderRepositoryManager) Place(
 		)
 	}
 	return
+}
+
+func (manager *orderRepositoryManager) checkItemExistenceQty(
+	ctx context.Context,
+	item store.ItemInput,
+) error {
+
+	query := `
+		SELECT stock FROM books WHERE id=$1 FOR UPDATE
+	`
+
+	var currStock int
+	err := manager.tx.QueryRowContext(
+		ctx,
+		query,
+		item.BookID,
+	).Scan(
+		&currStock,
+	)
+	if err != nil {
+
+		if errors.Is(err, sql.ErrNoRows) {
+			return fmt.Errorf("Error %w", store.ErrInvalid)
+		}
+		return err
+	}
+	if currStock < item.Qty {
+		return fmt.Errorf(
+			"Error: curr stock of %d is %d, would like to buy %d %w",
+			item.BookID, currStock, item.Qty, store.ErrUnavailable,
+		)
+	}
+	return nil
 }
