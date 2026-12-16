@@ -29,8 +29,8 @@ WHERE oi.order_id IS NULL;
 SELECT 
     b.id AS id,
     b.title AS title,
-    SUM(oi.qty) AS copies
+    COALESCE(SUM(oi.qty), 0) AS copies
 FROM books b
-JOIN order_items oi ON b.id=oi.book_id
+LEFT JOIN order_items oi ON b.id=oi.book_id
 GROUP BY id, title
 ORDER BY copies desc, id asc;
