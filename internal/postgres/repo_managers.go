@@ -5,6 +5,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
 
@@ -14,7 +15,7 @@ type bookRepositoryManager struct {
 
 func NewBookRepositoryManager(
 	url string,
-) (*bookRepositoryManager, error) {
+) (*store.BookRepository, error) {
 
 	repo, err := sql.Open("pgx", os.Getenv("DATABASE_URL"))
 	if err != nil {
@@ -24,6 +25,10 @@ func NewBookRepositoryManager(
 		return nil, err
 	}
 	return &bookRepositoryManager{repo: repo}, nil
+}
+
+func (manager *bookRepositoryManager) Close() error {
+	return manager.repo.Close()
 }
 
 func pingWithRetries(repo *sql.DB) error {
