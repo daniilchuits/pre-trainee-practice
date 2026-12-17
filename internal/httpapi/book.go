@@ -28,3 +28,18 @@ func (inMem *inMemoryBooks) List(
 		return b, nil
 	}
 }
+
+func (inMem *inMemoryBooks) Get(
+	ctx context.Context,
+	id int,
+) (store.Book, error) {
+
+	if id > len(inMem.book)-1 {
+		return store.Book{}, store.ErrInvalid
+	}
+
+	if ctx.Err() != nil {
+		return store.Book{}, ctx.Err()
+	}
+	return inMem.book[id], nil
+}
