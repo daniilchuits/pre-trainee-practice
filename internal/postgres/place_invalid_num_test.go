@@ -48,6 +48,16 @@ func TestPlaceInvalidNum(t *testing.T) {
 
 	for _, tt := range testcases {
 		t.Run(tt.name, func(t *testing.T) {
+
+			book, err := bookManager.Get(context.Background(), tt.items[0].BookID)
+			if err != nil {
+				t.Fatalf(
+					"Error getting before-place book: %v",
+					err,
+				)
+			}
+			initStock := book.Stock
+
 			orderID, err := orderManager.Place(
 				context.Background(),
 				tt.customerID,
@@ -63,6 +73,22 @@ func TestPlaceInvalidNum(t *testing.T) {
 				t.Errorf(
 					"Unexpected orderID, want id > 0, got %d",
 					orderID,
+				)
+			}
+
+			book, err = bookManager.Get(context.Background(), tt.items[0].BookID)
+			if err != nil {
+				t.Fatalf(
+					"Error getting before-place book: %v",
+					err,
+				)
+			}
+			finalStock := book.Stock
+
+			if initStock != finalStock {
+				t.Errorf(
+					"Unexpected stock of book, at the start=%d, at the end=%d, must equal",
+					initStock, finalStock,
 				)
 			}
 		})
