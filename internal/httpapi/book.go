@@ -64,3 +64,6 @@ func (inMem *inMemoryBooks) UpdateStock(
 	(*inMem).book[id].Stock = currStock - stock
 	return nil
 }
+
+// I don't know why but I implemented methods
+// from store.BookRepository I DONT KNOW WHY
