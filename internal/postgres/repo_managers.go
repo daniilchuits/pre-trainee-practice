@@ -3,6 +3,7 @@ package postgres
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"os"
 	"time"
 
@@ -84,7 +85,7 @@ func pingWithRetries(repo *sql.DB) error {
 		}
 		time.Sleep(3 * time.Second)
 	}
-	return err
+	return fmt.Errorf("Error pinging: %w", err)
 }
 
 //
