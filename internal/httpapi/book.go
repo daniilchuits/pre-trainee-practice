@@ -34,7 +34,7 @@ func (inMem *inMemoryBooks) Get(
 	id int,
 ) (store.Book, error) {
 
-	if id > len(inMem.book)-1 {
+	if id > len(inMem.book)+1 {
 		return store.Book{}, store.ErrInvalid
 	}
 
@@ -42,4 +42,25 @@ func (inMem *inMemoryBooks) Get(
 		return store.Book{}, ctx.Err()
 	}
 	return inMem.book[id], nil
+}
+
+func (inMem *inMemoryBooks) UpdateStock(
+	ctx context.Context,
+	id int,
+	stock int,
+) error {
+
+	if id > len(inMem.book)+1 {
+		return store.ErrInvalid
+	}
+	if ctx.Err() != nil {
+		return ctx.Err()
+	}
+	currStock := (*inMem).book[id].Stock
+	if currStock < stock {
+		return store.ErrUnavailable
+	}
+
+	(*inMem).book[id].Stock = currStock - stock
+	return nil
 }
