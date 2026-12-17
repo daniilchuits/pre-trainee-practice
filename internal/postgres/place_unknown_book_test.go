@@ -72,4 +72,16 @@ func TestPlaceUnknownBook(t *testing.T) {
 			expOrderID, orderID,
 		)
 	}
+
+	// check if the book was not inserted somehow
+	_, err = bookManager.Get(
+		context.Background(),
+		unknownBookID,
+	)
+	if !errors.Is(err, store.ErrNotFound) {
+		t.Fatalf(
+			"Unexpected error, want %v, got %v",
+			store.ErrNotFound, err,
+		)
+	}
 }
