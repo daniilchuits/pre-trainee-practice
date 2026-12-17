@@ -19,18 +19,14 @@ func TestGetBook4(t *testing.T) {
 	}
 	defer manager.Close()
 
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
-
 	testcases := []struct {
 		name string
-		ctx  context.Context
 	}{
 		{
-			"Ctx background", context.Background(),
+			"Ctx background",
 		},
 		{
-			"Ctx with timeout", ctx,
+			"Ctx with timeout",
 		},
 	}
 	const id = 4
@@ -41,7 +37,17 @@ func TestGetBook4(t *testing.T) {
 
 	for _, tt := range testcases {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := manager.Get(tt.ctx, id)
+
+			ctx := context.Background()
+			if tt.name == "Ctx with timeout" {
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithTimeout(
+					ctx, 3*time.Second,
+				)
+				defer cancel()
+			}
+
+			got, err := manager.Get(ctx, id)
 			if err != nil {
 				t.Fatalf("Error getting book: %v", err)
 			}
