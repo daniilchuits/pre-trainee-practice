@@ -2,12 +2,6 @@ package httpapi
 
 import "github.com/daniilchuits/pre-trainee-practice/internal/store"
 
-type Customer struct {
-	ID    int
-	Name  string
-	Email string
-}
-
 var customers = []Customer{
 	{1, "Alice", "alice@example.com"},
 	{2, "Bob", "bob@example.com"},
