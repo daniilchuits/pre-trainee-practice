@@ -12,12 +12,16 @@ func (inMem *inMemoryBooks) List(
 ) ([]store.Book, error) {
 
 	var books []store.Book
-	booksCh := make(chan []store.Book)
+	booksCh := make(chan []store.Book, 1)
 
-	for _, book := range inMem.book {
-		if book.Genre == genre {
-			books = append(books, book)
+	if genre != "" {
+		for _, book := range inMem.book {
+			if book.Genre == genre {
+				books = append(books, book)
+			}
 		}
+	} else {
+		books = inMem.book
 	}
 	booksCh <- books
 

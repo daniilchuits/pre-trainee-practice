@@ -1,4 +1,4 @@
-package api
+package main
 
 import (
 	"errors"
@@ -14,7 +14,7 @@ func main() {
 
 	inMemory := handlers.NewBookRepository()
 
-	mux.HandleFunc("/api/books")
+	mux.HandleFunc("GET /api/books", inMemory.ListBooks)
 
 	if err := http.ListenAndServe(":8080", mux); err != nil {
 
