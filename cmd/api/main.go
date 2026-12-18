@@ -5,14 +5,14 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
+	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/handlers"
 )
 
 func main() {
 
 	mux := http.NewServeMux()
 
-	inMemory := httpapi.NewInMemoryBooks()
+	inMemory := handlers.NewBookRepository()
 
 	mux.HandleFunc("/api/books")
 
