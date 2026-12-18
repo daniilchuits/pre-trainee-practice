@@ -78,6 +78,9 @@ func (in *inMemoryBooks) PostBook(
 ) (*store.Book, error) {
 
 	currMaxID++
+	if err := validateAuthor(book); err != nil {
+		return nil, err
+	}
 	book.ID = currMaxID
 
 	if ctx.Err() != nil {

@@ -86,3 +86,10 @@ var books = []store.Book{
 }
 
 var currMaxID int = 8
+
+var authors = []Author{
+	{ID: 1, Name: "George Orwell"},
+	{ID: 2, Name: "Jane Austen"},
+	{ID: 3, Name: "J.R.R. Tolkien"},
+	{ID: 4, Name: "Agatha Christie"},
+}
