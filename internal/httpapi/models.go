@@ -20,4 +20,7 @@ type Author struct {
 
 var (
 	AuthorNotFound error = errors.New("Author is not found")
+	EmptyGenre     error = errors.New("Empty book's genre")
+	InvalidYear    error = errors.New("Invalid year of book")
+	EmptyTitle     error = errors.New("Empty book's title")
 )
