@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"log"
 	"net/http"
 )
@@ -12,8 +13,10 @@ func (book *bookRepository) ListBooks(w http.ResponseWriter, r *http.Request) {
 
 	var listReq ListReq
 	if err := json.NewDecoder(r.Body).Decode(&listReq); err != nil {
-		http.Error(w, "Error decoding request", 400)
-		return
+		if !errors.Is(err, io.EOF) {
+			http.Error(w, "Error decoding request", 400)
+			return
+		}
 	}
 
 	books, err := book.repo.ListBooks(
