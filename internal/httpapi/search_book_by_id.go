@@ -1,11 +1,11 @@
 package httpapi
 
-func (in *inMemoryBooks) searchByID(id int) error {
+func (in *inMemoryBooks) searchByID(id int) (int, error) {
 
-	for _, book := range in.book {
+	for i, book := range in.book {
 		if id == book.ID {
-			return nil
+			return i, nil
 		}
 	}
-	return BookNotFound
+	return 0, BookNotFound
 }
