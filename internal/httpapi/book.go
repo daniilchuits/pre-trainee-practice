@@ -98,4 +98,16 @@ func (in *inMemoryBooks) PutBook(
 	ctx context.Context,
 	id int,
 	book store.Book,
-)
+) (*store.Book, error) {
+
+	idx, err := in.searchByID(id)
+	if err != nil {
+		return nil, err
+	}
+	if ctx.Err() != nil {
+		return nil, err
+	}
+	book.ID = id
+	(*in).book[idx] = book
+	return &book, nil
+}
