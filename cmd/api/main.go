@@ -17,6 +17,7 @@ func main() {
 	mux.HandleFunc("GET /api/books", inMemory.ListBooks)
 	mux.HandleFunc("GET /api/books/{id}", inMemory.OneBook)
 	mux.HandleFunc("POST /api/books", inMemory.PostBook)
+	mux.HandleFunc("PUT /api/books/{id}", inMemory.PutBook)
 
 	if err := http.ListenAndServe(":8080", mux); err != nil {
 
