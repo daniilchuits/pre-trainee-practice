@@ -6,7 +6,7 @@ type inMemoryBooks struct {
 	book []store.Book
 }
 
-func NewInMemoryBooks() *inMemoryBooks {
+func NewInMemoryBooks() store.BookRepository {
 	return &inMemoryBooks{
 		book: books,
 	}
