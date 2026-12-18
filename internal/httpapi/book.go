@@ -69,10 +69,6 @@ func (inMem *inMemoryBooks) UpdateStock(
 	return nil
 }
 
-func (in *inMemoryBooks) Close() error {
-	return nil
-}
-
 // I don't know why but I implemented methods
 // from store.BookRepository I DONT KNOW WHY
 
