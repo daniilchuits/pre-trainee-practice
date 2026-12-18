@@ -20,6 +20,7 @@ func (l listReq) toParams() usecases.ListParams {
 }
 
 type book struct {
+	ID         int    `json:"id"`
 	AuthorID   int    `json:"author_id"`
 	Title      string `json:"title"`
 	Year       int    `json:"year"`
@@ -30,6 +31,18 @@ type book struct {
 
 func (b book) toStore() store.Book {
 	return store.Book{
+		AuthorID:   b.AuthorID,
+		Title:      b.Title,
+		Year:       b.Year,
+		Genre:      b.Genre,
+		PriceCents: b.PriceCents,
+		Stock:      b.Stock,
+	}
+}
+
+func backToHTTPBook(b *store.Book) book {
+	return book{
+		ID:         b.ID,
 		AuthorID:   b.AuthorID,
 		Title:      b.Title,
 		Year:       b.Year,
