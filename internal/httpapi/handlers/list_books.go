@@ -11,6 +11,12 @@ import (
 
 func (book *bookRepository) ListBooks(w http.ResponseWriter, r *http.Request) {
 
+	if r.Method != http.MethodGet {
+		w.Header().Set("Allow", http.MethodGet)
+		http.Error(w, "Method not allowed", 405)
+		return
+	}
+
 	var listReq ListReq
 	if err := json.NewDecoder(r.Body).Decode(&listReq); err != nil {
 		if !errors.Is(err, io.EOF) {
