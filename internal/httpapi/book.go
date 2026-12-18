@@ -93,3 +93,9 @@ func (in *inMemoryBooks) PostBook(
 	in.book = append(in.book, book)
 	return &book, nil
 }
+
+func (in *inMemoryBooks) PutBook(
+	ctx context.Context,
+	id int,
+	book store.Book,
+)
