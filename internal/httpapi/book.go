@@ -75,3 +75,19 @@ func (in *inMemoryBooks) Close() error {
 
 // I don't know why but I implemented methods
 // from store.BookRepository I DONT KNOW WHY
+
+func (in *inMemoryBooks) PostBook(
+	ctx context.Context,
+	book store.Book,
+) (*store.Book, error) {
+
+	currMaxID++
+	book.ID = currMaxID
+
+	if ctx.Err() != nil {
+		return nil, ctx.Err()
+	}
+
+	in.book = append(in.book, book)
+	return &book, nil
+}

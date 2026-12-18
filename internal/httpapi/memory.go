@@ -84,3 +84,5 @@ var books = []store.Book{
 		Stock:      6,
 	},
 }
+
+var currMaxID int = 8
