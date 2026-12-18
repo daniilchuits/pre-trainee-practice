@@ -2,6 +2,7 @@ package usecases
 
 import (
 	"errors"
+	"fmt"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
@@ -19,10 +20,12 @@ func paginateBooks(
 	}
 	books = books[offset:]
 
-	if limit < 1 {
-		return nil, errors.New("Limit is less than one")
+	if limit == 0 {
+		limit = defaultLimit
 	}
-	limit = min(limit, len(books), 100)
-	limit = max(limit, defaultLimit)
+	limit = min(limit, defaultLimit, len(books))
+	if limit < 1 {
+		return nil, fmt.Errorf("Invalid limit. It is %d", limit)
+	}
 	return books[:limit], nil
 }
