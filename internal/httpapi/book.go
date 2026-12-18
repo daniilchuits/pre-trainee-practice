@@ -104,6 +104,12 @@ func (in *inMemoryBooks) PutBook(
 	if err != nil {
 		return nil, err
 	}
+	if err = validateBook(book); err != nil {
+		return nil, err
+	}
+	if err = validateAuthor(book); err != nil {
+		return nil, err
+	}
 	if ctx.Err() != nil {
 		return nil, err
 	}
