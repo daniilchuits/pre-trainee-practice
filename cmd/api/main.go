@@ -15,6 +15,7 @@ func main() {
 	inMemory := handlers.NewBookRepository()
 
 	mux.HandleFunc("GET /api/books", inMemory.ListBooks)
+	mux.HandleFunc("GET /api/books/{id}", inMemory.OneBook)
 
 	if err := http.ListenAndServe(":8080", mux); err != nil {
 
