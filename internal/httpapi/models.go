@@ -23,4 +23,6 @@ var (
 	EmptyGenre     error = errors.New("Empty book's genre")
 	InvalidYear    error = errors.New("Invalid year of book")
 	EmptyTitle     error = errors.New("Empty book's title")
+
+	BookNotFound error = errors.New("Book is not found")
 )

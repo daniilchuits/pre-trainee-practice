@@ -93,3 +93,27 @@ func (in *inMemoryBooks) PostBook(
 	in.book = append(in.book, book)
 	return &book, nil
 }
+
+func (in *inMemoryBooks) PutBook(
+	ctx context.Context,
+	id int,
+	book store.Book,
+) (*store.Book, error) {
+
+	idx, err := in.searchByID(id)
+	if err != nil {
+		return nil, err
+	}
+	if err = validateBook(book); err != nil {
+		return nil, err
+	}
+	if err = validateAuthor(book); err != nil {
+		return nil, err
+	}
+	if ctx.Err() != nil {
+		return nil, err
+	}
+	book.ID = id
+	(*in).book[idx] = book
+	return &book, nil
+}

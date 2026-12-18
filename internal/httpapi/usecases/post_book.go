@@ -11,9 +11,5 @@ func (repo *BookRepositoryUsecase) PostBook(
 	book store.Book,
 ) (*store.Book, error) {
 
-	retBook, err := repo.repo.PostBook(ctx, book)
-	if err != nil {
-		return nil, err
-	}
-	return retBook, nil
+	return repo.repo.PostBook(ctx, book)
 }
