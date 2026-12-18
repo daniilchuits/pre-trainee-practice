@@ -17,7 +17,7 @@ func (book *bookRepository) ListBooks(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var listReq ListReq
+	var listReq listReq
 	if err := json.NewDecoder(r.Body).Decode(&listReq); err != nil {
 		if !errors.Is(err, io.EOF) {
 			http.Error(w, "Error decoding request", 400)
