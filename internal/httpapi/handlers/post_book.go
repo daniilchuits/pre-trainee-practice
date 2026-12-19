@@ -18,6 +18,8 @@ func (repo *bookRepository) PostBook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	w.WriteHeader(201)
+
 	var book book
 	if err := json.NewDecoder(r.Body).Decode(&book); err != nil {
 		http.Error(w, "Error decoding request", 400)

@@ -18,6 +18,8 @@ func (repo *bookRepository) DeleteBook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	w.WriteHeader(204)
+
 	idStr := r.PathValue("id")
 	id, err := strconv.Atoi(idStr)
 	if err != nil {
