@@ -22,4 +22,5 @@ type InMemoryBookRepository interface {
 	UpdateStock(ctx context.Context, id int, stock int) error
 	PostBook(ctx context.Context, book store.Book) (*store.Book, error)
 	PutBook(ctx context.Context, id int, book store.Book) (*store.Book, error)
+	Delete(ctx context.Context, id int) (*store.Book, error)
 }
