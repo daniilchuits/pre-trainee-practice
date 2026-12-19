@@ -7,7 +7,8 @@ import (
 )
 
 type inMemoryBooks struct {
-	book []store.Book
+	book   []store.Book
+	orders []Order
 }
 
 func NewInMemoryBooks() InMemoryBookRepository {

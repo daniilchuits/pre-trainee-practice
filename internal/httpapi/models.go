@@ -1,6 +1,9 @@
 package httpapi
 
-import "errors"
+import (
+	"errors"
+	"time"
+)
 
 type Customer struct {
 	ID    int
@@ -16,6 +19,12 @@ type respError struct {
 type Author struct {
 	ID   int
 	Name string
+}
+
+type Order struct {
+	ID         int
+	CustomerID int
+	CreatedAT  time.Time
 }
 
 var (
