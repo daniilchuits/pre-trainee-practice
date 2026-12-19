@@ -2,7 +2,6 @@ package usecases
 
 import (
 	"errors"
-	"fmt"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
@@ -13,19 +12,28 @@ func paginateBooks(
 	offset int,
 ) ([]store.Book, error) {
 
-	const defaultLimit = 20
+	const (
+		defaultLimit = 20
+		maxLimit     = 100
+	)
 
-	if offset > len(books) {
-		return nil, errors.New("Books' len is less than offset")
+	if offset < 0 {
+		return nil, errors.New("Invalid offset")
+	} else if limit < 0 {
+		return nil, errors.New("Invalid limit")
 	}
-	books = books[offset:]
 
 	if limit == 0 {
 		limit = defaultLimit
 	}
-	limit = min(limit, defaultLimit, len(books))
-	if limit < 1 {
-		return nil, fmt.Errorf("Invalid limit. It is %d", limit)
+	limit = min(limit, maxLimit)
+
+	if offset >= len(books) {
+		return []store.Book{}, nil
 	}
-	return books[:limit], nil
+
+	end := min(limit+offset, len(books))
+
+	return books[offset:end], nil
+
 }
