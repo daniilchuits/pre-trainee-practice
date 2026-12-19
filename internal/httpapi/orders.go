@@ -1,6 +1,9 @@
 package httpapi
 
-import "context"
+import (
+	"context"
+	"time"
+)
 
 func (in *inMemoryOrders) PostOrder(
 	ctx context.Context,
@@ -19,6 +22,7 @@ func (in *inMemoryOrders) PostOrder(
 	}
 	currMaxOrderID++
 	order.ID = currMaxOrderID
+	order.CreatedAt = time.Now()
 	in.orders = append(in.orders, order)
 	return &order, nil
 }
