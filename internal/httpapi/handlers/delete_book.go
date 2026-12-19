@@ -1,8 +1,13 @@
 package handlers
 
 import (
+	"encoding/json"
+	"errors"
+	"log"
 	"net/http"
 	"strconv"
+
+	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
 )
 
 func (repo *bookRepository) DeleteBook(w http.ResponseWriter, r *http.Request) {
@@ -23,5 +28,17 @@ func (repo *bookRepository) DeleteBook(w http.ResponseWriter, r *http.Request) {
 	book, err := repo.repo.DeleteBook(r.Context(), id)
 	if err != nil {
 
+		if errors.Is(err, httpapi.BookNotFound) {
+			http.Error(w, "Book not found", 404)
+			return
+		}
+		log.Println("Error deleting:", err)
+		http.Error(w, "Internal server error", 500)
+		return
+	}
+
+	if err = json.NewEncoder(w).Encode(backToHTTPBook(book)); err != nil {
+		http.Error(w, "Error encoding", 500)
+		return
 	}
 }
