@@ -24,7 +24,7 @@ type Author struct {
 type Order struct {
 	ID         int
 	CustomerID int
-	CreatedAT  time.Time
+	CreatedAt  time.Time
 }
 
 var (
@@ -36,4 +36,7 @@ var (
 	CustomerNotExists error = errors.New("Customer with that ID do not exists")
 
 	BookNotFound error = errors.New("Book is not found")
+
+	NullCustomerID error = errors.New("Null customer_id")
+	NullCreatedAt  error = errors.New("Null created_at")
 )

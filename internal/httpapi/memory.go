@@ -95,3 +95,5 @@ var authors = []Author{
 }
 
 var orders []Order
+
+var currMaxOrderID int = 0
