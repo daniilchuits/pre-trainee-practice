@@ -33,5 +33,7 @@ var (
 	InvalidYear    error = errors.New("Invalid year of book")
 	EmptyTitle     error = errors.New("Empty book's title")
 
+	CustomerNotExists error = errors.New("Customer with that ID do not exists")
+
 	BookNotFound error = errors.New("Book is not found")
 )
