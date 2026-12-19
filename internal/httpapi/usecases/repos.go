@@ -13,3 +13,13 @@ func NewBookRepository() *BookRepositoryUsecase {
 		repo: httpapi.NewInMemoryBooks(),
 	}
 }
+
+type OrderRepositoryUsecase struct {
+	repo httpapi.InMemoryOrderRepository
+}
+
+func NewOrderRepository() *OrderRepositoryUsecase {
+	return &OrderRepositoryUsecase{
+		repo: httpapi.NewInMemoryOrders(),
+	}
+}

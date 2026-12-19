@@ -1,6 +1,6 @@
 package httpapi
 
-func (in *inMemoryBooks) customerExists(
+func (in *inMemoryOrders) customerExists(
 	customerID int,
 ) error {
 

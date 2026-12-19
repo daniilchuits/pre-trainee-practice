@@ -2,7 +2,7 @@ package httpapi
 
 import "context"
 
-func (in *inMemoryBooks) PostOrder(
+func (in *inMemoryOrders) PostOrder(
 	ctx context.Context,
 	order Order,
 ) (*Order, error) {

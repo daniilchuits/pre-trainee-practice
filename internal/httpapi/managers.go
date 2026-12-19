@@ -9,6 +9,10 @@ import (
 type inMemoryBooks struct {
 	book      []store.Book
 	customers []Customer
+}
+
+type inMemoryOrders struct {
+	customers []Customer
 	orders    []Order
 }
 
@@ -16,6 +20,13 @@ func NewInMemoryBooks() InMemoryBookRepository {
 	return &inMemoryBooks{
 		book:      books,
 		customers: customers,
+	}
+}
+
+func NewInMemoryOrders() InMemoryOrderRepository {
+	return &inMemoryOrders{
+		customers: customers,
+		orders:    []Order{},
 	}
 }
 
