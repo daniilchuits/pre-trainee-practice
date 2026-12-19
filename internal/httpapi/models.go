@@ -32,6 +32,8 @@ var (
 	EmptyGenre     error = errors.New("Empty book's genre")
 	InvalidYear    error = errors.New("Invalid year of book")
 	EmptyTitle     error = errors.New("Empty book's title")
+	InvalidPrice   error = errors.New("Invalid price")
+	InvalidStock   error = errors.New("Invalid stock")
 
 	CustomerNotExists error = errors.New("Customer with that ID do not exists")
 

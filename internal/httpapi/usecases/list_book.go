@@ -2,6 +2,7 @@ package usecases
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
@@ -19,12 +20,12 @@ func (repo *BookRepositoryUsecase) ListBooks(
 
 	books, err := repo.repo.List(ctx, params.Genre)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("error getting list: %w", err)
 	}
 
 	books, err = paginateBooks(books, params.Limit, params.Offset)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("error paginate: %w", err)
 	}
 	return books, nil
 }
