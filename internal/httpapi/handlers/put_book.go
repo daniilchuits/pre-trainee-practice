@@ -9,7 +9,6 @@ import (
 	"strconv"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
-	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
 
 func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
@@ -27,13 +26,13 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var book store.Book
+	var book book
 	if err := json.NewDecoder(r.Body).Decode(&book); err != nil {
 		http.Error(w, "Error decoding request", 400)
 		return
 	}
 
-	retBook, err := repo.repo.PutBook(r.Context(), id, book)
+	retBook, err := repo.repo.PutBook(r.Context(), id, book.toStore())
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
 			return
