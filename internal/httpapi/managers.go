@@ -27,3 +27,7 @@ type InMemoryBookRepository interface {
 	PutBook(ctx context.Context, id int, book store.Book) (*store.Book, error)
 	Delete(ctx context.Context, id int) (*store.Book, error)
 }
+
+type InMemoryOrderRepository interface {
+	PostOrder(ctx context.Context, order Order) (*Order, error)
+}
