@@ -14,16 +14,16 @@ func (inMem *inMemoryBooks) List(
 	var books []store.Book
 	booksCh := make(chan []store.Book, 1)
 
-	if genre != "" {
+	if genre == "" {
+		booksCh <- inMem.book
+	} else {
 		for _, book := range inMem.book {
 			if book.Genre == genre {
 				books = append(books, book)
 			}
 		}
-	} else {
-		books = inMem.book
+		booksCh <- books
 	}
-	booksCh <- books
 
 	select {
 	case <-ctx.Done():
