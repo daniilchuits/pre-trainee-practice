@@ -14,4 +14,11 @@ func (in *inMemoryBooks) PostOrder(
 		return nil, err
 	}
 
+	if ctx.Err() != nil {
+		return nil, ctx.Err()
+	}
+	currMaxOrderID++
+	order.ID = currMaxOrderID
+	in.orders = append(in.orders, order)
+	return &order, nil
 }
