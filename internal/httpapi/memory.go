@@ -93,3 +93,7 @@ var authors = []Author{
 	{ID: 3, Name: "J.R.R. Tolkien"},
 	{ID: 4, Name: "Agatha Christie"},
 }
+
+var orders []Order
+
+var currMaxOrderID int = 0

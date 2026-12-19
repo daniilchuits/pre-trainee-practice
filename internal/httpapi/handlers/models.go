@@ -1,6 +1,9 @@
 package handlers
 
 import (
+	"time"
+
+	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/usecases"
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
@@ -49,5 +52,26 @@ func backToHTTPBook(b *store.Book) book {
 		Genre:      b.Genre,
 		PriceCents: b.PriceCents,
 		Stock:      b.Stock,
+	}
+}
+
+type Order struct {
+	ID         int       `json:"id"`
+	CustomerID int       `json:"customer_id"`
+	CreatedAt  time.Time `json:"created_at"`
+}
+
+func (o Order) toDomain() httpapi.Order {
+	return httpapi.Order{
+		CustomerID: o.CustomerID,
+		CreatedAt:  o.CreatedAt,
+	}
+}
+
+func backToHTTPOrder(order *httpapi.Order) Order {
+	return Order{
+		ID:         order.ID,
+		CustomerID: order.CustomerID,
+		CreatedAt:  order.CreatedAt,
 	}
 }

@@ -69,9 +69,6 @@ func (inMem *inMemoryBooks) UpdateStock(
 	return nil
 }
 
-// I don't know why but I implemented methods
-// from store.BookRepository I DONT KNOW WHY
-
 func (in *inMemoryBooks) PostBook(
 	ctx context.Context,
 	book store.Book,
@@ -115,5 +112,19 @@ func (in *inMemoryBooks) PutBook(
 	}
 	book.ID = id
 	(*in).book[idx] = book
+	return &book, nil
+}
+
+func (in *inMemoryBooks) Delete(
+	ctx context.Context,
+	id int,
+) (*store.Book, error) {
+
+	idx, err := in.searchByID(id)
+	if err != nil {
+		return nil, err
+	}
+	book := in.book[idx]
+	in.book = append(in.book[:idx], in.book[idx:]...)
 	return &book, nil
 }

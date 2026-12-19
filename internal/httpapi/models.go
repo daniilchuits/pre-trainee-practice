@@ -1,6 +1,9 @@
 package httpapi
 
-import "errors"
+import (
+	"errors"
+	"time"
+)
 
 type Customer struct {
 	ID    int
@@ -18,11 +21,22 @@ type Author struct {
 	Name string
 }
 
+type Order struct {
+	ID         int
+	CustomerID int
+	CreatedAt  time.Time
+}
+
 var (
 	AuthorNotFound error = errors.New("Author is not found")
 	EmptyGenre     error = errors.New("Empty book's genre")
 	InvalidYear    error = errors.New("Invalid year of book")
 	EmptyTitle     error = errors.New("Empty book's title")
 
+	CustomerNotExists error = errors.New("Customer with that ID do not exists")
+
 	BookNotFound error = errors.New("Book is not found")
+
+	NullCustomerID error = errors.New("Null customer_id")
+	NullCreatedAt  error = errors.New("Null created_at")
 )

@@ -7,12 +7,26 @@ import (
 )
 
 type inMemoryBooks struct {
-	book []store.Book
+	book      []store.Book
+	customers []Customer
+}
+
+type inMemoryOrders struct {
+	customers []Customer
+	orders    []Order
 }
 
 func NewInMemoryBooks() InMemoryBookRepository {
 	return &inMemoryBooks{
-		book: books,
+		book:      books,
+		customers: customers,
+	}
+}
+
+func NewInMemoryOrders() InMemoryOrderRepository {
+	return &inMemoryOrders{
+		customers: customers,
+		orders:    []Order{},
 	}
 }
 
@@ -22,4 +36,9 @@ type InMemoryBookRepository interface {
 	UpdateStock(ctx context.Context, id int, stock int) error
 	PostBook(ctx context.Context, book store.Book) (*store.Book, error)
 	PutBook(ctx context.Context, id int, book store.Book) (*store.Book, error)
+	Delete(ctx context.Context, id int) (*store.Book, error)
+}
+
+type InMemoryOrderRepository interface {
+	PostOrder(ctx context.Context, order Order) (*Order, error)
 }
