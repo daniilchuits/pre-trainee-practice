@@ -4,6 +4,7 @@ import (
 	"errors"
 	"log"
 	"net/http"
+	"os"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/handlers"
 )
@@ -12,15 +13,28 @@ func main() {
 
 	mux := http.NewServeMux()
 
-	inMemoryBooks := handlers.NewBookRepository()
-	inMemoryOrders := handlers.NewOrderRepository()
+	var books interface {
+		ListBooks(w http.ResponseWriter, r *http.Request)
+		OneBook(w http.ResponseWriter, r *http.Request)
+		PostBook(w http.ResponseWriter, r *http.Request)
+		PutBook(w http.ResponseWriter, r *http.Request)
+		DeleteBook(w http.ResponseWriter, r *http.Request)
+	}
+	var orders interface {
+		PostOrder(w http.ResponseWriter, r *http.Request)
+	}
 
-	mux.HandleFunc("GET /api/books", inMemoryBooks.ListBooks)
-	mux.HandleFunc("GET /api/books/{id}", inMemoryBooks.OneBook)
-	mux.HandleFunc("POST /api/books", inMemoryBooks.PostBook)
-	mux.HandleFunc("PUT /api/books/{id}", inMemoryBooks.PutBook)
-	mux.HandleFunc("DELETE /api/books/{id}", inMemoryBooks.DeleteBook)
-	mux.HandleFunc("POST /api/orders", inMemoryOrders.PostOrder)
+	if os.Getenv("DATABASE_URL") == "" {
+		books = handlers.NewBookRepository()
+		orders = handlers.NewOrderRepository()
+	}
+
+	mux.HandleFunc("GET /api/books", books.ListBooks)
+	mux.HandleFunc("GET /api/books/{id}", books.OneBook)
+	mux.HandleFunc("POST /api/books", books.PostBook)
+	mux.HandleFunc("PUT /api/books/{id}", books.PutBook)
+	mux.HandleFunc("DELETE /api/books/{id}", books.DeleteBook)
+	mux.HandleFunc("POST /api/orders", orders.PostOrder)
 
 	if err := http.ListenAndServe(":8080", mux); err != nil {
 
