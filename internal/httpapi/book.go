@@ -12,25 +12,21 @@ func (inMem *inMemoryBooks) List(
 ) ([]store.Book, error) {
 
 	var books []store.Book
-	booksCh := make(chan []store.Book, 1)
 
 	if genre == "" {
-		booksCh <- inMem.book
+		return inMem.book, nil
 	} else {
 		for _, book := range inMem.book {
 			if book.Genre == genre {
 				books = append(books, book)
 			}
 		}
-		booksCh <- books
 	}
 
-	select {
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	case b := <-booksCh:
-		return b, nil
+	if err := ctx.Err(); err != nil {
+		return nil, err
 	}
+	return books, nil
 }
 
 func (inMem *inMemoryBooks) Get(
@@ -38,7 +34,7 @@ func (inMem *inMemoryBooks) Get(
 	id int,
 ) (store.Book, error) {
 
-	if id > len(inMem.book)+1 {
+	if id < 1 || id > len(inMem.book) {
 		return store.Book{}, store.ErrInvalid
 	}
 
@@ -54,18 +50,18 @@ func (inMem *inMemoryBooks) UpdateStock(
 	stock int,
 ) error {
 
-	if id > len(inMem.book)+1 {
+	if id < 1 || id > len(inMem.book) {
 		return store.ErrInvalid
 	}
 	if ctx.Err() != nil {
 		return ctx.Err()
 	}
-	currStock := (*inMem).book[id].Stock
+	currStock := (*inMem).book[id-1].Stock
 	if currStock < stock {
 		return store.ErrUnavailable
 	}
 
-	(*inMem).book[id].Stock = currStock - stock
+	(*inMem).book[id-1].Stock = currStock - stock
 	return nil
 }
 
@@ -107,7 +103,7 @@ func (in *inMemoryBooks) PutBook(
 	if err = validateAuthor(book); err != nil {
 		return nil, err
 	}
-	if ctx.Err() != nil {
+	if err = ctx.Err(); err != nil {
 		return nil, err
 	}
 	book.ID = id
@@ -125,6 +121,6 @@ func (in *inMemoryBooks) Delete(
 		return nil, err
 	}
 	book := in.book[idx]
-	in.book = append(in.book[:idx], in.book[idx:]...)
+	in.book = append(in.book[:idx], in.book[idx+1:]...)
 	return &book, nil
 }
