@@ -7,13 +7,15 @@ import (
 )
 
 type inMemoryBooks struct {
-	book   []store.Book
-	orders []Order
+	book      []store.Book
+	customers []Customer
+	orders    []Order
 }
 
 func NewInMemoryBooks() InMemoryBookRepository {
 	return &inMemoryBooks{
-		book: books,
+		book:      books,
+		customers: customers,
 	}
 }
 
