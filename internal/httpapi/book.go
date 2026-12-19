@@ -45,7 +45,7 @@ func (inMem *inMemoryBooks) Get(
 	if ctx.Err() != nil {
 		return store.Book{}, ctx.Err()
 	}
-	return inMem.book[id], nil
+	return inMem.book[id-1], nil
 }
 
 func (inMem *inMemoryBooks) UpdateStock(
