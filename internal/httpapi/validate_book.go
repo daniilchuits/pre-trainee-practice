@@ -13,6 +13,10 @@ func validateBook(book store.Book) error {
 		return fmt.Errorf("%w: %d", InvalidYear, book.Year)
 	} else if book.Title == "" {
 		return EmptyTitle
+	} else if book.PriceCents <= 0 {
+		return fmt.Errorf("%w: %d", InvalidPrice, book.PriceCents)
+	} else if book.Stock <= 0 {
+		return fmt.Errorf("%w: %d", InvalidStock, book.Stock)
 	}
 	return nil
 }

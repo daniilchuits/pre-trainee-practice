@@ -26,7 +26,7 @@ func NewInMemoryBooks() InMemoryBookRepository {
 func NewInMemoryOrders() InMemoryOrderRepository {
 	return &inMemoryOrders{
 		customers: customers,
-		orders:    []Order{},
+		orders:    orders,
 	}
 }
 
