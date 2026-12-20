@@ -86,9 +86,48 @@ func TestPostBookEmptyBody(t *testing.T) {
 	if record.Code != 400 {
 		t.Fatalf(
 			"Unexpected status code: want %d, got %d. Body: %s",
-			404,
+			400,
 			record.Code,
 			record.Body.String(),
 		)
 	}
+}
+
+func TestPostBookEmptyTitle(t *testing.T) {
+
+	postBook := book{
+		AuthorID: 2,
+		// Title:      "posted book",
+		Year:       2017,
+		Genre:      "fictiombl4",
+		PriceCents: 228,
+		Stock:      1,
+	}
+	postBookB, err := json.Marshal(postBook)
+	if err != nil {
+		t.Fatalf(
+			"Error marshaling: %v",
+			err,
+		)
+	}
+
+	req := httptest.NewRequest(
+		http.MethodPost,
+		"/api/books",
+		bytes.NewBuffer(postBookB),
+	)
+	record := httptest.NewRecorder()
+
+	repo := NewBookRepository()
+	repo.PostBook(record, req)
+
+	if record.Code != 400 {
+		t.Fatalf(
+			"Unexpected status code: want %d, got %d. Body: %s",
+			400,
+			record.Code,
+			record.Body.String(),
+		)
+	}
+
 }

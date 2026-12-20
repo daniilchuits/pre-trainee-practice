@@ -29,6 +29,7 @@ var (
 	EmptyTitle     error = errors.New("Empty book's title")
 	InvalidPrice   error = errors.New("Invalid price")
 	InvalidStock   error = errors.New("Invalid stock")
+	ValidateBook   error = errors.New("Error validating book")
 
 	CustomerNotExists error = errors.New("Customer with that ID do not exists")
 
