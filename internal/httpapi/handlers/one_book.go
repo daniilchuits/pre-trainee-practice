@@ -40,7 +40,7 @@ func (repo *bookRepository) OneBook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if err = json.NewEncoder(w).Encode(book); err != nil {
+	if err = json.NewEncoder(w).Encode(backToHTTPBook(book)); err != nil {
 		http.Error(w, "Error encoding", 500)
 		return
 	}
