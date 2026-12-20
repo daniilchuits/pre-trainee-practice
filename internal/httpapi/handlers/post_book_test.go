@@ -44,8 +44,11 @@ func TestPostBook(t *testing.T) {
 		)
 	}
 
+	gotId := got.ID // save got.ID to future comparison
+	got.ID = 0
+
 	want := postBook
-	want.ID = 9 // only works if len(in-memory.Books) == 8 by default
+
 	if want != got {
 		t.Errorf(
 			"Unexpected record, want %v, got %v",
