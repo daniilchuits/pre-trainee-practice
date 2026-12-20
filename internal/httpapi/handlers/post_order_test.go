@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestPostOrder(t *testing.T) {
+func TestPostOrderValid(t *testing.T) {
 
 	record := httptest.NewRecorder()
 
@@ -66,6 +66,41 @@ func TestPostOrder(t *testing.T) {
 		t.Errorf(
 			"Unexpected customerID, want %d, got %d",
 			order.CustomerID, got.CustomerID,
+		)
+	}
+}
+
+func TestPostOrderEmptyBody(t *testing.T) {
+
+	order := Order{}
+	orderB, err := json.Marshal(order)
+	if err != nil {
+		t.Fatalf(
+			"Error marshaling order: %v",
+			err,
+		)
+	}
+
+	record := httptest.NewRecorder()
+	req := httptest.NewRequest(
+		http.MethodPost,
+		"/api/orders",
+		bytes.NewBuffer(orderB),
+	)
+
+	repo := NewOrderRepository()
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/orders", repo.PostOrder)
+
+	mux.ServeHTTP(record, req)
+
+	if record.Code != 400 {
+		t.Fatalf(
+			"Unexpected status code: want %d, got %d. Body: %s",
+			400,
+			record.Code,
+			record.Body.String(),
 		)
 	}
 }
