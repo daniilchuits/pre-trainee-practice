@@ -57,3 +57,25 @@ func TestDeleteBook(t *testing.T) {
 		)
 	}
 }
+
+func TestDeleteBookUnfound(t *testing.T) {
+
+	req := httptest.NewRequest(http.MethodDelete, "/api/books/99", nil)
+	record := httptest.NewRecorder()
+
+	repo := NewBookRepository()
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("DELETE /api/books/{id}", repo.DeleteBook)
+
+	mux.ServeHTTP(record, req)
+
+	if record.Code != 404 {
+		t.Fatalf(
+			"Unexpected status code: want %d, got %d. Body: %s",
+			404,
+			record.Code,
+			record.Body.String(),
+		)
+	}
+}
