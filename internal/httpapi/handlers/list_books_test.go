@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"bytes"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -37,5 +38,38 @@ func TestListBooks(t *testing.T) {
 				idx,
 			)
 		}
+	}
+}
+
+func TestOneBookBigLimit(t *testing.T) {
+
+	limit := listReq{
+		Limit: 999,
+	}
+	limitB, err := json.Marshal(limit)
+	if err != nil {
+		t.Fatalf(
+			"Error marshaling limit: %v",
+			err,
+		)
+	}
+
+	req := httptest.NewRequest(http.MethodGet, "/api/books", bytes.NewBuffer(limitB))
+	record := httptest.NewRecorder()
+
+	repo := NewBookRepository()
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/books", repo.ListBooks)
+
+	mux.ServeHTTP(record, req)
+
+	if record.Code != 400 {
+		t.Fatalf(
+			"Unexpected status code: want %d, got %d. Body: %s",
+			400,
+			record.Code,
+			record.Body.String(),
+		)
 	}
 }
