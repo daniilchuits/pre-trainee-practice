@@ -29,4 +29,13 @@ func TestListBooks(t *testing.T) {
 			len(books),
 		)
 	}
+
+	for idx, book := range books {
+		if book.ID == 0 {
+			t.Errorf(
+				"Empty ID in books[%d]",
+				idx,
+			)
+		}
+	}
 }
