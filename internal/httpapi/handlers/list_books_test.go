@@ -22,4 +22,11 @@ func TestListBooks(t *testing.T) {
 			err,
 		)
 	}
+
+	if len(books) == 0 { //empty in-memory books storage is invalid
+		t.Fatalf(
+			"Unexpected len of in-memory books: %d",
+			len(books),
+		)
+	}
 }
