@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func TestOneBook(t *testing.T) {
+func TestOneBookValid(t *testing.T) {
 
 	req := httptest.NewRequest(http.MethodGet, "/api/books/1", nil)
 	record := httptest.NewRecorder()
@@ -18,6 +18,15 @@ func TestOneBook(t *testing.T) {
 	mux.HandleFunc("/api/books/{id}", repo.OneBook)
 
 	mux.ServeHTTP(record, req)
+
+	if record.Code != 200 {
+		t.Fatalf(
+			"Unexpected status code: want %d, got %d. Body: %s",
+			200,
+			record.Code,
+			record.Body.String(),
+		)
+	}
 
 	var got book
 	if err := json.NewDecoder(record.Body).Decode(&got); err != nil {
@@ -41,6 +50,50 @@ func TestOneBook(t *testing.T) {
 		t.Errorf(
 			"Unexpected response, want %v, got %v",
 			want, got,
+		)
+	}
+}
+
+func TestOneBookUnfound(t *testing.T) {
+
+	req := httptest.NewRequest(http.MethodGet, "/api/books/99", nil)
+	record := httptest.NewRecorder()
+
+	repo := NewBookRepository()
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/books/{id}", repo.OneBook)
+
+	mux.ServeHTTP(record, req)
+
+	if record.Code != 404 {
+		t.Fatalf(
+			"Unexpected status code: want %d, got %d. Body: %s",
+			404,
+			record.Code,
+			record.Body.String(),
+		)
+	}
+}
+
+func TestOneBookInvalid(t *testing.T) {
+
+	req := httptest.NewRequest(http.MethodGet, "/api/books/abc", nil)
+	record := httptest.NewRecorder()
+
+	repo := NewBookRepository()
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/books/{id}", repo.OneBook)
+
+	mux.ServeHTTP(record, req)
+
+	if record.Code != 400 {
+		t.Fatalf(
+			"Unexpected status code: want %d, got %d. Body: %s",
+			400,
+			record.Code,
+			record.Body.String(),
 		)
 	}
 }

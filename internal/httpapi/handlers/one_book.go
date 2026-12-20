@@ -46,7 +46,7 @@ func (repo *bookRepository) OneBook(w http.ResponseWriter, r *http.Request) {
 			log.Printf("Book with id %d was not found", id)
 			writeError(
 				w,
-				http.StatusBadRequest,
+				404,
 				notFound,
 				"book was not found",
 			)
