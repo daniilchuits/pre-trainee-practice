@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"testing"
 )
 
@@ -38,4 +39,29 @@ func TestPutBook(t *testing.T) {
 	mux.HandleFunc("/api/books/{id}", repo.PutBook)
 
 	mux.ServeHTTP(record, req)
+	wantIDStr := req.FormValue("id") // also add comparison with link's id
+	wantID, err := strconv.Atoi(wantIDStr)
+	if err != nil {
+		t.Fatalf(
+			"Error getting id from path: %v",
+			err,
+		)
+	}
+
+	var got book
+	if err = json.NewDecoder(record.Body).Decode(&got); err != nil {
+		t.Fatalf(
+			"Error decoding record: %v",
+			err,
+		)
+	}
+
+	gotID := got.ID
+	got.ID = 0
+	if gotID != wantID {
+		t.Errorf(
+			"Unexpected book's id, want %d, got %d",
+			wantID, gotID,
+		)
+	}
 }
