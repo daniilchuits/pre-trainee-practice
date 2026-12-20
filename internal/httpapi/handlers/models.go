@@ -95,4 +95,5 @@ var (
 	encoding         = "error_encoding"
 	decoding         = "error_decoding"
 	badRequest       = "bad_request"
+	convertingID     = "error_converting"
 )
