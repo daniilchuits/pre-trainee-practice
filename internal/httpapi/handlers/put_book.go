@@ -13,6 +13,11 @@ import (
 
 func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 
+	const maxBodySize = 1 << 20
+
+	r.Body = http.MaxBytesReader(w, r.Body, maxBodySize)
+	defer r.Body.Close()
+
 	if r.Method != http.MethodPut {
 		w.Header().Set("Allow", http.MethodPut)
 		http.Error(w, "Method not allowed", 405)
