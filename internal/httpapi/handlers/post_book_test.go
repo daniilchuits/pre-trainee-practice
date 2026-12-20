@@ -131,3 +131,44 @@ func TestPostBookEmptyTitle(t *testing.T) {
 	}
 
 }
+
+func TestPostBookWithoutContentType(t *testing.T) {
+
+	postBook := book{
+		AuthorID:   2,
+		Title:      "posted book",
+		Year:       2017,
+		Genre:      "fictiombl4",
+		PriceCents: 228,
+		Stock:      1,
+	}
+	postBookB, err := json.Marshal(postBook)
+	if err != nil {
+		t.Fatalf(
+			"Error marshaling: %v",
+			err,
+		)
+	}
+
+	req := httptest.NewRequest(
+		http.MethodPost,
+		"/api/books",
+		bytes.NewBuffer(postBookB),
+	)
+	req.Header.Del("Content-Type")
+	// without 'Content-Type'  json.NewDecoder will still
+	// try to decode request to json
+	record := httptest.NewRecorder()
+
+	repo := NewBookRepository()
+	repo.PostBook(record, req)
+
+	if record.Code != 200 {
+		t.Fatalf(
+			"Unexpected status code: want %d, got %d. Body: %s",
+			200,
+			record.Code,
+			record.Body.String(),
+		)
+	}
+}
