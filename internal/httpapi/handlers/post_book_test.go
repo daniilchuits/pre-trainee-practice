@@ -36,4 +36,11 @@ func TestPostBook(t *testing.T) {
 	repo := NewBookRepository()
 	repo.PostBook(record, req)
 
+	var got book
+	if err = json.NewDecoder(record.Body).Decode(&got); err != nil {
+		t.Fatalf(
+			"Error decoding result: %v",
+			err,
+		)
+	}
 }
