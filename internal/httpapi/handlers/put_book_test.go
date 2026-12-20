@@ -3,13 +3,15 @@ package handlers
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
-	"strconv"
 	"testing"
 )
 
 func TestPutBook(t *testing.T) {
+
+	const bookID = 1
 
 	putBook := book{
 		AuthorID:   2,
@@ -30,21 +32,22 @@ func TestPutBook(t *testing.T) {
 	record := httptest.NewRecorder()
 	req := httptest.NewRequest(
 		http.MethodPut,
-		"/api/books/1",
+		fmt.Sprintf("/api/books/%d", bookID),
 		bytes.NewBuffer(putBookB),
 	)
 	repo := NewBookRepository()
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("/api/books/{id}", repo.PutBook)
+	mux.HandleFunc("PUT /api/books/{id}", repo.PutBook)
 
 	mux.ServeHTTP(record, req)
-	wantIDStr := req.FormValue("id") // also add comparison with link's id
-	wantID, err := strconv.Atoi(wantIDStr)
-	if err != nil {
+
+	if record.Code != http.StatusOK {
 		t.Fatalf(
-			"Error getting id from path: %v",
-			err,
+			"Unexpected status code: want %d, got %d. Body: %s",
+			http.StatusOK,
+			record.Code,
+			record.Body.String(),
 		)
 	}
 
@@ -58,10 +61,18 @@ func TestPutBook(t *testing.T) {
 
 	gotID := got.ID
 	got.ID = 0
-	if gotID != wantID {
+	if gotID != bookID {
 		t.Errorf(
 			"Unexpected book's id, want %d, got %d",
-			wantID, gotID,
+			bookID, gotID,
+		)
+	}
+
+	want := putBook
+	if got != want {
+		t.Errorf(
+			"Unexpected record, want %v, got %v",
+			want, got,
 		)
 	}
 }
