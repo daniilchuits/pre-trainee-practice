@@ -2,6 +2,7 @@ package httpapi
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
@@ -71,10 +72,10 @@ func (in *inMemoryBooks) PostBook(
 ) (*store.Book, error) {
 
 	if err := validateBook(book); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("%w: %w", ValidateBook, err)
 	}
 	if err := validateAuthor(book); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("%w: %w", ValidateBook, err)
 	}
 	currMaxID++
 	book.ID = currMaxID

@@ -28,8 +28,6 @@ func (repo *bookRepository) PostBook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	w.WriteHeader(201)
-
 	var book book
 	if err := json.NewDecoder(r.Body).Decode(&book); err != nil {
 		log.Println("Error decoding request:", err)
@@ -55,6 +53,14 @@ func (repo *bookRepository) PostBook(w http.ResponseWriter, r *http.Request) {
 			return
 		} else if errors.Is(err, context.Canceled) {
 			return
+		} else if errors.Is(err, httpapi.ValidateBook) {
+			writeError(
+				w,
+				400,
+				invalid,
+				"empty title",
+			)
+			return
 		}
 		log.Println("Error posting book:", err)
 		writeError(
@@ -76,4 +82,5 @@ func (repo *bookRepository) PostBook(w http.ResponseWriter, r *http.Request) {
 		)
 		return
 	}
+	w.WriteHeader(201)
 }
