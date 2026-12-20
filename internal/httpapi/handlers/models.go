@@ -4,7 +4,6 @@ import (
 	"time"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
-	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/usecases"
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
 
@@ -14,8 +13,8 @@ type listReq struct {
 	Offset int    `json:"offset"`
 }
 
-func (l listReq) toParams() usecases.ListParams {
-	return usecases.ListParams{
+func (l listReq) toListReq() httpapi.ListReq {
+	return httpapi.ListReq{
 		Genre:  l.Genre,
 		Limit:  l.Limit,
 		Offset: l.Offset,
@@ -88,7 +87,6 @@ type respError struct {
 var (
 	notFound         = "not_found"
 	invalid          = "invalid"
-	unavailable      = "unavailable"
 	internal         = "internal_server_error"
 	badInt           = "bad_integer"
 	methodNotAllowed = "method_not_allowed"

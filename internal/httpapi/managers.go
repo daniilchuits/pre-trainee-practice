@@ -31,7 +31,7 @@ func NewInMemoryOrders() InMemoryOrderRepository {
 }
 
 type InMemoryBookRepository interface {
-	List(ctx context.Context, genre string) ([]store.Book, error)
+	List(ctx context.Context, list ListReq) ([]store.Book, error)
 	Get(ctx context.Context, id int) (store.Book, error)
 	UpdateStock(ctx context.Context, id int, stock int) error
 	PostBook(ctx context.Context, book store.Book) (*store.Book, error)
