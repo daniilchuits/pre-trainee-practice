@@ -15,13 +15,13 @@ func TestDeleteBook(t *testing.T) {
 	record := httptest.NewRecorder()
 	req := httptest.NewRequest(
 		http.MethodDelete,
-		fmt.Sprintf("DELETE /api/books/%d", bookID),
+		fmt.Sprintf("/api/books/%d", bookID),
 		nil,
 	)
 	repo := NewBookRepository()
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("/api/books/{id}", repo.DeleteBook)
+	mux.HandleFunc("DELETE /api/books/{id}", repo.DeleteBook)
 
 	mux.ServeHTTP(record, req)
 
