@@ -43,11 +43,12 @@ func (repo *bookRepository) OneBook(w http.ResponseWriter, r *http.Request) {
 		if errors.Is(err, context.Canceled) {
 			return
 		} else if errors.Is(err, store.ErrInvalid) {
+			log.Printf("Book with id %d was not found", id)
 			writeError(
 				w,
 				http.StatusBadRequest,
 				notFound,
-				fmt.Sprintf("book with id %d was not found", id),
+				"book was not found",
 			)
 			return
 		}

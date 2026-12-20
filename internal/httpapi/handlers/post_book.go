@@ -48,7 +48,7 @@ func (repo *bookRepository) PostBook(w http.ResponseWriter, r *http.Request) {
 		if errors.Is(err, httpapi.AuthorNotFound) {
 			writeError(
 				w,
-				400,
+				404,
 				notFound,
 				"author not found",
 			)
