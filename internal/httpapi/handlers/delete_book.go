@@ -15,7 +15,12 @@ func (repo *bookRepository) DeleteBook(w http.ResponseWriter, r *http.Request) {
 
 	if r.Method != http.MethodDelete {
 		w.Header().Set("Allow", http.MethodDelete)
-		writeError(w, 405, methodNotAllowed, "method is not allowed")
+		writeError(
+			w,
+			http.StatusMethodNotAllowed,
+			methodNotAllowed,
+			"method is not allowed",
+		)
 		return
 	}
 

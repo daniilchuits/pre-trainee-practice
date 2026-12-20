@@ -93,4 +93,6 @@ var (
 	badInt           = "bad_integer"
 	methodNotAllowed = "method_not_allowed"
 	encoding         = "error_encoding"
+	decoding         = "error_decoding"
+	badRequest       = "bad_request"
 )
