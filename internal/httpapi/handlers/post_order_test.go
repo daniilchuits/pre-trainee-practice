@@ -52,4 +52,20 @@ func TestPostOrder(t *testing.T) {
 			err,
 		)
 	}
+
+	if got.ID <= 0 {
+		t.Errorf(
+			"Unexpected ID %d",
+			got.ID,
+		)
+	}
+	if got.CreatedAt.IsZero() {
+		t.Error("CreatedAt is zero")
+	}
+	if got.CustomerID != order.CustomerID {
+		t.Errorf(
+			"Unexpected customerID, want %d, got %d",
+			order.CustomerID, got.CustomerID,
+		)
+	}
 }
