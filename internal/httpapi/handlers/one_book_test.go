@@ -75,3 +75,25 @@ func TestOneBookUnfound(t *testing.T) {
 		)
 	}
 }
+
+func TestOneBookInvalid(t *testing.T) {
+
+	req := httptest.NewRequest(http.MethodGet, "/api/books/abc", nil)
+	record := httptest.NewRecorder()
+
+	repo := NewBookRepository()
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/books/{id}", repo.OneBook)
+
+	mux.ServeHTTP(record, req)
+
+	if record.Code != 400 {
+		t.Fatalf(
+			"Unexpected status code: want %d, got %d. Body: %s",
+			400,
+			record.Code,
+			record.Body.String(),
+		)
+	}
+}
