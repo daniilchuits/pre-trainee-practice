@@ -75,6 +75,14 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 				"book was not found",
 			)
 			return
+		} else if errors.Is(err, httpapi.ValidateBook) {
+			log.Println("Validation error:", err)
+			writeError(
+				w,
+				400,
+				invalid,
+				"validation error",
+			)
 		}
 
 		log.Println("Error putting book:", err)

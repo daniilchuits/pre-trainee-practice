@@ -99,10 +99,10 @@ func (in *inMemoryBooks) PutBook(
 		return nil, err
 	}
 	if err = validateBook(book); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("%w: %w", ValidateBook, err)
 	}
 	if err = validateAuthor(book); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("%w: %w", ValidateBook, err)
 	}
 	if err = ctx.Err(); err != nil {
 		return nil, err

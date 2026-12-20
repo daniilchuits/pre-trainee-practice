@@ -9,7 +9,7 @@ import (
 	"testing"
 )
 
-func TestPutBook(t *testing.T) {
+func TestPutBookValid(t *testing.T) {
 
 	const bookID = 1
 
@@ -73,6 +73,40 @@ func TestPutBook(t *testing.T) {
 		t.Errorf(
 			"Unexpected record, want %v, got %v",
 			want, got,
+		)
+	}
+}
+
+func TestPutBooksEmptyBody(t *testing.T) {
+
+	putBook := book{}
+	putBookB, err := json.Marshal(putBook)
+	if err != nil {
+		t.Fatalf(
+			"Error marshaling: %v",
+			err,
+		)
+	}
+
+	record := httptest.NewRecorder()
+	req := httptest.NewRequest(
+		http.MethodPut,
+		"/api/books/4",
+		bytes.NewBuffer(putBookB),
+	)
+	repo := NewBookRepository()
+
+	mux := http.NewServeMux()
+	mux.HandleFunc("PUT /api/books/{id}", repo.PutBook)
+
+	mux.ServeHTTP(record, req)
+
+	if record.Code != 400 {
+		t.Fatalf(
+			"Unexpected status code: want %d, got %d. Body: %s",
+			400,
+			record.Code,
+			record.Body.String(),
 		)
 	}
 }
