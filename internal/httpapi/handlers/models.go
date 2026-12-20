@@ -86,7 +86,11 @@ type respError struct {
 }
 
 var (
-	notFound    = "not_found"
-	invalid     = "invalid"
-	unavailable = "unavailable"
+	notFound         = "not_found"
+	invalid          = "invalid"
+	unavailable      = "unavailable"
+	internal         = "internal_server_error"
+	badInt           = "bad_integer"
+	methodNotAllowed = "method_not_allowed"
+	encoding         = "error_encoding"
 )

@@ -3,6 +3,7 @@ package handlers
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"strconv"
@@ -14,16 +15,14 @@ func (repo *bookRepository) DeleteBook(w http.ResponseWriter, r *http.Request) {
 
 	if r.Method != http.MethodDelete {
 		w.Header().Set("Allow", http.MethodDelete)
-		http.Error(w, "Method not allowed", 405)
+		writeError(w, 405, methodNotAllowed, "method is not allowed")
 		return
 	}
-
-	w.WriteHeader(204)
 
 	idStr := r.PathValue("id")
 	id, err := strconv.Atoi(idStr)
 	if err != nil {
-		http.Error(w, "Can't get id from url", 400)
+		writeError(w, 400, badInt, fmt.Sprintf("can't convert %s to int", idStr))
 		return
 	}
 
@@ -31,16 +30,17 @@ func (repo *bookRepository) DeleteBook(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 
 		if errors.Is(err, httpapi.BookNotFound) {
-			http.Error(w, "Book not found", 404)
+			writeError(w, 404, notFound, fmt.Sprintf("book with id %d not found", id))
 			return
 		}
 		log.Println("Error deleting:", err)
-		http.Error(w, "Internal server error", 500)
+		writeError(w, 500, internal, "Internal server error while deleting")
 		return
 	}
 
 	if err = json.NewEncoder(w).Encode(backToHTTPBook(book)); err != nil {
-		http.Error(w, "Error encoding", 500)
+		writeError(w, 500, encoding, "error encoding")
 		return
 	}
+	w.WriteHeader(204)
 }
