@@ -13,7 +13,11 @@ func TestOneBook(t *testing.T) {
 	record := httptest.NewRecorder()
 
 	repo := NewBookRepository()
-	repo.OneBook(record, req)
+
+	mux := http.NewServeMux() // without mux, the parametr {id} is empty
+	mux.HandleFunc("/api/books/{id}", repo.OneBook)
+
+	mux.ServeHTTP(record, req)
 
 	var got book
 	if err := json.NewDecoder(record.Body).Decode(&got); err != nil {
