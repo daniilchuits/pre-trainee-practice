@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"strconv"
@@ -15,14 +16,24 @@ func (repo *bookRepository) OneBook(w http.ResponseWriter, r *http.Request) {
 
 	if r.Method != http.MethodGet {
 		w.Header().Set("Allow", http.MethodGet)
-		http.Error(w, "Method not allowed", 405)
+		writeError(
+			w,
+			http.StatusMethodNotAllowed,
+			methodNotAllowed,
+			"method is not allowed",
+		)
 		return
 	}
 
 	idStr := r.PathValue("id")
 	id, err := strconv.Atoi(idStr)
 	if err != nil {
-		http.Error(w, "Can't get id from url", 400)
+		writeError(
+			w,
+			http.StatusBadRequest,
+			convertingID,
+			fmt.Sprintf("error converting id: %v", err),
+		)
 		return
 	}
 
@@ -32,16 +43,33 @@ func (repo *bookRepository) OneBook(w http.ResponseWriter, r *http.Request) {
 		if errors.Is(err, context.Canceled) {
 			return
 		} else if errors.Is(err, store.ErrInvalid) {
-			http.Error(w, "Wrong book's id", 400)
+			log.Printf("Book with id %d was not found", id)
+			writeError(
+				w,
+				http.StatusBadRequest,
+				notFound,
+				"book was not found",
+			)
 			return
 		}
 		log.Println("Error getting one book:", err)
-		http.Error(w, "Internal server error", 500)
+		writeError(
+			w,
+			500,
+			internal,
+			"internal server error while getting book",
+		)
 		return
 	}
 
 	if err = json.NewEncoder(w).Encode(backToHTTPBook(book)); err != nil {
-		http.Error(w, "Error encoding", 500)
+		log.Println("Error encoding book:", err)
+		writeError(
+			w,
+			500,
+			encoding,
+			"error encoding book",
+		)
 		return
 	}
 }

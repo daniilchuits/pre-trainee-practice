@@ -19,7 +19,12 @@ func (repo *bookRepository) PostBook(w http.ResponseWriter, r *http.Request) {
 
 	if r.Method != http.MethodPost {
 		w.Header().Set("Allow", http.MethodPost)
-		http.Error(w, "Method not allowed", 405)
+		writeError(
+			w,
+			http.StatusMethodNotAllowed,
+			methodNotAllowed,
+			"method is not allowed",
+		)
 		return
 	}
 
@@ -27,7 +32,13 @@ func (repo *bookRepository) PostBook(w http.ResponseWriter, r *http.Request) {
 
 	var book book
 	if err := json.NewDecoder(r.Body).Decode(&book); err != nil {
-		http.Error(w, "Error decoding request", 400)
+		log.Println("Error decoding request:", err)
+		writeError(
+			w,
+			400,
+			decoding,
+			"error decoding request",
+		)
 		return
 	}
 
@@ -35,18 +46,34 @@ func (repo *bookRepository) PostBook(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 
 		if errors.Is(err, httpapi.AuthorNotFound) {
-			http.Error(w, "Unknown author", 400)
+			writeError(
+				w,
+				404,
+				notFound,
+				"author not found",
+			)
 			return
 		} else if errors.Is(err, context.Canceled) {
 			return
 		}
 		log.Println("Error posting book:", err)
-		http.Error(w, "Internal server error", 500)
+		writeError(
+			w,
+			500,
+			internal,
+			"internal server error while posting book",
+		)
 		return
 	}
 
 	if err = json.NewEncoder(w).Encode(backToHTTPBook(retBook)); err != nil {
-		http.Error(w, "Error encoding", 500)
+		log.Println("Error while encoding:", err)
+		writeError(
+			w,
+			500,
+			encoding,
+			"internal server error while encoding",
+		)
 		return
 	}
 }

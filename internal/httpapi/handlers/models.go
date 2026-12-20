@@ -75,3 +75,25 @@ func backToHTTPOrder(order *httpapi.Order) Order {
 		CreatedAt:  order.CreatedAt,
 	}
 }
+
+type errorResponse struct {
+	Err respError `json:"error"`
+}
+
+type respError struct {
+	Code    string `json:"code"`
+	Message string `json:"message"`
+}
+
+var (
+	notFound         = "not_found"
+	invalid          = "invalid"
+	unavailable      = "unavailable"
+	internal         = "internal_server_error"
+	badInt           = "bad_integer"
+	methodNotAllowed = "method_not_allowed"
+	encoding         = "error_encoding"
+	decoding         = "error_decoding"
+	badRequest       = "bad_request"
+	convertingID     = "error_converting"
+)
