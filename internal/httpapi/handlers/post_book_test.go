@@ -8,7 +8,7 @@ import (
 	"testing"
 )
 
-func TestPostBook(t *testing.T) {
+func TestPostBookValid(t *testing.T) {
 
 	postBook := book{
 		AuthorID:   2,
@@ -58,6 +58,37 @@ func TestPostBook(t *testing.T) {
 	if gotID <= 0 {
 		t.Error(
 			"Unexpected got.ID, got 0",
+		)
+	}
+}
+
+func TestPostBookEmptyBody(t *testing.T) {
+
+	postBook := book{}
+	postBookB, err := json.Marshal(postBook)
+	if err != nil {
+		t.Fatalf(
+			"Error marshaling: %v",
+			err,
+		)
+	}
+
+	req := httptest.NewRequest(
+		http.MethodPost,
+		"/api/books",
+		bytes.NewBuffer(postBookB),
+	)
+	record := httptest.NewRecorder()
+
+	repo := NewBookRepository()
+	repo.PostBook(record, req)
+
+	if record.Code != 400 {
+		t.Fatalf(
+			"Unexpected status code: want %d, got %d. Body: %s",
+			404,
+			record.Code,
+			record.Body.String(),
 		)
 	}
 }
