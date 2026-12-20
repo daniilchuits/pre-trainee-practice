@@ -22,6 +22,12 @@ type Order struct {
 	CreatedAt  time.Time
 }
 
+type ListReq struct {
+	Genre  string
+	Limit  int
+	Offset int
+}
+
 var (
 	AuthorNotFound error = errors.New("Author is not found")
 	EmptyGenre     error = errors.New("Empty book's genre")
@@ -30,6 +36,7 @@ var (
 	InvalidPrice   error = errors.New("Invalid price")
 	InvalidStock   error = errors.New("Invalid stock")
 	ValidateBook   error = errors.New("Error validating book")
+	ValidateList   error = errors.New("Error validating list")
 
 	CustomerNotExists error = errors.New("Customer with that ID do not exists")
 
