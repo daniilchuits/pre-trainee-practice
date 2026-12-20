@@ -44,7 +44,7 @@ func TestPostBook(t *testing.T) {
 		)
 	}
 
-	gotId := got.ID // save got.ID to future comparison
+	gotID := got.ID // save got.ID to future comparison
 	got.ID = 0
 
 	want := postBook
@@ -53,6 +53,11 @@ func TestPostBook(t *testing.T) {
 		t.Errorf(
 			"Unexpected record, want %v, got %v",
 			want, got,
+		)
+	}
+	if gotID <= 0 {
+		t.Error(
+			"Unexpected got.ID, got 0",
 		)
 	}
 }
