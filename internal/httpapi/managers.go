@@ -14,7 +14,14 @@ type inMemoryOrders struct {
 	orders    []store.Order
 }
 
-func NewInMemoryBooks() InMemoryBookRepository {
+func NewInMemoryBooksGetUpdate() store.BookRepositoryGetUpdate {
+	return &inMemoryBooks{
+		book:      books,
+		customers: customers,
+	}
+}
+
+func NewInMemoryBooksChange() store.BookRepositoryChange {
 	return &inMemoryBooks{
 		book:      books,
 		customers: customers,
@@ -28,7 +35,7 @@ func NewInMemoryOrdersPostOrder() store.OrderRepositoryPost {
 	}
 }
 
-func NewInMemoryOrdersPlace() *store.OrderRepositoryPlace {
+func NewInMemoryOrdersPlace() store.OrderRepositoryPlace {
 	return &inMemoryOrders{
 		customers: customers,
 		orders:    orders,
