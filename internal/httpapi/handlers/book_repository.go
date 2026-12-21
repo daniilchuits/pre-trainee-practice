@@ -13,3 +13,7 @@ func NewBookRepositoryInMemory() *bookRepository {
 		repo: *usecases.NewBookRepositoryInMemory(),
 	}
 }
+
+func NewBookRepositoryPostgres() (*bookRepository, error) {
+	return &bookRepository{}
+}
