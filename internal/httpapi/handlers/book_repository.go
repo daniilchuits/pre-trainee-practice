@@ -8,8 +8,8 @@ type bookRepository struct {
 	repo usecases.BookRepositoryUsecase
 }
 
-func NewBookRepository() *bookRepository {
+func NewBookRepositoryInMemory() *bookRepository {
 	return &bookRepository{
-		repo: *usecases.NewBookRepository(),
+		repo: *usecases.NewBookRepositoryInMemory(),
 	}
 }

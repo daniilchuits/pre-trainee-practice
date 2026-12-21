@@ -33,7 +33,7 @@ func TestPostBookValid(t *testing.T) {
 	)
 	record := httptest.NewRecorder()
 
-	repo := NewBookRepository()
+	repo := NewBookRepositoryInMemory()
 	repo.PostBook(record, req)
 
 	var got book
@@ -80,7 +80,7 @@ func TestPostBookEmptyBody(t *testing.T) {
 	)
 	record := httptest.NewRecorder()
 
-	repo := NewBookRepository()
+	repo := NewBookRepositoryInMemory()
 	repo.PostBook(record, req)
 
 	if record.Code != 400 {
@@ -118,7 +118,7 @@ func TestPostBookEmptyTitle(t *testing.T) {
 	)
 	record := httptest.NewRecorder()
 
-	repo := NewBookRepository()
+	repo := NewBookRepositoryInMemory()
 	repo.PostBook(record, req)
 
 	if record.Code != 400 {
@@ -160,7 +160,7 @@ func TestPostBookWithoutContentType(t *testing.T) {
 	// try to decode request to json
 	record := httptest.NewRecorder()
 
-	repo := NewBookRepository()
+	repo := NewBookRepositoryInMemory()
 	repo.PostBook(record, req)
 
 	if record.Code != 200 {

@@ -8,7 +8,7 @@ type BookRepositoryUsecase struct {
 	repo httpapi.InMemoryBookRepository
 }
 
-func NewBookRepository() *BookRepositoryUsecase {
+func NewBookRepositoryInMemory() *BookRepositoryUsecase {
 	return &BookRepositoryUsecase{
 		repo: httpapi.NewInMemoryBooks(),
 	}
@@ -18,7 +18,7 @@ type OrderRepositoryUsecase struct {
 	repo httpapi.InMemoryOrderRepository
 }
 
-func NewOrderRepository() *OrderRepositoryUsecase {
+func NewOrderRepositoryInMemory() *OrderRepositoryUsecase {
 	return &OrderRepositoryUsecase{
 		repo: httpapi.NewInMemoryOrders(),
 	}

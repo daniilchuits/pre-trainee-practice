@@ -29,7 +29,7 @@ func TestPostOrderValid(t *testing.T) {
 		bytes.NewBuffer(orderB),
 	)
 
-	repo := NewOrderRepository()
+	repo := NewOrderRepositoryInMemory()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/orders", repo.PostOrder)
@@ -88,7 +88,7 @@ func TestPostOrderEmptyBody(t *testing.T) {
 		bytes.NewBuffer(orderB),
 	)
 
-	repo := NewOrderRepository()
+	repo := NewOrderRepositoryInMemory()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/orders", repo.PostOrder)

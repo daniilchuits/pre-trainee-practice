@@ -6,8 +6,8 @@ type orderRepository struct {
 	repo *usecases.OrderRepositoryUsecase
 }
 
-func NewOrderRepository() *orderRepository {
+func NewOrderRepositoryInMemory() *orderRepository {
 	return &orderRepository{
-		repo: usecases.NewOrderRepository(),
+		repo: usecases.NewOrderRepositoryInMemory(),
 	}
 }
