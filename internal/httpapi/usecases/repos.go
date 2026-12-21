@@ -18,36 +18,46 @@ func NewBookRepositoryInMemory() *BookRepositoryUsecase {
 	}
 }
 
-func NewBookRepositoryPostgres() (*BookRepositoryUsecase, error) {
-	repo, err := postgres.NewBookRepositoryManager()
+func NewBookRepositoryPostgres() (*OrderRepositoryUsecase, error) {
+	repoPlace, err := postgres.NewOrderRepositoryManagerPlace()
 	if err != nil {
 		return nil, err
 	}
-	return &BookRepositoryUsecase{
-		repo: repo,
+	repoPost, err := postgres.NewOrderRepositoryManagerPost()
+	if err != nil {
+		return nil, err
+	}
+	return &OrderRepositoryUsecase{
+		repoPlace: repoPlace,
+		repoPost:  repoPost,
 	}, nil
 }
 
 //
 
 type OrderRepositoryUsecase struct {
-	repo httpapi.InMemoryOrderRepository
+	repoPlace store.OrderRepositoryPlace
+	repoPost  store.OrderRepositoryPost
 }
 
 func NewOrderRepositoryInMemory() *OrderRepositoryUsecase {
 	return &OrderRepositoryUsecase{
-		repo: httpapi.NewInMemoryOrders(),
+		repoPlace: httpapi.NewInMemoryOrdersPlace(),
+		repoPost:  httpapi.NewInMemoryOrdersPostOrder(),
 	}
 }
 
 func NewOrderRepositoryPostgres() (*OrderRepositoryUsecase, error) {
-	repo, err := postgres.NewOrderRepositoryManager()
+	repoPlace, err := postgres.NewOrderRepositoryManagerPlace()
+	if err != nil {
+		return nil, err
+	}
+	repoPost, err := postgres.NewOrderRepositoryManagerPost()
 	if err != nil {
 		return nil, err
 	}
 	return &OrderRepositoryUsecase{
-		repo: repo,
-		// need to implement postgres.orderRepository.PostOrder
-		// and add it to store.OrderRepository
+		repoPlace: repoPlace,
+		repoPost:  repoPost,
 	}, nil
 }
