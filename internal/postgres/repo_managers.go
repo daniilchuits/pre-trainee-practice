@@ -7,6 +7,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 	_ "github.com/jackc/pgx/v5/stdlib"
 )
@@ -24,7 +25,7 @@ type orderRepositoryManager struct {
 
 func NewBookRepositoryManager(
 	url string,
-) (store.BookRepository, error) {
+) (httpapi.InMemoryBookRepository, error) {
 
 	repo, err := sql.Open("pgx", os.Getenv("DATABASE_URL"))
 	if err != nil {
