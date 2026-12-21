@@ -54,7 +54,20 @@ func (manager *bookRepositoryManager) Close() error {
 
 //
 
-func NewOrderRepositoryManager() (store.OrderRepository, error) {
+func NewOrderRepositoryManagerPlace() (store.OrderRepositoryPlace, error) {
+
+	repo, err := sql.Open("pgx", os.Getenv("DATABASE_URL"))
+	if err != nil {
+		return nil, err
+	}
+	if err = pingWithRetries(repo); err != nil {
+		return nil, err
+	}
+	settingsForDB(repo)
+	return &orderRepositoryManager{repo: repo}, nil
+}
+
+func NewOrderRepositoryManagerPost() (store.OrderRepositoryPost, error) {
 
 	repo, err := sql.Open("pgx", os.Getenv("DATABASE_URL"))
 	if err != nil {
