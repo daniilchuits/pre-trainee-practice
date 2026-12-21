@@ -3,6 +3,8 @@ package postgres
 import (
 	"context"
 	"testing"
+
+	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
 )
 
 func TestListGenre(t *testing.T) {
@@ -16,13 +18,15 @@ func TestListGenre(t *testing.T) {
 	defer bookManager.Close()
 
 	const (
-		genre  = "mystery"
 		expLen = 2
 	)
+	rules := httpapi.ListReq{
+		Genre: "mystery",
+	}
 
 	books, err := bookManager.List(
 		context.Background(),
-		genre,
+		rules,
 	)
 	if err != nil {
 		t.Fatalf(

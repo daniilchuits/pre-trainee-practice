@@ -3,7 +3,6 @@ package postgres
 import (
 	"context"
 	"errors"
-	"os"
 	"testing"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
@@ -13,7 +12,7 @@ func TestPlaceEmptyItems(t *testing.T) {
 
 	requireDatabaseURL(t)
 
-	orderManager, err := NewOrderRepositoryManager(os.Getenv("DATABASE_URL"))
+	orderManager, err := NewOrderRepositoryManager()
 	if err != nil {
 		t.Fatal(err)
 	}
