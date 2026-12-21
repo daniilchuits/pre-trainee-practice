@@ -3,13 +3,13 @@ package usecases
 import (
 	"context"
 
-	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
+	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
 
 func (repo *OrderRepositoryUsecase) PostOrder(
 	ctx context.Context,
-	order httpapi.Order,
-) (*httpapi.Order, error) {
+	order store.Order,
+) (*store.Order, error) {
 
-	return repo.repo.PostOrder(ctx, order)
+	return repo.repoPost.PostOrder(ctx, order)
 }

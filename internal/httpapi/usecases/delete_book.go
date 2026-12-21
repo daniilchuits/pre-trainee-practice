@@ -11,5 +11,5 @@ func (repo *BookRepositoryUsecase) DeleteBook(
 	id int,
 ) (*store.Book, error) {
 
-	return repo.repo.Delete(ctx, id)
+	return repo.repoChange.Delete(ctx, id)
 }
