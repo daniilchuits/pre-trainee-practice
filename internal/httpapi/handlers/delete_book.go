@@ -9,6 +9,7 @@ import (
 	"strconv"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
+	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
 
 func (repo *bookRepository) DeleteBook(w http.ResponseWriter, r *http.Request) {
@@ -36,6 +37,10 @@ func (repo *bookRepository) DeleteBook(w http.ResponseWriter, r *http.Request) {
 
 		if errors.Is(err, httpapi.BookNotFound) {
 			writeError(w, 404, notFound, fmt.Sprintf("book with id %d not found", id))
+			return
+		} else if errors.Is(err, store.ErrInvalid) {
+			writeError(w, 409, invalid, "invalid to delete")
+			log.Println("Invalid error:", err)
 			return
 		}
 		log.Println("Error deleting:", err)

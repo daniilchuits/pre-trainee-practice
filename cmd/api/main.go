@@ -2,12 +2,19 @@ package main
 
 import (
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"os"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/handlers"
 )
+
+func fatalErr(err error, msg string) {
+	if err != nil {
+		panic(fmt.Sprintf("Error %s: %v", msg, err))
+	}
+}
 
 func main() {
 
@@ -28,8 +35,11 @@ func main() {
 		books = handlers.NewBookRepositoryInMemory()
 		orders = handlers.NewOrderRepositoryInMemory()
 	} else {
-		log.Println("Database url set:", os.Getenv("DATABASE_URL"))
-		return
+		var err error
+		books, err = handlers.NewBookRepositoryPostgres()
+		fatalErr(err, "connecting books' repo")
+		orders, err = handlers.NewOrderRepositoryPostgres()
+		fatalErr(err, "creating orders' repo")
 	}
 
 	mux.HandleFunc("GET /api/books", books.ListBooks)

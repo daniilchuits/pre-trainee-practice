@@ -11,3 +11,13 @@ func NewOrderRepositoryInMemory() *orderRepository {
 		repo: usecases.NewOrderRepositoryInMemory(),
 	}
 }
+
+func NewOrderRepositoryPostgres() (*orderRepository, error) {
+	repo, err := usecases.NewOrderRepositoryPostgres()
+	if err != nil {
+		return nil, err
+	}
+	return &orderRepository{
+		repo: repo,
+	}, nil
+}

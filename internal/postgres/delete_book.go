@@ -2,6 +2,9 @@ package postgres
 
 import (
 	"context"
+	"database/sql"
+	"errors"
+	"fmt"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
@@ -39,7 +42,10 @@ func (repo *bookRepositoryManager) Delete(
 		&book.PriceCents,
 		&book.Stock,
 	); err != nil {
-		return nil, store.ErrNotFound
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, store.ErrNotFound
+		}
+		return nil, fmt.Errorf("Error %w: %w", store.ErrInvalid, err)
 	}
 	return &book, nil
 }
