@@ -35,7 +35,7 @@ func TestPutBookValid(t *testing.T) {
 		fmt.Sprintf("/api/books/%d", bookID),
 		bytes.NewBuffer(putBookB),
 	)
-	repo := NewBookRepository()
+	repo := NewBookRepositoryInMemory()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("PUT /api/books/{id}", repo.PutBook)
@@ -94,7 +94,7 @@ func TestPutBooksEmptyBody(t *testing.T) {
 		"/api/books/4",
 		bytes.NewBuffer(putBookB),
 	)
-	repo := NewBookRepository()
+	repo := NewBookRepositoryInMemory()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("PUT /api/books/{id}", repo.PutBook)

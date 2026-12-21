@@ -12,7 +12,7 @@ func TestOneBookValid(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/api/books/1", nil)
 	record := httptest.NewRecorder()
 
-	repo := NewBookRepository()
+	repo := NewBookRepositoryInMemory()
 
 	mux := http.NewServeMux() // without mux, the parametr {id} is empty
 	mux.HandleFunc("/api/books/{id}", repo.OneBook)
@@ -59,7 +59,7 @@ func TestOneBookUnfound(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/api/books/99", nil)
 	record := httptest.NewRecorder()
 
-	repo := NewBookRepository()
+	repo := NewBookRepositoryInMemory()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/books/{id}", repo.OneBook)
@@ -81,7 +81,7 @@ func TestOneBookInvalid(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/api/books/abc", nil)
 	record := httptest.NewRecorder()
 
-	repo := NewBookRepository()
+	repo := NewBookRepositoryInMemory()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/books/{id}", repo.OneBook)

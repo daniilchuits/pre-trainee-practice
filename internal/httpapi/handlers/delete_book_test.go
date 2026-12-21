@@ -18,7 +18,7 @@ func TestDeleteBook(t *testing.T) {
 		fmt.Sprintf("/api/books/%d", bookID),
 		nil,
 	)
-	repo := NewBookRepository()
+	repo := NewBookRepositoryInMemory()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("DELETE /api/books/{id}", repo.DeleteBook)
@@ -63,7 +63,7 @@ func TestDeleteBookUnfound(t *testing.T) {
 	req := httptest.NewRequest(http.MethodDelete, "/api/books/99", nil)
 	record := httptest.NewRecorder()
 
-	repo := NewBookRepository()
+	repo := NewBookRepositoryInMemory()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("DELETE /api/books/{id}", repo.DeleteBook)

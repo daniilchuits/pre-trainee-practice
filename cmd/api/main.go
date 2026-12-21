@@ -25,8 +25,8 @@ func main() {
 	}
 
 	if os.Getenv("DATABASE_URL") == "" {
-		books = handlers.NewBookRepository()
-		orders = handlers.NewOrderRepository()
+		books = handlers.NewBookRepositoryInMemory()
+		orders = handlers.NewOrderRepositoryInMemory()
 	} else {
 		log.Println("Database url set:", os.Getenv("DATABASE_URL"))
 		return

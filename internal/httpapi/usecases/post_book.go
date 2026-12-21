@@ -11,5 +11,5 @@ func (repo *BookRepositoryUsecase) PostBook(
 	book store.Book,
 ) (*store.Book, error) {
 
-	return repo.repo.PostBook(ctx, book)
+	return repo.repoChange.PostBook(ctx, book)
 }

@@ -12,7 +12,7 @@ func TestGetBook4(t *testing.T) {
 
 	requireDatabaseURL(t)
 
-	manager, err := NewBookRepositoryManager()
+	manager, err := NewBookRepositoryManagerGetUpdate()
 	if err != nil {
 		t.Fatal(err)
 	}

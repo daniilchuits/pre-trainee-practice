@@ -12,13 +12,13 @@ func TestPlaceUnknownBook(t *testing.T) {
 
 	requireDatabaseURL(t)
 
-	orderManager, err := NewOrderRepositoryManager()
+	orderManager, err := NewOrderRepositoryManagerPlace()
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer orderManager.Close()
 
-	bookManager, err := NewBookRepositoryManager()
+	bookManager, err := NewBookRepositoryManagerGetUpdate()
 	if err != nil {
 		t.Fatal(err)
 	}

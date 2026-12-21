@@ -13,7 +13,7 @@ func TestDeleteBook(t *testing.T) {
 
 	requireDatabaseURL(t)
 
-	manager, err := NewBookRepositoryManager()
+	manager, err := NewBookRepositoryManagerChange()
 	if err != nil {
 		t.Fatal(err)
 	}

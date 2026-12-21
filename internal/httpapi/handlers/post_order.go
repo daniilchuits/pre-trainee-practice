@@ -38,7 +38,10 @@ func (repo *orderRepository) PostOrder(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	retOrder, err := repo.repo.PostOrder(r.Context(), order.toDomain())
+	retOrder, err := repo.repo.PostOrder(
+		r.Context(),
+		order.toDomain(),
+	)
 	if err != nil {
 
 		if errors.Is(err, httpapi.NullCustomerID) {

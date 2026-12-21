@@ -94,6 +94,6 @@ var authors = []Author{
 	{ID: 4, Name: "Agatha Christie"},
 }
 
-var orders []Order
+var orders []store.Order
 
 var currMaxOrderID int = 0

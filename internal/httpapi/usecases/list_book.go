@@ -13,7 +13,7 @@ func (repo *BookRepositoryUsecase) ListBooks(
 	list httpapi.ListReq,
 ) ([]store.Book, error) {
 
-	books, err := repo.repo.List(ctx, list)
+	books, err := repo.repoGet.List(ctx, list.Genre)
 	if err != nil {
 		return nil, fmt.Errorf("error getting list: %w", err)
 	}

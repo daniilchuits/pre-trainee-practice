@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
 
@@ -54,7 +53,7 @@ func (manager *bookRepositoryManager) Get(
 
 func (manager *bookRepositoryManager) List(
 	ctx context.Context,
-	list httpapi.ListReq,
+	genre string,
 ) ([]store.Book, error) {
 
 	query := `
@@ -87,13 +86,13 @@ func (manager *bookRepositoryManager) List(
 		err  error
 	)
 
-	if list.Genre == "" {
+	if genre == "" {
 		rows, err = manager.repo.QueryContext(
 			ctx, query,
 		)
 	} else {
 		rows, err = manager.repo.QueryContext(
-			ctx, queryWithGenre, list.Genre,
+			ctx, queryWithGenre, genre,
 		)
 	}
 	if err != nil {

@@ -13,7 +13,7 @@ func TestListBooks(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/api/books", nil)
 	recorder := httptest.NewRecorder()
 
-	repo := NewBookRepository()
+	repo := NewBookRepositoryInMemory()
 	repo.ListBooks(recorder, req)
 
 	var books []book
@@ -57,7 +57,7 @@ func TestOneBookBigLimit(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/api/books", bytes.NewBuffer(limitB))
 	record := httptest.NewRecorder()
 
-	repo := NewBookRepository()
+	repo := NewBookRepositoryInMemory()
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/books", repo.ListBooks)

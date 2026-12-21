@@ -2,24 +2,62 @@ package usecases
 
 import (
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
+	"github.com/daniilchuits/pre-trainee-practice/internal/postgres"
+	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
 
 type BookRepositoryUsecase struct {
-	repo httpapi.InMemoryBookRepository
+	repoGet    store.BookRepositoryGetUpdate
+	repoChange store.BookRepositoryChange
 }
 
-func NewBookRepository() *BookRepositoryUsecase {
+func NewBookRepositoryInMemory() *BookRepositoryUsecase {
 	return &BookRepositoryUsecase{
-		repo: httpapi.NewInMemoryBooks(),
+		repoGet:    httpapi.NewInMemoryBooksGetUpdate(),
+		repoChange: httpapi.NewInMemoryBooksChange(),
 	}
 }
+
+func NewBookRepositoryPostgres() (*BookRepositoryUsecase, error) {
+	repoGet, err := postgres.NewBookRepositoryManagerGetUpdate()
+	if err != nil {
+		return nil, err
+	}
+	repoChange, err := postgres.NewBookRepositoryManagerChange()
+	if err != nil {
+		return nil, err
+	}
+	return &BookRepositoryUsecase{
+		repoGet:    repoGet,
+		repoChange: repoChange,
+	}, nil
+}
+
+//
 
 type OrderRepositoryUsecase struct {
-	repo httpapi.InMemoryOrderRepository
+	repoPlace store.OrderRepositoryPlace
+	repoPost  store.OrderRepositoryPost
 }
 
-func NewOrderRepository() *OrderRepositoryUsecase {
+func NewOrderRepositoryInMemory() *OrderRepositoryUsecase {
 	return &OrderRepositoryUsecase{
-		repo: httpapi.NewInMemoryOrders(),
+		repoPlace: httpapi.NewInMemoryOrdersPlace(),
+		repoPost:  httpapi.NewInMemoryOrdersPostOrder(),
 	}
+}
+
+func NewOrderRepositoryPostgres() (*OrderRepositoryUsecase, error) {
+	repoPlace, err := postgres.NewOrderRepositoryManagerPlace()
+	if err != nil {
+		return nil, err
+	}
+	repoPost, err := postgres.NewOrderRepositoryManagerPost()
+	if err != nil {
+		return nil, err
+	}
+	return &OrderRepositoryUsecase{
+		repoPlace: repoPlace,
+		repoPost:  repoPost,
+	}, nil
 }

@@ -9,20 +9,20 @@ import (
 
 func (inMem *inMemoryBooks) List(
 	ctx context.Context,
-	list ListReq,
+	genre string,
 ) ([]store.Book, error) {
 
-	if err := inMem.validateList(list); err != nil {
-		return nil, err
-	}
+	// if err := inMem.validateList(list); err != nil {
+	// 	return nil, err
+	// }
 
 	var books []store.Book
 
-	if list.Genre == "" {
+	if genre == "" {
 		return inMem.book, nil
 	} else {
 		for _, book := range inMem.book {
-			if book.Genre == list.Genre {
+			if book.Genre == genre {
 				books = append(books, book)
 			}
 		}

@@ -11,7 +11,7 @@ func (repo *BookRepositoryUsecase) OneBook(
 	id int,
 ) (*store.Book, error) {
 
-	book, err := repo.repo.Get(ctx, id)
+	book, err := repo.repoGet.Get(ctx, id)
 	if err != nil {
 		return nil, err
 	}

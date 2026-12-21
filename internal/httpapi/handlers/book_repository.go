@@ -8,8 +8,19 @@ type bookRepository struct {
 	repo usecases.BookRepositoryUsecase
 }
 
-func NewBookRepository() *bookRepository {
+func NewBookRepositoryInMemory() *bookRepository {
 	return &bookRepository{
-		repo: *usecases.NewBookRepository(),
+		repo: *usecases.NewBookRepositoryInMemory(),
 	}
+}
+
+func NewBookRepositoryPostgres() (*bookRepository, error) {
+
+	repo, err := usecases.NewBookRepositoryPostgres()
+	if err != nil {
+		return nil, err
+	}
+	return &bookRepository{
+		repo: *repo,
+	}, nil
 }
