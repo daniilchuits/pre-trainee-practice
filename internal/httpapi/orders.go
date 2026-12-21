@@ -30,3 +30,11 @@ func (in *inMemoryOrders) PostOrder(
 }
 
 func (in *inMemoryOrders) Close() error { return nil }
+
+func (in *inMemoryOrders) Place(
+	ctx context.Context,
+	customerID int,
+	items []store.ItemInput,
+) (orderID int, err error) {
+	return 0, nil
+}

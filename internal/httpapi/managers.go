@@ -27,3 +27,10 @@ func NewInMemoryOrdersPostOrder() store.OrderRepositoryPost {
 		orders:    orders,
 	}
 }
+
+func NewInMemoryOrdersPlace() *store.OrderRepositoryPlace {
+	return &inMemoryOrders{
+		customers: customers,
+		orders:    orders,
+	}
+}
