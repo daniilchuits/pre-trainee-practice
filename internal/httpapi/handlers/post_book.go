@@ -72,6 +72,7 @@ func (repo *bookRepository) PostBook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	w.WriteHeader(201)
 	if err = json.NewEncoder(w).Encode(backToHTTPBook(retBook)); err != nil {
 		log.Println("Error while encoding:", err)
 		writeError(
@@ -82,5 +83,4 @@ func (repo *bookRepository) PostBook(w http.ResponseWriter, r *http.Request) {
 		)
 		return
 	}
-	w.WriteHeader(201)
 }

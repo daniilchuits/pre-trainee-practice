@@ -43,9 +43,9 @@ func (repo *bookRepository) DeleteBook(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	w.WriteHeader(204)
 	if err = json.NewEncoder(w).Encode(backToHTTPBook(book)); err != nil {
 		writeError(w, 500, encoding, "error encoding")
 		return
 	}
-	w.WriteHeader(204)
 }
