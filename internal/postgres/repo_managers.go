@@ -23,9 +23,7 @@ type orderRepositoryManager struct {
 
 //
 
-func NewBookRepositoryManager(
-	url string,
-) (httpapi.InMemoryBookRepository, error) {
+func NewBookRepositoryManager() (httpapi.InMemoryBookRepository, error) {
 
 	repo, err := sql.Open("pgx", os.Getenv("DATABASE_URL"))
 	if err != nil {
@@ -44,9 +42,7 @@ func (manager *bookRepositoryManager) Close() error {
 
 //
 
-func NewOrderRepositoryManager(
-	url string,
-) (store.OrderRepository, error) {
+func NewOrderRepositoryManager() (store.OrderRepository, error) {
 
 	repo, err := sql.Open("pgx", os.Getenv("DATABASE_URL"))
 	if err != nil {
