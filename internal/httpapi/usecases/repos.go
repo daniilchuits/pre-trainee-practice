@@ -3,15 +3,18 @@ package usecases
 import (
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
 	"github.com/daniilchuits/pre-trainee-practice/internal/postgres"
+	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
 
 type BookRepositoryUsecase struct {
-	repo httpapi.InMemoryBookRepository
+	repoGet    store.BookRepositoryGetUpdate
+	repoChange store.BookRepositoryChange
 }
 
 func NewBookRepositoryInMemory() *BookRepositoryUsecase {
 	return &BookRepositoryUsecase{
-		repo: httpapi.NewInMemoryBooks(),
+		repoGet:    httpapi.NewInMemoryBooksGetUpdate(),
+		repoChange: httpapi.NewInMemoryBooksChange(),
 	}
 }
 
