@@ -2,7 +2,6 @@ package postgres
 
 import (
 	"context"
-	"os"
 	"testing"
 )
 
@@ -10,7 +9,7 @@ func TestListGenre(t *testing.T) {
 
 	requireDatabaseURL(t)
 
-	bookManager, err := NewBookRepositoryManager(os.Getenv("DATABASE_URL"))
+	bookManager, err := NewBookRepositoryManager()
 	if err != nil {
 		t.Fatal(err)
 	}
