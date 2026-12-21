@@ -27,6 +27,9 @@ func main() {
 	if os.Getenv("DATABASE_URL") == "" {
 		books = handlers.NewBookRepository()
 		orders = handlers.NewOrderRepository()
+	} else {
+		log.Println("Database url set:", os.Getenv("DATABASE_URL"))
+		return
 	}
 
 	mux.HandleFunc("GET /api/books", books.ListBooks)
