@@ -129,3 +129,9 @@ func (in *inMemoryBooks) Delete(
 	in.book = append(in.book[:idx], in.book[idx+1:]...)
 	return &book, nil
 }
+
+// Close() does nothing because in-memory
+// storage has no resources to release
+func (in *inMemoryBooks) Close() error {
+	return nil
+}
