@@ -9,7 +9,7 @@ import (
 
 func (inMem *inMemoryBooks) List(
 	ctx context.Context,
-	list ListReq,
+	list store.ListRules,
 ) ([]store.Book, error) {
 
 	if err := inMem.validateList(list); err != nil {
