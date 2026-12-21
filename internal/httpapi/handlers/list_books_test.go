@@ -54,7 +54,11 @@ func TestOneBookBigLimit(t *testing.T) {
 		)
 	}
 
-	req := httptest.NewRequest(http.MethodGet, "/api/books", bytes.NewBuffer(limitB))
+	req := httptest.NewRequest(
+		http.MethodGet,
+		"/api/books",
+		bytes.NewBuffer(limitB),
+	)
 	record := httptest.NewRecorder()
 
 	repo := NewBookRepositoryInMemory()

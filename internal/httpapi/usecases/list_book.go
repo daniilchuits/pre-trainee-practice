@@ -4,16 +4,15 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
 
 func (repo *BookRepositoryUsecase) ListBooks(
 	ctx context.Context,
-	list httpapi.ListReq,
+	list store.ListRules,
 ) ([]store.Book, error) {
 
-	books, err := repo.repoGet.List(ctx, list.Genre)
+	books, err := repo.repoGet.List(ctx, list)
 	if err != nil {
 		return nil, fmt.Errorf("error getting list: %w", err)
 	}
