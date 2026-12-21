@@ -3,15 +3,13 @@ package postgres
 import (
 	"context"
 	"testing"
-
-	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
 )
 
 func TestListGenre(t *testing.T) {
 
 	requireDatabaseURL(t)
 
-	bookManager, err := NewBookRepositoryManager()
+	bookManager, err := NewBookRepositoryManagerGetUpdate()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -19,14 +17,12 @@ func TestListGenre(t *testing.T) {
 
 	const (
 		expLen = 2
+		genre  = "mystery"
 	)
-	rules := httpapi.ListReq{
-		Genre: "mystery",
-	}
 
 	books, err := bookManager.List(
 		context.Background(),
-		rules,
+		genre,
 	)
 	if err != nil {
 		t.Fatalf(

@@ -12,7 +12,7 @@ func TestPlaceEmptyItems(t *testing.T) {
 
 	requireDatabaseURL(t)
 
-	orderManager, err := NewOrderRepositoryManager()
+	orderManager, err := NewOrderRepositoryManagerPlace()
 	if err != nil {
 		t.Fatal(err)
 	}
