@@ -18,18 +18,18 @@ func NewBookRepositoryInMemory() *BookRepositoryUsecase {
 	}
 }
 
-func NewBookRepositoryPostgres() (*OrderRepositoryUsecase, error) {
-	repoPlace, err := postgres.NewOrderRepositoryManagerPlace()
+func NewBookRepositoryPostgres() (*BookRepositoryUsecase, error) {
+	repoGet, err := postgres.NewBookRepositoryManagerGetUpdate()
 	if err != nil {
 		return nil, err
 	}
-	repoPost, err := postgres.NewOrderRepositoryManagerPost()
+	repoChange, err := postgres.NewBookRepositoryManagerChange()
 	if err != nil {
 		return nil, err
 	}
-	return &OrderRepositoryUsecase{
-		repoPlace: repoPlace,
-		repoPost:  repoPost,
+	return &BookRepositoryUsecase{
+		repoGet:    repoGet,
+		repoChange: repoChange,
 	}, nil
 }
 
