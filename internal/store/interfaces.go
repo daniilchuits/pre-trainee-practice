@@ -4,7 +4,7 @@ import "context"
 
 type BookRepositoryGetUpdate interface {
 	Get(ctx context.Context, id int) (Book, error)
-	List(ctx context.Context, genre string) ([]Book, error) // empty genre = all
+	List(ctx context.Context, list ListRules) ([]Book, error) // empty genre = all
 	UpdateStock(ctx context.Context, id int, stock int) error
 	Close() error // need this method if I want to return the interface in fabric
 }

@@ -22,3 +22,9 @@ type Order struct {
 	CustomerID int
 	CreatedAt  time.Time
 }
+
+type ListRules struct {
+	Genre  string
+	Limit  int
+	Offset int
+}

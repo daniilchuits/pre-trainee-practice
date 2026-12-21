@@ -3,7 +3,6 @@ package handlers
 import (
 	"time"
 
-	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
 
@@ -13,8 +12,8 @@ type listReq struct {
 	Offset int    `json:"offset"`
 }
 
-func (l listReq) toListReq() httpapi.ListReq {
-	return httpapi.ListReq{
+func (l listReq) toListRule() store.ListRules {
+	return store.ListRules{
 		Genre:  l.Genre,
 		Limit:  l.Limit,
 		Offset: l.Offset,

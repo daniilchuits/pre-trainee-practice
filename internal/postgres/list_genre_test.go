@@ -3,6 +3,8 @@ package postgres
 import (
 	"context"
 	"testing"
+
+	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
 
 func TestListGenre(t *testing.T) {
@@ -17,12 +19,15 @@ func TestListGenre(t *testing.T) {
 
 	const (
 		expLen = 2
-		genre  = "mystery"
 	)
+
+	listRules := store.ListRules{
+		Genre: "mystery",
+	}
 
 	books, err := bookManager.List(
 		context.Background(),
-		genre,
+		listRules,
 	)
 	if err != nil {
 		t.Fatalf(

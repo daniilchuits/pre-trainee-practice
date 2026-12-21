@@ -37,7 +37,7 @@ func (book *bookRepository) ListBooks(w http.ResponseWriter, r *http.Request) {
 
 	books, err := book.repo.ListBooks(
 		r.Context(),
-		listReq.toListReq(),
+		listReq.toListRule(),
 	)
 	if err != nil {
 

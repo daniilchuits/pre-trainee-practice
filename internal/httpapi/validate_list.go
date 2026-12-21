@@ -1,8 +1,12 @@
 package httpapi
 
-import "fmt"
+import (
+	"fmt"
 
-func (in inMemoryBooks) validateList(l ListReq) error {
+	"github.com/daniilchuits/pre-trainee-practice/internal/store"
+)
+
+func (in inMemoryBooks) validateList(l store.ListRules) error {
 
 	if l.Offset < 0 {
 		return fmt.Errorf("%w: negative offset", ValidateList)
