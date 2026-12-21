@@ -79,6 +79,7 @@ func (repo *orderRepository) PostOrder(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	w.WriteHeader(201)
 	if err = json.NewEncoder(w).Encode(backToHTTPOrder(retOrder)); err != nil {
 		log.Println("Error while encoding:", err)
 		writeError(
@@ -89,5 +90,4 @@ func (repo *orderRepository) PostOrder(w http.ResponseWriter, r *http.Request) {
 		)
 		return
 	}
-	w.WriteHeader(201)
 }
