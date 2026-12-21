@@ -60,14 +60,14 @@ type Order struct {
 	CreatedAt  time.Time `json:"created_at"`
 }
 
-func (o Order) toDomain() httpapi.Order {
-	return httpapi.Order{
+func (o Order) toDomain() store.Order {
+	return store.Order{
 		CustomerID: o.CustomerID,
 		CreatedAt:  o.CreatedAt,
 	}
 }
 
-func backToHTTPOrder(order *httpapi.Order) Order {
+func backToHTTPOrder(order *store.Order) Order {
 	return Order{
 		ID:         order.ID,
 		CustomerID: order.CustomerID,

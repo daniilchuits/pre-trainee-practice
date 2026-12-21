@@ -15,5 +15,12 @@ func NewBookRepositoryInMemory() *bookRepository {
 }
 
 func NewBookRepositoryPostgres() (*bookRepository, error) {
-	return &bookRepository{}
+
+	repo, err := usecases.NewBookRepositoryPostgres()
+	if err != nil {
+		return nil, err
+	}
+	return &bookRepository{
+		repo: *repo,
+	}, nil
 }
