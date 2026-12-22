@@ -1,6 +1,8 @@
 package handlers
 
-import "github.com/daniilchuits/pre-trainee-practice/internal/httpapi/usecases"
+import (
+	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/usecases"
+)
 
 type orderRepository struct {
 	repo *usecases.OrderRepositoryUsecase

@@ -135,3 +135,7 @@ func (in *inMemoryBooks) Delete(
 func (in *inMemoryBooks) Close() error {
 	return nil
 }
+
+func (in *inMemoryBooks) Readyz(ctx context.Context) error {
+	return nil
+}

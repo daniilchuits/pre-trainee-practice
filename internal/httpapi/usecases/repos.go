@@ -1,6 +1,8 @@
 package usecases
 
 import (
+	"context"
+
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
 	"github.com/daniilchuits/pre-trainee-practice/internal/postgres"
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
@@ -41,6 +43,10 @@ func NewBookRepositoryPostgres() (*BookRepositoryUsecase, error) {
 		repoGet:    repoGet,
 		repoChange: repoChange,
 	}, nil
+}
+
+func (b *BookRepositoryUsecase) Readyz(ctx context.Context) error {
+	return b.repoGet.Readyz(ctx)
 }
 
 //

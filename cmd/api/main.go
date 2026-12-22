@@ -26,10 +26,13 @@ func main() {
 		PostBook(w http.ResponseWriter, r *http.Request)
 		PutBook(w http.ResponseWriter, r *http.Request)
 		DeleteBook(w http.ResponseWriter, r *http.Request)
+		Readyz(w http.ResponseWriter, r *http.Request)
+
 		Close() error
 	}
 	var orders interface {
 		PostOrder(w http.ResponseWriter, r *http.Request)
+
 		Close() error
 	}
 
@@ -55,6 +58,7 @@ func main() {
 	mux.HandleFunc("DELETE /api/books/{id}", books.DeleteBook)
 	mux.HandleFunc("POST /api/orders", orders.PostOrder)
 	mux.HandleFunc("GET /healthz", handlers.Healthz)
+	mux.HandleFunc("GET /readyz", books.Readyz)
 
 	if err := http.ListenAndServe(":8080", mux); err != nil {
 
