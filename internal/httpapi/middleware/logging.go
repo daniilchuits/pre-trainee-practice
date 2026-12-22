@@ -15,14 +15,25 @@ func Logging(logger *slog.Logger) func(http.Handler) http.Handler {
 			resp := &respWriter{ResponseWriter: w, code: 200}
 			start := time.Now()
 			next.ServeHTTP(resp, r)
-			logger.Info(
-				"request info",
-				"method", r.Method,
-				"path", r.URL.Path,
-				"status", resp.code,
-				"duration_ms", time.Since(start),
-				"ip", r.RemoteAddr,
-			)
+			if resp.code < 300 {
+				logger.Info(
+					"request info",
+					"method", r.Method,
+					"path", r.URL.Path,
+					"status", resp.code,
+					"duration_ms", time.Since(start),
+					"ip", r.RemoteAddr,
+				)
+			} else {
+				logger.Error(
+					"request info",
+					"method", r.Method,
+					"path", r.URL.Path,
+					"status", resp.code,
+					"duration_ms", time.Since(start),
+					"ip", r.RemoteAddr,
+				)
+			}
 		})
 	}
 }
