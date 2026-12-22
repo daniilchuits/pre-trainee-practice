@@ -21,3 +21,7 @@ func NewOrderRepositoryPostgres() (*orderRepository, error) {
 		repo: repo,
 	}, nil
 }
+
+func (o *orderRepository) Close() error {
+	return o.repo.Close()
+}

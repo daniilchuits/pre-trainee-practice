@@ -11,6 +11,16 @@ type BookRepositoryUsecase struct {
 	repoChange store.BookRepositoryChange
 }
 
+func (b *BookRepositoryUsecase) Close() error {
+	if err := b.repoChange.Close(); err != nil {
+		return err
+	}
+	if err := b.repoGet.Close(); err != nil {
+		return err
+	}
+	return nil
+}
+
 func NewBookRepositoryInMemory() *BookRepositoryUsecase {
 	return &BookRepositoryUsecase{
 		repoGet:    httpapi.NewInMemoryBooksGetUpdate(),
@@ -60,4 +70,14 @@ func NewOrderRepositoryPostgres() (*OrderRepositoryUsecase, error) {
 		repoPlace: repoPlace,
 		repoPost:  repoPost,
 	}, nil
+}
+
+func (o *OrderRepositoryUsecase) Close() error {
+	if err := o.repoPlace.Close(); err != nil {
+		return err
+	}
+	if err := o.repoPost.Close(); err != nil {
+		return err
+	}
+	return nil
 }

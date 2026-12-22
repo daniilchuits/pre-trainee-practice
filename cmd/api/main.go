@@ -26,9 +26,11 @@ func main() {
 		PostBook(w http.ResponseWriter, r *http.Request)
 		PutBook(w http.ResponseWriter, r *http.Request)
 		DeleteBook(w http.ResponseWriter, r *http.Request)
+		Close() error
 	}
 	var orders interface {
 		PostOrder(w http.ResponseWriter, r *http.Request)
+		Close() error
 	}
 
 	if os.Getenv("DATABASE_URL") == "" {
@@ -41,6 +43,10 @@ func main() {
 		orders, err = handlers.NewOrderRepositoryPostgres()
 		fatalErr(err, "creating orders' repo")
 	}
+	defer func() {
+		_ = books.Close()
+		_ = orders.Close()
+	}()
 
 	mux.HandleFunc("GET /api/books", books.ListBooks)
 	mux.HandleFunc("GET /api/books/{id}", books.OneBook)
