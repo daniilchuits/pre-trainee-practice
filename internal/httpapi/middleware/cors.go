@@ -12,12 +12,16 @@ func CORS(next http.Handler) http.Handler {
 
 		origin := r.Header.Get("Origin")
 		if origin != "" {
-			w.Header().Set(httpapi.AllowOrigin, origin)
+			w.Header().Set(httpapi.AllowOriginMsg, origin)
 		}
 
 		w.Header().Set(
-			httpapi.AllowHeaders,
+			httpapi.AllowHeadersMsg,
 			httpapi.Allowed,
+		)
+		w.Header().Set(
+			httpapi.AllowMethodsMsg,
+			httpapi.AllowMethodsList,
 		)
 		next.ServeHTTP(w, r)
 	})
