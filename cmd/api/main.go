@@ -48,6 +48,7 @@ func main() {
 	mux.HandleFunc("PUT /api/books/{id}", books.PutBook)
 	mux.HandleFunc("DELETE /api/books/{id}", books.DeleteBook)
 	mux.HandleFunc("POST /api/orders", orders.PostOrder)
+	mux.HandleFunc("GET /healthz", handlers.Healthz)
 
 	if err := http.ListenAndServe(":8080", mux); err != nil {
 
