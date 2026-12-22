@@ -14,11 +14,12 @@ func Recovery(logger *slog.Logger) func(http.Handler) http.Handler {
 
 		return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 
+			resp := &respWriter{ResponseWriter: w, code: http.StatusOK}
 			start := time.Now()
 			defer func() {
 				if rec := recover(); rec != nil {
 					handlers.WriteError(
-						w,
+						resp,
 						http.StatusInternalServerError,
 						handlers.Internal,
 						"panic occured",
@@ -27,13 +28,15 @@ func Recovery(logger *slog.Logger) func(http.Handler) http.Handler {
 						"panic recovered",
 						"method", r.Method,
 						"path", r.URL.Path,
+						"status", resp.code,
 						"duration_ms", time.Since(start),
 						"ip", r.RemoteAddr,
 					)
 				}
 			}()
 
-			next.ServeHTTP(w, r)
+			// if WriteHeader was not used at all, status code will be 200
+			next.ServeHTTP(resp, r)
 		})
 	}
 }

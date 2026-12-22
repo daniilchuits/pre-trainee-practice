@@ -27,6 +27,7 @@ func main() {
 	panicHandler := middleware.Chain(
 		http.HandlerFunc(handlers.HandlerPanic),
 		middleware.Recovery(logger),
+		middleware.Logging(logger),
 	)
 
 	var books interface {
@@ -59,8 +60,13 @@ func main() {
 		_ = books.Close()
 		_ = orders.Close()
 	}()
+	listHandler := middleware.Chain(
+		http.HandlerFunc(books.ListBooks),
+		middleware.Recovery(logger),
+		middleware.Logging(logger),
+	)
 
-	mux.HandleFunc("GET /api/books", books.ListBooks)
+	mux.Handle("GET /api/books", listHandler)
 	mux.HandleFunc("GET /api/books/{id}", books.OneBook)
 	mux.HandleFunc("POST /api/books", books.PostBook)
 	mux.HandleFunc("PUT /api/books/{id}", books.PutBook)
