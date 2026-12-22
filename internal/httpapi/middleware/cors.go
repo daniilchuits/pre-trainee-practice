@@ -23,6 +23,12 @@ func CORS(next http.Handler) http.Handler {
 			httpapi.AllowMethodsMsg,
 			httpapi.AllowMethodsList,
 		)
+
+		if r.Method == http.MethodOptions {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+
 		next.ServeHTTP(w, r)
 	})
 }
