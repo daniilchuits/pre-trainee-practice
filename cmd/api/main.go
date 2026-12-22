@@ -4,10 +4,12 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"log/slog"
 	"net/http"
 	"os"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/handlers"
+	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/middleware"
 )
 
 func fatalErr(err error, msg string) {
@@ -19,6 +21,14 @@ func fatalErr(err error, msg string) {
 func main() {
 
 	mux := http.NewServeMux()
+	middlewareMux := http.NewServeMux()
+	logger := slog.New(
+		slog.NewJSONHandler(os.Stdout, nil),
+	)
+	handler := middleware.Chain(
+		middlewareMux,
+		middleware.Recovery(logger),
+	)
 
 	var books interface {
 		ListBooks(w http.ResponseWriter, r *http.Request)
