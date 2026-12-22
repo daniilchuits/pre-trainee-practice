@@ -93,4 +93,7 @@ var (
 	decoding         = "error_decoding"
 	badRequest       = "bad_request"
 	convertingID     = "error_converting"
+	notReady         = "storage_is_not_ready"
+
+	ready = "storage is ready"
 )

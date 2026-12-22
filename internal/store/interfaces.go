@@ -7,6 +7,8 @@ type BookRepositoryGetUpdate interface {
 	List(ctx context.Context, list ListRules) ([]Book, error) // empty genre = all
 	UpdateStock(ctx context.Context, id int, stock int) error
 	Close() error // need this method if I want to return the interface in fabric
+
+	Readyz(ctx context.Context) error
 }
 
 type BookRepositoryChange interface {

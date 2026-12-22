@@ -170,3 +170,7 @@ func (manager *bookRepositoryManager) UpdateStock(
 	}
 	return nil
 }
+
+func (manager *bookRepositoryManager) Readyz(ctx context.Context) error {
+	return manager.repo.PingContext(ctx)
+}
