@@ -21,7 +21,7 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 
 	if r.Method != http.MethodPut {
 		w.Header().Set("Allow", http.MethodPut)
-		writeError(
+		WriteError(
 			w,
 			http.StatusMethodNotAllowed,
 			methodNotAllowed,
@@ -33,7 +33,7 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 	idStr := r.PathValue("id")
 	id, err := strconv.Atoi(idStr)
 	if err != nil {
-		writeError(
+		WriteError(
 			w,
 			http.StatusBadRequest,
 			convertingID,
@@ -45,7 +45,7 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 	var book book
 	if err := json.NewDecoder(r.Body).Decode(&book); err != nil {
 		log.Println("Error decoding request:", err)
-		writeError(
+		WriteError(
 			w,
 			400,
 			decoding,
@@ -59,7 +59,7 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 		if errors.Is(err, context.Canceled) {
 			return
 		} else if errors.Is(err, httpapi.AuthorNotFound) {
-			writeError(
+			WriteError(
 				w,
 				404,
 				notFound,
@@ -68,7 +68,7 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 			return
 		} else if errors.Is(err, httpapi.BookNotFound) {
 			log.Printf("Book with id %d was not found", id)
-			writeError(
+			WriteError(
 				w,
 				http.StatusBadRequest,
 				notFound,
@@ -77,7 +77,7 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 			return
 		} else if errors.Is(err, httpapi.ValidateBook) {
 			log.Println("Validation error:", err)
-			writeError(
+			WriteError(
 				w,
 				400,
 				invalid,
@@ -86,7 +86,7 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 		}
 
 		log.Println("Error putting book:", err)
-		writeError(
+		WriteError(
 			w,
 			500,
 			internal,
@@ -97,7 +97,7 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 
 	if err = json.NewEncoder(w).Encode(backToHTTPBook(retBook)); err != nil {
 		log.Println("Error encoding book:", err)
-		writeError(
+		WriteError(
 			w,
 			500,
 			encoding,

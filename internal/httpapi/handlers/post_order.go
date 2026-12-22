@@ -18,7 +18,7 @@ func (repo *orderRepository) PostOrder(w http.ResponseWriter, r *http.Request) {
 
 	if r.Method != http.MethodPost {
 		w.Header().Set("Allow", http.MethodPost)
-		writeError(
+		WriteError(
 			w,
 			http.StatusMethodNotAllowed,
 			methodNotAllowed,
@@ -29,7 +29,7 @@ func (repo *orderRepository) PostOrder(w http.ResponseWriter, r *http.Request) {
 
 	var order Order
 	if err := json.NewDecoder(r.Body).Decode(&order); err != nil {
-		writeError(
+		WriteError(
 			w,
 			400,
 			decoding,
@@ -45,7 +45,7 @@ func (repo *orderRepository) PostOrder(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 
 		if errors.Is(err, httpapi.NullCustomerID) {
-			writeError(
+			WriteError(
 				w,
 				400,
 				invalid,
@@ -53,7 +53,7 @@ func (repo *orderRepository) PostOrder(w http.ResponseWriter, r *http.Request) {
 			)
 			return
 		} else if errors.Is(err, httpapi.NullCreatedAt) {
-			writeError(
+			WriteError(
 				w,
 				400,
 				invalid,
@@ -61,7 +61,7 @@ func (repo *orderRepository) PostOrder(w http.ResponseWriter, r *http.Request) {
 			)
 			return
 		} else if errors.Is(err, httpapi.CustomerNotExists) {
-			writeError(
+			WriteError(
 				w,
 				404,
 				invalid,
@@ -70,7 +70,7 @@ func (repo *orderRepository) PostOrder(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		log.Println("Error creating order:", err)
-		writeError(
+		WriteError(
 			w,
 			500,
 			internal,
@@ -82,7 +82,7 @@ func (repo *orderRepository) PostOrder(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(201)
 	if err = json.NewEncoder(w).Encode(backToHTTPOrder(retOrder)); err != nil {
 		log.Println("Error while encoding:", err)
-		writeError(
+		WriteError(
 			w,
 			500,
 			encoding,

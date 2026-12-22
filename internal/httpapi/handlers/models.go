@@ -96,4 +96,6 @@ var (
 	notReady         = "storage_is_not_ready"
 
 	ready = "storage is ready"
+
+	Internal = "internal"
 )

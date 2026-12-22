@@ -16,7 +16,7 @@ func (repo *bookRepository) OneBook(w http.ResponseWriter, r *http.Request) {
 
 	if r.Method != http.MethodGet {
 		w.Header().Set("Allow", http.MethodGet)
-		writeError(
+		WriteError(
 			w,
 			http.StatusMethodNotAllowed,
 			methodNotAllowed,
@@ -28,7 +28,7 @@ func (repo *bookRepository) OneBook(w http.ResponseWriter, r *http.Request) {
 	idStr := r.PathValue("id")
 	id, err := strconv.Atoi(idStr)
 	if err != nil {
-		writeError(
+		WriteError(
 			w,
 			http.StatusBadRequest,
 			convertingID,
@@ -44,7 +44,7 @@ func (repo *bookRepository) OneBook(w http.ResponseWriter, r *http.Request) {
 			return
 		} else if errors.Is(err, store.ErrInvalid) {
 			log.Printf("Book with id %d was not found", id)
-			writeError(
+			WriteError(
 				w,
 				404,
 				notFound,
@@ -53,7 +53,7 @@ func (repo *bookRepository) OneBook(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		log.Println("Error getting one book:", err)
-		writeError(
+		WriteError(
 			w,
 			500,
 			internal,
@@ -64,7 +64,7 @@ func (repo *bookRepository) OneBook(w http.ResponseWriter, r *http.Request) {
 
 	if err = json.NewEncoder(w).Encode(backToHTTPBook(book)); err != nil {
 		log.Println("Error encoding book:", err)
-		writeError(
+		WriteError(
 			w,
 			500,
 			encoding,

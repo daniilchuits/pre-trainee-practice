@@ -4,10 +4,12 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"log/slog"
 	"net/http"
 	"os"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/handlers"
+	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/middleware"
 )
 
 func fatalErr(err error, msg string) {
@@ -19,6 +21,13 @@ func fatalErr(err error, msg string) {
 func main() {
 
 	mux := http.NewServeMux()
+	logger := slog.New(
+		slog.NewJSONHandler(os.Stdout, nil),
+	)
+	panicHandler := middleware.Chain(
+		http.HandlerFunc(handlers.HandlerPanic),
+		middleware.Recovery(logger),
+	)
 
 	var books interface {
 		ListBooks(w http.ResponseWriter, r *http.Request)
@@ -59,6 +68,7 @@ func main() {
 	mux.HandleFunc("POST /api/orders", orders.PostOrder)
 	mux.HandleFunc("GET /healthz", handlers.Healthz)
 	mux.HandleFunc("GET /readyz", books.Readyz)
+	mux.Handle("GET /panic", panicHandler)
 
 	if err := http.ListenAndServe(":8080", mux); err != nil {
 

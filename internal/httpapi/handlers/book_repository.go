@@ -34,7 +34,7 @@ func (b *bookRepository) Close() error {
 
 func (b *bookRepository) Readyz(w http.ResponseWriter, r *http.Request) {
 	if err := b.repo.Readyz(r.Context()); err != nil {
-		writeError(
+		WriteError(
 			w,
 			503,
 			notReady,
@@ -48,7 +48,7 @@ func (b *bookRepository) Readyz(w http.ResponseWriter, r *http.Request) {
 		Message: ready,
 	}
 	if err := json.NewEncoder(w).Encode(msg); err != nil {
-		writeError(
+		WriteError(
 			w,
 			500,
 			decoding,

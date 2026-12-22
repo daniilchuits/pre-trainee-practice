@@ -6,7 +6,7 @@ import (
 	"net/http"
 )
 
-func writeError(
+func WriteError(
 	w http.ResponseWriter,
 	statusCode int,
 	code string,

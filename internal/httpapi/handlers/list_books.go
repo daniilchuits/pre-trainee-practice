@@ -13,7 +13,7 @@ func (book *bookRepository) ListBooks(w http.ResponseWriter, r *http.Request) {
 
 	if r.Method != http.MethodGet {
 		w.Header().Set("Allow", http.MethodGet)
-		writeError(
+		WriteError(
 			w,
 			http.StatusMethodNotAllowed,
 			methodNotAllowed,
@@ -25,7 +25,7 @@ func (book *bookRepository) ListBooks(w http.ResponseWriter, r *http.Request) {
 	var listReq listReq
 	if err := json.NewDecoder(r.Body).Decode(&listReq); err != nil {
 		if !errors.Is(err, io.EOF) {
-			writeError(
+			WriteError(
 				w,
 				http.StatusBadRequest,
 				badRequest,
@@ -45,7 +45,7 @@ func (book *bookRepository) ListBooks(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		log.Println("Error getting list of books:", err)
-		writeError(
+		WriteError(
 			w,
 			http.StatusBadRequest,
 			internal,
@@ -56,7 +56,7 @@ func (book *bookRepository) ListBooks(w http.ResponseWriter, r *http.Request) {
 
 	if err = json.NewEncoder(w).Encode(books); err != nil {
 		log.Println("Error encoding list:", err)
-		writeError(
+		WriteError(
 			w,
 			http.StatusInternalServerError,
 			encoding,
