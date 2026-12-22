@@ -24,3 +24,7 @@ func NewBookRepositoryPostgres() (*bookRepository, error) {
 		repo: *repo,
 	}, nil
 }
+
+func (b *bookRepository) Close() error {
+	return b.repo.Close()
+}
