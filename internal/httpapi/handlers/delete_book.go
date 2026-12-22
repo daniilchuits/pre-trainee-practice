@@ -16,7 +16,7 @@ func (repo *bookRepository) DeleteBook(w http.ResponseWriter, r *http.Request) {
 
 	if r.Method != http.MethodDelete {
 		w.Header().Set("Allow", http.MethodDelete)
-		writeError(
+		WriteError(
 			w,
 			http.StatusMethodNotAllowed,
 			methodNotAllowed,
@@ -28,7 +28,7 @@ func (repo *bookRepository) DeleteBook(w http.ResponseWriter, r *http.Request) {
 	idStr := r.PathValue("id")
 	id, err := strconv.Atoi(idStr)
 	if err != nil {
-		writeError(w, 400, badInt, fmt.Sprintf("can't convert %s to int", idStr))
+		WriteError(w, 400, badInt, fmt.Sprintf("can't convert %s to int", idStr))
 		return
 	}
 
@@ -36,21 +36,21 @@ func (repo *bookRepository) DeleteBook(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 
 		if errors.Is(err, httpapi.BookNotFound) {
-			writeError(w, 404, notFound, fmt.Sprintf("book with id %d not found", id))
+			WriteError(w, 404, notFound, fmt.Sprintf("book with id %d not found", id))
 			return
 		} else if errors.Is(err, store.ErrInvalid) {
-			writeError(w, 409, invalid, "invalid to delete")
+			WriteError(w, 409, invalid, "invalid to delete")
 			log.Println("Invalid error:", err)
 			return
 		}
 		log.Println("Error deleting:", err)
-		writeError(w, 500, internal, "Internal server error while deleting")
+		WriteError(w, 500, internal, "Internal server error while deleting")
 		return
 	}
 
 	w.WriteHeader(204)
 	if err = json.NewEncoder(w).Encode(backToHTTPBook(book)); err != nil {
-		writeError(w, 500, encoding, "error encoding")
+		WriteError(w, 500, encoding, "error encoding")
 		return
 	}
 }

@@ -13,7 +13,7 @@ func Healthz(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err := json.NewEncoder(w).Encode(msg); err != nil {
-		writeError(
+		WriteError(
 			w,
 			500,
 			encoding,
