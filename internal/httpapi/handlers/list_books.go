@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"io"
-	"log"
 	"net/http"
 )
 
@@ -44,7 +43,6 @@ func (book *bookRepository) ListBooks(w http.ResponseWriter, r *http.Request) {
 		if errors.Is(err, context.Canceled) {
 			return
 		}
-		log.Println("Error getting list of books:", err)
 		WriteError(
 			w,
 			http.StatusBadRequest,
@@ -55,7 +53,6 @@ func (book *bookRepository) ListBooks(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err = json.NewEncoder(w).Encode(books); err != nil {
-		log.Println("Error encoding list:", err)
 		WriteError(
 			w,
 			http.StatusInternalServerError,
