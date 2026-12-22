@@ -1,6 +1,10 @@
 package middleware
 
-import "net/http"
+import (
+	"net/http"
+
+	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
+)
 
 func CORS(next http.Handler) http.Handler {
 
@@ -8,8 +12,13 @@ func CORS(next http.Handler) http.Handler {
 
 		origin := r.Header.Get("Origin")
 		if origin != "" {
-			w.Header().Set("Access-Control-Allow-Origin", origin)
+			w.Header().Set(httpapi.AllowOrigin, origin)
 		}
+
+		w.Header().Set(
+			httpapi.AllowHeaders,
+			httpapi.Allowed,
+		)
 		next.ServeHTTP(w, r)
 	})
 }

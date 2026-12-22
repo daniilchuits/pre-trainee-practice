@@ -44,4 +44,8 @@ var (
 
 	NullCustomerID error = errors.New("Null customer_id")
 	NullCreatedAt  error = errors.New("Null created_at")
+
+	AllowOrigin  = "Access-Control-Allow-Origin"
+	AllowHeaders = "Access-Control-Allow-Headers"
+	Allowed      = "Content-Type, X-API-Key"
 )
