@@ -21,12 +21,11 @@ func fatalErr(err error, msg string) {
 func main() {
 
 	mux := http.NewServeMux()
-	middlewareMux := http.NewServeMux()
 	logger := slog.New(
 		slog.NewJSONHandler(os.Stdout, nil),
 	)
-	handler := middleware.Chain(
-		middlewareMux,
+	panicHandler := middleware.Chain(
+		http.HandlerFunc(handlers.HandlerPanic),
 		middleware.Recovery(logger),
 	)
 
@@ -69,6 +68,7 @@ func main() {
 	mux.HandleFunc("POST /api/orders", orders.PostOrder)
 	mux.HandleFunc("GET /healthz", handlers.Healthz)
 	mux.HandleFunc("GET /readyz", books.Readyz)
+	mux.Handle("GET /panic", panicHandler)
 
 	if err := http.ListenAndServe(":8080", mux); err != nil {
 
