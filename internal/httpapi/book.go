@@ -131,6 +131,9 @@ func (in *inMemoryBooks) Delete(
 	if err != nil {
 		return nil, err
 	}
+	if err = ctx.Err(); err != nil {
+		return nil, err
+	}
 	book := in.book[idx]
 	in.book = append(in.book[:idx], in.book[idx+1:]...)
 	return &book, nil

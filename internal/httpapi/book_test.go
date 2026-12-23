@@ -323,3 +323,59 @@ func TestPutBook(t *testing.T) {
 		})
 	}
 }
+
+func TestDelete(t *testing.T) {
+
+	inMem := NewInMemoryBooksChange()
+	testCases := []struct {
+		name string
+		id   int
+
+		expErr error
+	}{
+		{
+			name: "ok",
+			id:   1,
+		},
+		{
+			name:   "re-deletion",
+			id:     1,
+			expErr: BookNotFound,
+		},
+		{
+			name:   "ctx cancelled",
+			id:     2,
+			expErr: context.Canceled,
+		},
+		{
+			name:   "ctx cancelled + re-deletion",
+			id:     1,
+			expErr: BookNotFound,
+		},
+	}
+
+	for i, tt := range testCases {
+		t.Run(tt.name, func(t *testing.T) {
+			ctx := context.Background()
+			if tt.name == "ctx cancelled" ||
+				tt.name == "ctx cancelled + re-deletion" {
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithCancel(ctx)
+				cancel()
+			}
+			got, err := inMem.Delete(ctx, tt.id)
+			if !errors.Is(err, tt.expErr) {
+				t.Fatalf(
+					"Unexpected error, want %v, got %v",
+					tt.expErr, err,
+				)
+			}
+			var emptyBook store.Book
+			if err == nil && *got == emptyBook {
+				t.Error(
+					"Unexpected book, got zero-value struct",
+				)
+			}
+		})
+	}
+}
