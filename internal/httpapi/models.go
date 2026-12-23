@@ -53,4 +53,5 @@ var (
 	Unauthorized     = "unauthorized"
 	RateLimit        = "rate_limited"
 	MaxRequests      = 100
+	Hostname         = "hostname"
 )
