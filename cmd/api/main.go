@@ -60,12 +60,14 @@ func main() {
 		_ = books.Close()
 		_ = orders.Close()
 	}()
+	rl := middleware.NewRateLimiter()
 	listHandler := middleware.Chain(
 		http.HandlerFunc(books.ListBooks),
 		middleware.Recovery(logger),
 		middleware.Logging(logger),
 		middleware.CORS,
 		middleware.Auth,
+		rl.RateLimit,
 	)
 	// will add a func in main package to wrap all the handlers
 
