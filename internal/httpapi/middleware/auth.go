@@ -20,8 +20,19 @@ func Auth(next http.Handler) http.Handler {
 				httpapi.Unauthorized,
 				"empty api-key",
 			)
+			return
 		}
+
 		mustApiKey := os.Getenv("API_KEY")
+		if currApiKey != mustApiKey {
+			handlers.WriteError(
+				w,
+				http.StatusUnauthorized,
+				httpapi.Unauthorized,
+				"api-key in request and must api-key differ",
+			)
+			return
+		}
 
 		next.ServeHTTP(w, r)
 	})
