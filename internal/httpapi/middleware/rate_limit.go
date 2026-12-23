@@ -7,11 +7,11 @@ import (
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/handlers"
 )
 
-func (rl *rateLimiter) RateLimit(next http.Handler) http.Handler {
+func (rl *RateLimiter) RateLimit(next http.Handler) http.Handler {
 
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 
-		if ok := rl.allow(r.RemoteAddr, httpapi.MaxRequests); !ok {
+		if ok := rl.allow(r.RemoteAddr); !ok {
 			handlers.WriteError(
 				w,
 				http.StatusTooManyRequests,

@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/handlers"
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/middleware"
 )
@@ -60,23 +61,21 @@ func main() {
 		_ = books.Close()
 		_ = orders.Close()
 	}()
-	rl := middleware.NewRateLimiter()
-	listHandler := middleware.Chain(
-		http.HandlerFunc(books.ListBooks),
-		middleware.Recovery(logger),
-		middleware.Logging(logger),
-		middleware.CORS,
-		middleware.Auth,
-		rl.RateLimit,
-	)
+	rl := middleware.NewRateLimiter(httpapi.MaxRequests)
+	listHandler := wrap(logger, rl, http.HandlerFunc(books.ListBooks))
+	oneHandler := wrap(logger, rl, http.HandlerFunc(books.OneBook))
+	postBookHandler := wrap(logger, rl, http.HandlerFunc(books.PostBook))
+	putHandler := wrap(logger, rl, http.HandlerFunc(books.PutBook))
+	deleteHandler := wrap(logger, rl, http.HandlerFunc(books.DeleteBook))
+	postOrderHandler := wrap(logger, rl, http.HandlerFunc(orders.PostOrder))
 	// will add a func in main package to wrap all the handlers
 
 	mux.Handle("GET /api/books", listHandler)
-	mux.HandleFunc("GET /api/books/{id}", books.OneBook)
-	mux.HandleFunc("POST /api/books", books.PostBook)
-	mux.HandleFunc("PUT /api/books/{id}", books.PutBook)
-	mux.HandleFunc("DELETE /api/books/{id}", books.DeleteBook)
-	mux.HandleFunc("POST /api/orders", orders.PostOrder)
+	mux.Handle("GET /api/books/{id}", oneHandler)
+	mux.Handle("POST /api/books", postBookHandler)
+	mux.Handle("PUT /api/books/{id}", putHandler)
+	mux.Handle("DELETE /api/books/{id}", deleteHandler)
+	mux.Handle("POST /api/orders", postOrderHandler)
 	mux.HandleFunc("GET /healthz", handlers.Healthz)
 	mux.HandleFunc("GET /readyz", books.Readyz)
 	mux.Handle("GET /panic", panicHandler)
