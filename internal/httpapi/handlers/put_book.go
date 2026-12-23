@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"log"
 	"net/http"
 	"strconv"
 
@@ -44,7 +43,6 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 
 	var book book
 	if err := json.NewDecoder(r.Body).Decode(&book); err != nil {
-		log.Println("Error decoding request:", err)
 		WriteError(
 			w,
 			400,
@@ -67,7 +65,6 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 			)
 			return
 		} else if errors.Is(err, httpapi.BookNotFound) {
-			log.Printf("Book with id %d was not found", id)
 			WriteError(
 				w,
 				http.StatusBadRequest,
@@ -76,7 +73,6 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 			)
 			return
 		} else if errors.Is(err, httpapi.ValidateBook) {
-			log.Println("Validation error:", err)
 			WriteError(
 				w,
 				400,
@@ -85,7 +81,6 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 			)
 		}
 
-		log.Println("Error putting book:", err)
 		WriteError(
 			w,
 			500,
@@ -96,7 +91,6 @@ func (repo *bookRepository) PutBook(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err = json.NewEncoder(w).Encode(backToHTTPBook(retBook)); err != nil {
-		log.Println("Error encoding book:", err)
 		WriteError(
 			w,
 			500,

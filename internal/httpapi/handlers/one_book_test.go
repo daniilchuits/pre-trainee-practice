@@ -37,13 +37,13 @@ func TestOneBookValid(t *testing.T) {
 	}
 
 	want := book{
-		ID:         1,
+		ID:         2,
 		AuthorID:   1,
-		Title:      "1984",
-		Year:       1949,
+		Title:      "Animal Farm",
+		Year:       1945,
 		Genre:      "fiction",
-		PriceCents: 1250,
-		Stock:      10,
+		PriceCents: 900,
+		Stock:      5,
 	}
 
 	if want != got {

@@ -4,7 +4,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"log"
 	"net/http"
 	"strconv"
 
@@ -40,10 +39,8 @@ func (repo *bookRepository) DeleteBook(w http.ResponseWriter, r *http.Request) {
 			return
 		} else if errors.Is(err, store.ErrInvalid) {
 			WriteError(w, 409, invalid, "invalid to delete")
-			log.Println("Invalid error:", err)
 			return
 		}
-		log.Println("Error deleting:", err)
 		WriteError(w, 500, internal, "Internal server error while deleting")
 		return
 	}
