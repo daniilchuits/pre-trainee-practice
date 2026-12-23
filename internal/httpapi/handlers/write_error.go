@@ -2,7 +2,6 @@ package handlers
 
 import (
 	"encoding/json"
-	"log"
 	"net/http"
 )
 
@@ -23,7 +22,6 @@ func WriteError(
 		},
 	}
 	if err := json.NewEncoder(w).Encode(resp); err != nil {
-		log.Println("Error encoding error:", err)
 		http.Error(w, "Internal error while encoding error", statusCode)
 		return
 	}
