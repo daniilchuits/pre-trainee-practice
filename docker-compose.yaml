@@ -29,8 +29,18 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    volumes:
+      - ./db:/sql:ro
     networks:
       - bookstore
+
+  api-devsql:
+    image: alpine
+    profiles:
+      - devsql
+    command: ["sleep", "infinity"]
+    volumes:
+      - ./db:/sql:ro
 
 volumes:
   pg_data:
