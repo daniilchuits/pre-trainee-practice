@@ -17,3 +17,22 @@ func NewRateLimiter() *rateLimiter {
 		requests: make(map[string][]time.Time),
 	}
 }
+
+func (r *rateLimiter) allow(reqIP string) bool {
+
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	now := time.Now()
+	for i, t := range r.requests[reqIP] {
+		if now.Before(t.Add(60 * time.Second)) {
+			r.requests[reqIP] = append(r.requests[reqIP][:i], r.requests[reqIP][i+1:]...)
+		}
+	}
+
+	reqsCount := len(r.requests[reqIP])
+	if reqsCount > 100 {
+		return false
+	}
+	return true
+}
