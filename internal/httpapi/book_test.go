@@ -180,3 +180,69 @@ func TestUpdateStock(t *testing.T) {
 		})
 	}
 }
+
+func TestPostBook(t *testing.T) {
+	inMem := NewInMemoryBooksChange()
+	validBook := store.Book{
+		AuthorID:   1,
+		Title:      "1984",
+		Year:       1949,
+		Genre:      "fiction",
+		PriceCents: 1250,
+		Stock:      10,
+	}
+	invalidBook := validBook
+	invalidBook.AuthorID = 10
+
+	testCases := []struct {
+		name string
+		book store.Book
+
+		expErr error
+	}{
+		{
+			name: "ok",
+			book: validBook,
+		},
+		{
+			name:   "ctx cancelled",
+			book:   validBook,
+			expErr: context.Canceled,
+		},
+		{
+			name:   "invalid book",
+			book:   invalidBook,
+			expErr: ValidateBook,
+		},
+		{
+			name:   "invalid book + ctx cancelled",
+			book:   invalidBook,
+			expErr: ValidateBook,
+		},
+	}
+
+	for _, tt := range testCases {
+		t.Run(tt.name, func(t *testing.T) {
+			ctx := context.Background()
+			switch tt.name {
+			case "ctx cancelled", "invalid book + ctx cancelled":
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithCancel(ctx)
+				cancel()
+			}
+			var emptyBook store.Book
+			got, err := inMem.PostBook(ctx, tt.book)
+			if !errors.Is(err, tt.expErr) {
+				t.Fatalf(
+					"Unexpected error, want %v, got %v",
+					tt.expErr, err,
+				)
+			}
+			if err == nil && *got == emptyBook {
+				t.Error(
+					"Unexpected book, got zero-value struct",
+				)
+			}
+		})
+	}
+}
