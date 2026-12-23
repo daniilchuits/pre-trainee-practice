@@ -246,3 +246,80 @@ func TestPostBook(t *testing.T) {
 		})
 	}
 }
+
+func TestPutBook(t *testing.T) {
+
+	inMem := NewInMemoryBooksChange()
+	validBook := store.Book{
+		AuthorID:   1,
+		Title:      "1984",
+		Year:       1949,
+		Genre:      "fiction",
+		PriceCents: 1250,
+		Stock:      10,
+	}
+	invalidBook := validBook
+	invalidBook.AuthorID = 10
+	testCases := []struct {
+		name string
+		id   int
+		book store.Book
+
+		expErr error
+	}{
+		{
+			name: "ok",
+			id:   1,
+			book: validBook,
+		},
+		{
+			name:   "ctx cancelled",
+			id:     1,
+			book:   validBook,
+			expErr: context.Canceled,
+		},
+		{
+			name:   "wrong id",
+			id:     10,
+			book:   validBook,
+			expErr: BookNotFound,
+		},
+		{
+			name:   "invalid book",
+			id:     1,
+			book:   invalidBook,
+			expErr: AuthorNotFound,
+		},
+		{
+			name:   "ctx cancelled + wrong id + invalid book",
+			id:     10,
+			book:   invalidBook,
+			expErr: BookNotFound,
+		},
+	}
+
+	for _, tt := range testCases {
+		t.Run(tt.name, func(t *testing.T) {
+			ctx := context.Background()
+			if tt.name == "ctx cancelled" ||
+				tt.name == "ctx cancelled + wrong id + invalid book" {
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithCancel(ctx)
+				cancel()
+			}
+			got, err := inMem.PutBook(ctx, tt.id, tt.book)
+			if !errors.Is(err, tt.expErr) {
+				t.Fatalf(
+					"Unexpected error, want %v, got %v",
+					tt.expErr, err,
+				)
+			}
+			var emptyBook store.Book
+			if err == nil && *got == emptyBook {
+				t.Error(
+					"Unexpected book, got zero-value struct",
+				)
+			}
+		})
+	}
+}
