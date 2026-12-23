@@ -61,3 +61,62 @@ func TestList(t *testing.T) {
 		})
 	}
 }
+
+func TestGet(t *testing.T) {
+
+	inMem := NewInMemoryBooksGetUpdate()
+	testCases := []struct {
+		name string
+		id   int
+
+		expErr error
+	}{
+		{
+			name: "ok", id: 1,
+		},
+		{
+			name:   "ctx cancelled",
+			id:     1,
+			expErr: context.Canceled,
+		},
+		{
+			name:   "zero id",
+			id:     0,
+			expErr: store.ErrInvalid,
+		},
+		{
+			name:   "big id",
+			id:     11,
+			expErr: store.ErrInvalid,
+		},
+		{
+			name:   "negative id",
+			id:     -1,
+			expErr: store.ErrInvalid,
+		},
+	}
+
+	for _, tt := range testCases {
+		ctx := context.Background()
+		if tt.name == "ctx cancelled" {
+			var cancel context.CancelFunc
+			ctx, cancel = context.WithCancel(ctx)
+			cancel()
+		}
+		t.Run(tt.name, func(t *testing.T) {
+			book, err := inMem.Get(ctx, tt.id)
+			if !errors.Is(err, tt.expErr) {
+				t.Fatalf(
+					"Unexpected error, want %d, got %d",
+					tt.expErr, err,
+				)
+			}
+			var emptyBook store.Book
+			if err == nil && book == emptyBook {
+				t.Fatal(
+					"Unexpected book struct, want non-empty, but it's empty",
+				)
+			}
+		})
+	}
+}
