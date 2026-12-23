@@ -354,7 +354,7 @@ func TestDelete(t *testing.T) {
 		},
 	}
 
-	for i, tt := range testCases {
+	for _, tt := range testCases {
 		t.Run(tt.name, func(t *testing.T) {
 			ctx := context.Background()
 			if tt.name == "ctx cancelled" ||
