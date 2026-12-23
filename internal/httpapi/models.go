@@ -50,4 +50,5 @@ var (
 	Allowed          = "Content-Type, X-API-Key"
 	AllowMethodsMsg  = "Access-Control-Allow-Methods"
 	AllowMethodsList = "GET, POST, PUT, DELETE, OPTIONS"
+	Unauthorized     = "unauthorized"
 )
