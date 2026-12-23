@@ -19,6 +19,9 @@ func (inMem *inMemoryBooks) List(
 	var books []store.Book
 
 	if list.Genre == "" {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
 		return inMem.book, nil
 	} else {
 		for _, book := range inMem.book {
@@ -56,6 +59,9 @@ func (inMem *inMemoryBooks) UpdateStock(
 ) error {
 
 	if id < 1 || id > len(inMem.book) {
+		return store.ErrInvalid
+	}
+	if stock < 0 {
 		return store.ErrInvalid
 	}
 	if ctx.Err() != nil {
@@ -123,6 +129,9 @@ func (in *inMemoryBooks) Delete(
 
 	idx, err := in.searchByID(id)
 	if err != nil {
+		return nil, err
+	}
+	if err = ctx.Err(); err != nil {
 		return nil, err
 	}
 	book := in.book[idx]
