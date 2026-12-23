@@ -38,3 +38,19 @@ So remove "8080:8080" port from api and add it to proxy. Now proxy is listening 
 Also I mustn't forget the `depends_on: - api` in `docker-compose.yaml`, cause api works after postgres is healthy, so the final chain must end in proxy.
 For a some time nginx wasn't connecting with api, but after `docker compose logs nginx` I understood that nginx doesn't know `api` at all. "nginx: [emerg] host not found in upstream "api:8080" in /etc/nginx/nginx.conf:5". So I understood the problem was with bridge-network, I just forgot about adding proxy to bridge-bookstore network.
 After this the server successfully started.
+
+Edit `/healthz` handler, so it outputs the hostname, then did `docker compose up --build --scale api=2 -d`. And after requesting `GET localhost:8080/healthz`, received to responses with diffent hostnames:
+```
+44e0b7dd2ec6
+{
+    "status": "ok"
+}
+
+and 
+
+13c25fb67c1f
+{
+    "status": "ok"
+}
+```
+So there are 2 replicas of api-service
