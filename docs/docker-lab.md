@@ -17,6 +17,7 @@ in dockerfile. But distroless does not have `ls` in it.
 So now I understand why it is written "Add a profile devsql"
 Yes, I added a profile, mounted the volume and I can read `/sql` in the container
 
+### Result:
 Comand to compose:
 ```powerShell
 docker compose --profile devsql up --build -d
@@ -28,3 +29,12 @@ Then I can inspect into api-devsql since its image is alpine
 docker compose exec api-devsql ls /sql
 01-schema.sql  02-seed.sql    queries.sql    stage-6
 ```
+
+---
+C — Two API replicas, one DB
+
+Need to add proxy to `docker-compose.yaml` cause 2 api-services can not listen one port on host.
+So remove "8080:8080" port from api and add it to proxy. Now proxy is listening "80" in container, and "8080" outside.
+Also I mustn't forget the `depends_on: - api` in `docker-compose.yaml`, cause api works after postgres is healthy, so the final chain must end in proxy.
+For a some time nginx wasn't connecting with api, but after `docker compose logs nginx` I understood that nginx doesn't know `api` at all. "nginx: [emerg] host not found in upstream "api:8080" in /etc/nginx/nginx.conf:5". So I understood the problem was with bridge-network, I just forgot about adding proxy to bridge-bookstore network.
+After this the server successfully started.
