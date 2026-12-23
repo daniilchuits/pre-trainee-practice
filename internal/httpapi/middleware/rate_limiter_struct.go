@@ -25,13 +25,13 @@ func (r *rateLimiter) allow(reqIP string) bool {
 
 	now := time.Now()
 	for i, t := range r.requests[reqIP] {
-		if now.Before(t.Add(60 * time.Second)) {
+		if !t.After(now.Add(-60 * time.Second)) {
 			r.requests[reqIP] = append(r.requests[reqIP][:i], r.requests[reqIP][i+1:]...)
 		}
 	}
 
 	reqsCount := len(r.requests[reqIP])
-	if reqsCount > 100 {
+	if reqsCount >= 100 {
 		return false
 	}
 	return true
