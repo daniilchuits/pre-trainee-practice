@@ -65,6 +65,7 @@ func main() {
 		middleware.Recovery(logger),
 		middleware.Logging(logger),
 		middleware.CORS,
+		middleware.Auth,
 	)
 	// will add a func in main package to wrap all the handlers
 
