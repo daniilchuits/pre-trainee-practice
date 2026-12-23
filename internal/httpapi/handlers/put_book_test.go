@@ -11,7 +11,7 @@ import (
 
 func TestPutBookValid(t *testing.T) {
 
-	const bookID = 1
+	const bookID = 5
 
 	putBook := book{
 		AuthorID:   2,
