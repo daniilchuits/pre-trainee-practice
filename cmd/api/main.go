@@ -64,7 +64,9 @@ func main() {
 		http.HandlerFunc(books.ListBooks),
 		middleware.Recovery(logger),
 		middleware.Logging(logger),
+		middleware.CORS,
 	)
+	// will add a func in main package to wrap all the handlers
 
 	mux.Handle("GET /api/books", listHandler)
 	mux.HandleFunc("GET /api/books/{id}", books.OneBook)
