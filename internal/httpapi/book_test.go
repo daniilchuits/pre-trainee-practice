@@ -120,3 +120,63 @@ func TestGet(t *testing.T) {
 		})
 	}
 }
+
+func TestUpdateStock(t *testing.T) {
+
+	inMem := NewInMemoryBooksGetUpdate()
+	testCases := []struct {
+		name  string
+		id    int
+		stock int
+
+		expErr error
+	}{
+		{
+			name:  "ok",
+			id:    1,
+			stock: 1,
+		},
+		{
+			name:   "ctx cancelled",
+			id:     1,
+			stock:  1,
+			expErr: context.Canceled,
+		},
+		{
+			name:   "invalid id",
+			id:     0,
+			stock:  1,
+			expErr: store.ErrInvalid,
+		},
+		{
+			name:   "invalid stock",
+			id:     1,
+			stock:  -1,
+			expErr: store.ErrInvalid,
+		},
+		{
+			name:   "big stock",
+			id:     1,
+			stock:  11,
+			expErr: store.ErrUnavailable,
+		},
+	}
+
+	for _, tt := range testCases {
+		t.Run(tt.name, func(t *testing.T) {
+			ctx := context.Background()
+			if tt.name == "ctx cancelled" {
+				var cancel context.CancelFunc
+				ctx, cancel = context.WithCancel(ctx)
+				cancel()
+			}
+			err := inMem.UpdateStock(ctx, tt.id, tt.stock)
+			if !errors.Is(err, tt.expErr) {
+				t.Fatalf(
+					"Unexpected error, want %v, got %v",
+					tt.expErr, err,
+				)
+			}
+		})
+	}
+}

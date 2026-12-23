@@ -61,6 +61,9 @@ func (inMem *inMemoryBooks) UpdateStock(
 	if id < 1 || id > len(inMem.book) {
 		return store.ErrInvalid
 	}
+	if stock < 0 {
+		return store.ErrInvalid
+	}
 	if ctx.Err() != nil {
 		return ctx.Err()
 	}
