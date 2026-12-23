@@ -1,0 +1,1 @@
+If "API_KEY" is empty (in .env) and "APP_ENV" == "dev" (in .env) the auth middleware skips and the middleware Chain looks like rate_limit -> CORS -> logging -> recovery
