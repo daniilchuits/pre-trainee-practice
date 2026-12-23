@@ -41,3 +41,5 @@ Run the container:
 ```powerShell
 docker run --rm -p 8080:8080 -e APP_ENV=dev bookstore-api:dev
 ```
+
+After `docker compose up --build` did `POST /api/books`, it returned book with id == 9. Did `docker compose down` and then `docker compose up`. After this commands did `GET /api/books/9` and it returned my book from POST request
