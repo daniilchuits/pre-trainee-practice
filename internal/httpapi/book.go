@@ -19,6 +19,9 @@ func (inMem *inMemoryBooks) List(
 	var books []store.Book
 
 	if list.Genre == "" {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
 		return inMem.book, nil
 	} else {
 		for _, book := range inMem.book {
