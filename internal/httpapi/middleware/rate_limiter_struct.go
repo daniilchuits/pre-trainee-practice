@@ -18,7 +18,7 @@ func NewRateLimiter() *rateLimiter {
 	}
 }
 
-func (r *rateLimiter) allow(reqIP string) bool {
+func (r *rateLimiter) allow(reqIP string, maxRequests int) bool {
 
 	r.mu.Lock()
 	defer r.mu.Unlock()
@@ -31,8 +31,9 @@ func (r *rateLimiter) allow(reqIP string) bool {
 	}
 
 	reqsCount := len(r.requests[reqIP])
-	if reqsCount >= 100 {
+	if reqsCount >= maxRequests {
 		return false
 	}
+	r.requests[reqIP] = append(r.requests[reqIP], now)
 	return true
 }

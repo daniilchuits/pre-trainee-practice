@@ -51,4 +51,6 @@ var (
 	AllowMethodsMsg  = "Access-Control-Allow-Methods"
 	AllowMethodsList = "GET, POST, PUT, DELETE, OPTIONS"
 	Unauthorized     = "unauthorized"
+	RateLimit        = "rate_limited"
+	MaxRequests      = 100
 )
