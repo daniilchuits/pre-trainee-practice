@@ -16,7 +16,17 @@ services:
       retries: 20
       start_period: 10s
   api:
-    image: alpine
+    build: 
+      context: .
+      dockerfile: ./cmd/api/Dockerfile
+    environment:
+      - DATABASE_URL=postgres://app:secret@db:5432/bookstore?sslmode=disable
+      - APP_ENV=dev
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db:
+        condition: service_healthy
 
 volumes:
   pg_data:
