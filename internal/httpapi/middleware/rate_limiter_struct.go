@@ -5,20 +5,20 @@ import (
 	"time"
 )
 
-type rateLimiter struct {
+type RateLimiter struct {
 	mu       *sync.Mutex
 	requests map[string][]time.Time
 }
 
-func NewRateLimiter() *rateLimiter {
+func NewRateLimiter() *RateLimiter {
 	var mu sync.Mutex
-	return &rateLimiter{
+	return &RateLimiter{
 		mu:       &mu,
 		requests: make(map[string][]time.Time),
 	}
 }
 
-func (r *rateLimiter) allow(reqIP string, maxRequests int) bool {
+func (r *RateLimiter) allow(reqIP string, maxRequests int) bool {
 
 	r.mu.Lock()
 	defer r.mu.Unlock()
