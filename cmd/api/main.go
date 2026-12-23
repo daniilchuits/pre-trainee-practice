@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"os"
 
+	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/handlers"
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi/middleware"
 )
@@ -60,7 +61,7 @@ func main() {
 		_ = books.Close()
 		_ = orders.Close()
 	}()
-	rl := middleware.NewRateLimiter()
+	rl := middleware.NewRateLimiter(httpapi.MaxRequests)
 	listHandler := wrap(logger, rl, http.HandlerFunc(books.ListBooks))
 	oneHandler := wrap(logger, rl, http.HandlerFunc(books.OneBook))
 	postBookHandler := wrap(logger, rl, http.HandlerFunc(books.PostBook))

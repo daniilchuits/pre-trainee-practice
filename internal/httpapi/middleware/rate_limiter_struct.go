@@ -6,19 +6,21 @@ import (
 )
 
 type RateLimiter struct {
-	mu       *sync.Mutex
-	requests map[string][]time.Time
+	mu          *sync.Mutex
+	requests    map[string][]time.Time
+	maxRequests int
 }
 
-func NewRateLimiter() *RateLimiter {
+func NewRateLimiter(maxRequests int) *RateLimiter {
 	var mu sync.Mutex
 	return &RateLimiter{
-		mu:       &mu,
-		requests: make(map[string][]time.Time),
+		mu:          &mu,
+		requests:    make(map[string][]time.Time),
+		maxRequests: maxRequests,
 	}
 }
 
-func (r *RateLimiter) allow(reqIP string, maxRequests int) bool {
+func (r *RateLimiter) allow(reqIP string) bool {
 
 	r.mu.Lock()
 	defer r.mu.Unlock()
@@ -31,7 +33,7 @@ func (r *RateLimiter) allow(reqIP string, maxRequests int) bool {
 	}
 
 	reqsCount := len(r.requests[reqIP])
-	if reqsCount >= maxRequests {
+	if reqsCount >= r.maxRequests {
 		return false
 	}
 	r.requests[reqIP] = append(r.requests[reqIP], now)
