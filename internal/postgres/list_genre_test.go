@@ -2,28 +2,32 @@ package postgres
 
 import (
 	"context"
-	"os"
 	"testing"
+
+	"github.com/daniilchuits/pre-trainee-practice/internal/store"
 )
 
 func TestListGenre(t *testing.T) {
 
 	requireDatabaseURL(t)
 
-	bookManager, err := NewBookRepositoryManager(os.Getenv("DATABASE_URL"))
+	bookManager, err := NewBookRepositoryManagerGetUpdate()
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer bookManager.Close()
 
 	const (
-		genre  = "mystery"
 		expLen = 2
 	)
 
+	listRules := store.ListRules{
+		Genre: "mystery",
+	}
+
 	books, err := bookManager.List(
 		context.Background(),
-		genre,
+		listRules,
 	)
 	if err != nil {
 		t.Fatalf(

@@ -1,5 +1,7 @@
 package store
 
+import "time"
+
 type Book struct {
 	ID         int
 	AuthorID   int
@@ -13,4 +15,16 @@ type Book struct {
 type ItemInput struct {
 	BookID int
 	Qty    int
+}
+
+type Order struct {
+	ID         int
+	CustomerID int
+	CreatedAt  time.Time
+}
+
+type ListRules struct {
+	Genre  string
+	Limit  int
+	Offset int
 }

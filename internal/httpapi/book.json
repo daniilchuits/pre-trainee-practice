@@ -1,0 +1,9 @@
+{
+  "id": 4,
+  "author_id": 2,
+  "title": "Emma",
+  "year": 1815,
+  "genre": "fiction",
+  "price_cents": 1000,
+  "stock": 4
+}

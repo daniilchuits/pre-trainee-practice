@@ -70,3 +70,7 @@ func (manager *orderRepositoryManager) Place(
 	}
 	return
 }
+
+func (manager *orderRepositoryManager) Readyz(ctx context.Context) error {
+	return manager.repo.PingContext(ctx)
+}

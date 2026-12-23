@@ -3,7 +3,6 @@ package postgres
 import (
 	"context"
 	"errors"
-	"os"
 	"testing"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/store"
@@ -13,13 +12,13 @@ func TestPlaceValidNum(t *testing.T) {
 
 	requireDatabaseURL(t)
 
-	orderManager, err := NewOrderRepositoryManager(os.Getenv("DATABASE_URL"))
+	orderManager, err := NewOrderRepositoryManagerPlace()
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer orderManager.Close()
 
-	bookManager, err := NewBookRepositoryManager(os.Getenv("DATABASE_URL"))
+	bookManager, err := NewBookRepositoryManagerGetUpdate()
 	if err != nil {
 		t.Fatal(err)
 	}

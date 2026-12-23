@@ -2,7 +2,6 @@ package postgres
 
 import (
 	"context"
-	"os"
 	"testing"
 	"time"
 
@@ -13,7 +12,7 @@ func TestGetBook4(t *testing.T) {
 
 	requireDatabaseURL(t)
 
-	manager, err := NewBookRepositoryManager(os.Getenv("DATABASE_URL"))
+	manager, err := NewBookRepositoryManagerGetUpdate()
 	if err != nil {
 		t.Fatal(err)
 	}
