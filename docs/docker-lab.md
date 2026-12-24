@@ -78,3 +78,6 @@ Result:
     },
 }
 ```
+---
+
+### Stopping conteiners using `docker compose down` will not delete PostgreSQL data, since it is stored in named volume. If I would like to delete postgres' data, I need to use `docker compose down -v`. If I would like to edit bind mount volume - I need to edit it locally, no need in rebuilding image if it uses bind mount (if you use `COPY` in dockerfile - you need to rebuild image).
