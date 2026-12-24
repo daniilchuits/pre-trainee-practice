@@ -54,3 +54,63 @@ and
 }
 ```
 So there are 2 replicas of api-service
+
+---
+### `docker network inspect pre-trainee-practice_bookstore`
+Result:
+```powerShell
+"Containers":{
+    "<id>":{
+        "Name": "pre-trainee-practice-api-2",
+        ...
+    },
+    "<id>":{
+        "Name": "pre-trainee-practice-db-1",
+        ...
+    },
+        "<id>":{
+        "Name": "pre-trainee-practice-api-1",
+        ...
+    },
+        "<id>":{
+        "Name": "pre-trainee-practice-proxy-1",
+        ...
+    },
+}
+```
+---
+
+### Stopping conteiners using `docker compose down` will not delete PostgreSQL data, since it is stored in named volume. If I would like to delete postgres' data, I need to use `docker compose down -v`. If I would like to edit bind mount volume - I need to edit it locally, no need in rebuilding image if it uses bind mount (if you use `COPY` in dockerfile - you need to rebuild image).
+
+---
+### Hint 1 — direction. docker compose exec api wget -qO- http://127.0.0.1:8080/healthz tests the container itself. From another container use http://api:8080.
+
+Result:
+    distroless-image doesn't have wget at all, it also doesn't have curl so I cann't test it by requesting from api-container to `wget /healthz`.
+    Proove that distroless doesnt have `wget` and `curl`:
+```powerShell
+    PS C:\Users\danil\pre-trainee-practice> docker compose exec api wget --version
+    OCI runtime exec failed: exec failed: unable to start container process: exec: "wget": executable file not found in $PATH
+
+    PS C:\Users\danil\pre-trainee-practice> docker compose exec api curl --version
+    OCI runtime exec failed: exec failed: unable to start container process: exec: "curl": executable file not found in $PATH
+```
+But I can definetely use POSTMAN or simple browser to make a request to `localhost:8080/healthz`
+
+---
+### Hint 2 — structure. For scale without a proxy, do not publish 8080:8080. Use docker compose exec on each container id.
+### Hint 3 — pitfall. --scale api=2 with a published port fails with “port is already allocated”. That error is your cue to stop publishing on the API service.
+
+Result:
+So I ran compose with `docker compose up --scale api=2 --build -d`and there it should be two api containers. I can check it using `docker ps` (`docker compose ps` doesn't show a container's id)
+```powerShell
+44e0b7dd2ec6   pre-trainee-practice-api   "./app"                  9 hours ago    Up 9 hours             8080/tcp                                  pre-trainee-practice-api-1
+13c25fb67c1f   pre-trainee-practice-api   "./app"                  9 hours ago    Up 9 hours             8080/tcp                                  pre-trainee-practice-api-2
+```
+So I hanve two different api containers: `pre-trainee-practice-api-1` and `pre-trainee-practice-api-2`
+
+---
+### Hint 4 — almost there. Nginx upstream api:8080 uses Compose’s embedded DNS which round-robins the service name when scaled. A one-file nginx config bind-mounted is enough.
+
+Result:
+`nginx.conf` uses `server api:8080` to use two `api` containers with port `8080:8080`
