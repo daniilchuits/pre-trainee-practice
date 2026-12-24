@@ -81,3 +81,18 @@ Result:
 ---
 
 ### Stopping conteiners using `docker compose down` will not delete PostgreSQL data, since it is stored in named volume. If I would like to delete postgres' data, I need to use `docker compose down -v`. If I would like to edit bind mount volume - I need to edit it locally, no need in rebuilding image if it uses bind mount (if you use `COPY` in dockerfile - you need to rebuild image).
+
+---
+### Hint 1 — direction. docker compose exec api wget -qO- http://127.0.0.1:8080/healthz tests the container itself. From another container use http://api:8080.
+
+Result:
+    distroless-image doesn't have wget at all, it also doesn't have curl so I cann't test it by requesting from api-container to `wget /healthz`.
+    Proove that distroless doesnt have `wget` and `curl`:
+```powerShell
+    PS C:\Users\danil\pre-trainee-practice> docker compose exec api wget --version
+    OCI runtime exec failed: exec failed: unable to start container process: exec: "wget": executable file not found in $PATH
+
+    PS C:\Users\danil\pre-trainee-practice> docker compose exec api curl --version
+    OCI runtime exec failed: exec failed: unable to start container process: exec: "curl": executable file not found in $PATH
+```
+But I can definetely use POSTMAN or simple browser to make a request to `localhost:8080/healthz`
