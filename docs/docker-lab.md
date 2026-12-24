@@ -108,3 +108,9 @@ So I ran compose with `docker compose up --scale api=2 --build -d`and there it s
 13c25fb67c1f   pre-trainee-practice-api   "./app"                  9 hours ago    Up 9 hours             8080/tcp                                  pre-trainee-practice-api-2
 ```
 So I hanve two different api containers: `pre-trainee-practice-api-1` and `pre-trainee-practice-api-2`
+
+---
+### Hint 4 — almost there. Nginx upstream api:8080 uses Compose’s embedded DNS which round-robins the service name when scaled. A one-file nginx config bind-mounted is enough.
+
+Result:
+`nginx.conf` uses `server api:8080` to use two `api` containers with port `8080:8080`
