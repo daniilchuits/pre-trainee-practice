@@ -96,3 +96,15 @@ Result:
     OCI runtime exec failed: exec failed: unable to start container process: exec: "curl": executable file not found in $PATH
 ```
 But I can definetely use POSTMAN or simple browser to make a request to `localhost:8080/healthz`
+
+---
+### Hint 2 — structure. For scale without a proxy, do not publish 8080:8080. Use docker compose exec on each container id.
+### Hint 3 — pitfall. --scale api=2 with a published port fails with “port is already allocated”. That error is your cue to stop publishing on the API service.
+
+Result:
+So I ran compose with `docker compose up --scale api=2 --build -d`and there it should be two api containers. I can check it using `docker ps` (`docker compose ps` doesn't show a container's id)
+```powerShell
+44e0b7dd2ec6   pre-trainee-practice-api   "./app"                  9 hours ago    Up 9 hours             8080/tcp                                  pre-trainee-practice-api-1
+13c25fb67c1f   pre-trainee-practice-api   "./app"                  9 hours ago    Up 9 hours             8080/tcp                                  pre-trainee-practice-api-2
+```
+So I hanve two different api containers: `pre-trainee-practice-api-1` and `pre-trainee-practice-api-2`
