@@ -3,7 +3,6 @@ package handlers
 import (
 	"encoding/json"
 	"errors"
-	"log"
 	"net/http"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
@@ -69,7 +68,6 @@ func (repo *orderRepository) PostOrder(w http.ResponseWriter, r *http.Request) {
 			)
 			return
 		}
-		log.Println("Error creating order:", err)
 		WriteError(
 			w,
 			500,
@@ -81,7 +79,6 @@ func (repo *orderRepository) PostOrder(w http.ResponseWriter, r *http.Request) {
 
 	w.WriteHeader(201)
 	if err = json.NewEncoder(w).Encode(backToHTTPOrder(retOrder)); err != nil {
-		log.Println("Error while encoding:", err)
 		WriteError(
 			w,
 			500,

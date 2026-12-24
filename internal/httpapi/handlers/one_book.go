@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"log"
 	"net/http"
 	"strconv"
 
@@ -43,7 +42,6 @@ func (repo *bookRepository) OneBook(w http.ResponseWriter, r *http.Request) {
 		if errors.Is(err, context.Canceled) {
 			return
 		} else if errors.Is(err, store.ErrInvalid) {
-			log.Printf("Book with id %d was not found", id)
 			WriteError(
 				w,
 				404,
@@ -52,7 +50,6 @@ func (repo *bookRepository) OneBook(w http.ResponseWriter, r *http.Request) {
 			)
 			return
 		}
-		log.Println("Error getting one book:", err)
 		WriteError(
 			w,
 			500,
@@ -63,7 +60,6 @@ func (repo *bookRepository) OneBook(w http.ResponseWriter, r *http.Request) {
 	}
 
 	if err = json.NewEncoder(w).Encode(backToHTTPBook(book)); err != nil {
-		log.Println("Error encoding book:", err)
 		WriteError(
 			w,
 			500,

@@ -163,10 +163,10 @@ func TestPostBookWithoutContentType(t *testing.T) {
 	repo := NewBookRepositoryInMemory()
 	repo.PostBook(record, req)
 
-	if record.Code != 200 {
+	if record.Code != 201 {
 		t.Fatalf(
 			"Unexpected status code: want %d, got %d. Body: %s",
-			200,
+			201,
 			record.Code,
 			record.Body.String(),
 		)

@@ -18,7 +18,7 @@ func (repo *bookRepositoryManager) PostBook(
 			year,
 			genre,
 			price_cents,
-			stock,
+			stock
 		) VALUES ($1,$2,$3,$4,$5,$6)
 		RETURNING id
 	`

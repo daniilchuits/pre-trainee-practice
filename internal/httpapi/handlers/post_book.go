@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"log"
 	"net/http"
 
 	"github.com/daniilchuits/pre-trainee-practice/internal/httpapi"
@@ -30,7 +29,6 @@ func (repo *bookRepository) PostBook(w http.ResponseWriter, r *http.Request) {
 
 	var book book
 	if err := json.NewDecoder(r.Body).Decode(&book); err != nil {
-		log.Println("Error decoding request:", err)
 		WriteError(
 			w,
 			400,
@@ -62,7 +60,6 @@ func (repo *bookRepository) PostBook(w http.ResponseWriter, r *http.Request) {
 			)
 			return
 		}
-		log.Println("Error posting book:", err)
 		WriteError(
 			w,
 			500,
@@ -74,7 +71,6 @@ func (repo *bookRepository) PostBook(w http.ResponseWriter, r *http.Request) {
 
 	w.WriteHeader(201)
 	if err = json.NewEncoder(w).Encode(backToHTTPBook(retBook)); err != nil {
-		log.Println("Error while encoding:", err)
 		WriteError(
 			w,
 			500,
