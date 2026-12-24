@@ -54,3 +54,27 @@ and
 }
 ```
 So there are 2 replicas of api-service
+
+---
+### `docker network inspect pre-trainee-practice_bookstore`
+Result:
+```powerShell
+"Containers":{
+    "<id>":{
+        "Name": "pre-trainee-practice-api-2",
+        ...
+    },
+    "<id>":{
+        "Name": "pre-trainee-practice-db-1",
+        ...
+    },
+        "<id>":{
+        "Name": "pre-trainee-practice-api-1",
+        ...
+    },
+        "<id>":{
+        "Name": "pre-trainee-practice-proxy-1",
+        ...
+    },
+}
+```
